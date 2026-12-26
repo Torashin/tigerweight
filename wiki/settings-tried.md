@@ -107,4 +107,4 @@ Short answers came at 86 to 106 tokens/s at every size. Two other loads at 48K g
 
 - Many rows are one load. Treat differences under about 10% as nothing.
 - Raw logs weren't kept for the Qwen4 drafting, WMMA and `--ram-reserve-mib` tests.
-- Other cards may behave differently, above all NVIDIA ones, which use different code.
+- Other cards may behave differently, above all NVIDIA ones, which use different code. See [NVIDIA cards](nvidia.md).

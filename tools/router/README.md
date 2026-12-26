@@ -47,7 +47,7 @@ Turn a feature on by setting its flag to `"1"` under `flags` in `settings.json`,
 
 Trimming doesn't run when Strata reloads an idle model by itself, because the router isn't involved.
 
-The memory flags have more settings, listed with their defaults in [`guard-config.mjs`](guard-config.mjs). They were tuned for a 16 GB card. The memory readings also need Windows to use English performance counter names. There are a few more flags for AI agents in [`policies.mjs`](policies.mjs).
+The memory flags have more settings, listed with their defaults in [`guard-config.mjs`](guard-config.mjs). They were tuned for my 16 GB AMD card. On a card with a different amount of memory, set `ROUTER_VRAM_CARD_MIB` before you use `ROUTER_VRAM_SPILL_RELOAD`: about 400 below your card's memory in MiB (mine is 15900). The router hasn't been tested [on NVIDIA](../../wiki/nvidia.md#what-carries-over-from-my-amd-card). The memory readings also need Windows to use English performance counter names. There are a few more flags for AI agents in [`policies.mjs`](policies.mjs).
 
 > **Be careful with `ROUTER_POLICY_THINKING_BUDGET`.** Its defaults include limits that [did harm in my tests](../../wiki/long-chats.md#what-didnt-work), such as cutting chat summaries short. If you turn it on, also set `ROUTER_COMPACTION_MAX_OUTPUT` to `"0"`, `ROUTER_COMPACTION_EFFORT` to `"high"` and `ROUTER_THINK_AFTER_TOOL` to `"0"`. Those are the values I use.
 

@@ -18,6 +18,7 @@
 |---|---|---|
 | "503" in the first few seconds after the router restarts | It is still clearing up the old model | Send the message again |
 | Model won't load, and the card has vanished from the engine | Windows or AMD installed a graphics driver while it was running | Restart the PC. Install driver updates yourself, when no model is loaded |
+| NVIDIA: the engine stops with "layer 21 never rang", or another number | Not known. Others have reported it | [A crash to know about](nvidia.md#a-crash-to-know-about) |
 | Screen goes black for a few seconds during a chat | The graphics driver reset | See below |
 | A local server stops overnight | Task Scheduler's battery rule, or its limit on retries | In the task's settings, turn off the battery rule and add a repeating trigger |
 | You stop the scheduled task and the server keeps running | The task ended, but the program it started didn't | End that program in Task Manager |

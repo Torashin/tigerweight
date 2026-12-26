@@ -2,7 +2,11 @@
 
 Eight steps to get a big AI model running well on a gaming PC. Each step links to the wiki if you want the reasons.
 
-It is written for Windows 11, a 16 GB graphics card and 32 GB of RAM, because that is what I tested. You also need an SSD with about 60 GB free. The model takes about 40 GB, and setting it up needs more for a while.
+It is written for Windows 11, a 16 GB graphics card and 32 GB of RAM, because that is what I tested.
+
+**It is for both AMD and NVIDIA cards.** Mine is AMD, so the NVIDIA notes come from Strata's documentation and other people's results, not my own tests. An RTX 20 series card or newer is best, ideally with 12 GB or more. The [NVIDIA page](wiki/nvidia.md) has the details.
+
+You also need an SSD with about 60 GB free. The model takes about 40 GB, and setting it up needs more for a while.
 
 My results came from Strata 0.2.31 to 0.2.35, with the model set up by hand. I took the button names below from the code of version 0.2.44, and haven't tried that version. If something has moved, Strata's [install guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md) wins.
 
@@ -15,7 +19,7 @@ My results came from Strata 0.2.31 to 0.2.35, with the model set up by hand. I t
 | Model | Gemma 4 12B QAT | Qwen4-35B-A3B, version GSQ-RCO-IQ3_S |
 | Runs in | [LM Studio](https://lmstudio.ai) | [Strata](https://github.com/Niko1221/Strata) |
 | Good for | Questions and writing, with graphics memory to spare | Coding, longer jobs and using tools |
-| Fits on the card? | Yes | No. It is shared between the card and RAM |
+| Fits on the card? | Yes, on a 16 GB card. It used up to 10.6 GB on mine | No. It is shared between the card and RAM |
 
 **For the easy route,** install LM Studio, search in it for "Gemma 4 12B QAT", download it and start a chat. Step 7 will help you too. The rest of this guide is for the big route.
 
@@ -46,14 +50,15 @@ Do this every time you load the model. My [router](tools/router/README.md) can r
 
 ## 3. Install and load the big model
 
-1. Open Strata's [latest release](https://github.com/Niko1221/Strata/releases/latest) and download the file ending in `windows-x64-setup.exe`. Run it.
-2. On first start, let it download the engine for your graphics card.
-3. When the welcome screen appears, choose **Go straight to the app**, then open **Models**.
-4. Find **Qwen4-35B-A3B** and choose **GSQ-RCO-IQ3_S (ISTA-DASLab GGUF)**. The letters name one compressed version, so match them exactly. Strata may say it is meant for bigger cards. It ran well on my 16 GB card because part of it sits in RAM.
-5. Under **Computer use**, choose **Full performance**. The other choice, **Leave room for my work**, holds back some RAM and graphics memory.
-6. Check that **Conversation context** says 128K. This is how much of a chat the model can remember. In my tests it still recalled facts from near the start at 121K tokens, and it cost only about 1 GB of the card.
-7. Leave **Drafting** on **Auto**. A drafter is a tiny model that guesses ahead for the big one, and it is a large part of the speed.
-8. Press **Download & load**. The model loads as soon as the download finishes. The download takes a while, so press **Unload** afterwards, do step 2 again and load it once more.
+1. Update your graphics driver and restart the PC. On an NVIDIA RTX card you need driver 580 or newer.
+2. Open Strata's [latest release](https://github.com/Niko1221/Strata/releases/latest) and download the file ending in `windows-x64-setup.exe`. Run it.
+3. On first start, let it download the engine for your graphics card. It picks the AMD or NVIDIA one.
+4. When the welcome screen appears, choose **Go straight to the app**, then open **Models**.
+5. Find **Qwen4-35B-A3B** and choose **GSQ-RCO-IQ3_S (ISTA-DASLab GGUF)**. The letters name one compressed version, so match them exactly. Strata may say it is meant for bigger cards. It ran well on my 16 GB card because part of it sits in RAM.
+6. Under **Computer use**, choose **Full performance**. The other choice, **Leave room for my work**, holds back some RAM and graphics memory.
+7. Check that **Conversation context** says 128K. This is how much of a chat the model can remember. In my tests it still recalled facts from near the start at 121K tokens, and it cost only about 1 GB of the card.
+8. Leave **Drafting** on **Auto**. A drafter is a tiny model that guesses ahead for the big one, and it is a large part of the speed.
+9. Press **Download & load**. The model loads as soon as the download finishes. The download takes a while, so press **Unload** afterwards, repeat step 2 of this guide (**Make room**) and load it once more.
 
 *More: [Settings I tried](wiki/settings-tried.md)*
 
@@ -61,12 +66,12 @@ Do this every time you load the model. My [router](tools/router/README.md) can r
 
 In Strata's chat, ask for about 400 words on anything, twice. Note the **tok/s** figure under the second reply, because the first one after loading is often slower.
 
-On my PC a healthy load wrote at 83 to 97. I had lowered one of Strata's RAM reserves by hand, so yours may be slower with the app's own settings. What matters is knowing your own figure.
+On my PC a healthy load wrote at 83 to 97. I had lowered one of Strata's RAM reserves by hand, so yours may be slower with the app's own settings. On NVIDIA, [other people's results](wiki/nvidia.md#speeds-other-people-got) run from under 20 on an 8 GB card short of RAM to over 400 on an RTX 5090. What matters is knowing your own figure.
 
 | What you see | Likely cause | What to do |
 |---|---|---|
 | Slow from the start, and the SSD is busy | Too little RAM when it loaded | Unload the model, free some RAM and load it again |
-| It was fast before, and is now much slower | Other programs are using the graphics card's memory | Close them, then unload and load again |
+| It was fast before, and is now much slower | Other programs are using the graphics card's memory | Close them, then unload and load again. If it keeps happening on NVIDIA, [try these settings](wiki/nvidia.md#if-the-card-gets-overfull) |
 | Long pauses in a long chat, then normal speed | The app is summarising the chat | Step 6 |
 
 *More: [Graphics memory spill](wiki/graphics-memory-spill.md) and [Windows troubleshooting](wiki/windows-troubleshooting.md)*
@@ -77,7 +82,7 @@ A chat window is only the start. An agent such as Codex lets the model read file
 
 > **Mind what you allow.** An agent can change files and run commands on your PC. Keep its approval prompts on until you trust it, and work in a folder you have backed up.
 
-1. Install [Node.js](https://nodejs.org). Then open the Start menu, type `PowerShell` and open it. This window is the *terminal*. Run:
+1. Install [Node.js](https://nodejs.org). Then open the Start menu, type `cmd` and open **Command Prompt**. This window is the *terminal*. (PowerShell often blocks this command on a new PC.) Run:
 
    ```
    npm install -g @openai/codex
@@ -107,7 +112,7 @@ A chat window is only the start. An agent such as Codex lets the model read file
    ```
 
    If one of these names is already in the file, change that line instead of adding a second one. This assumes you haven't set an API key in Strata. A new install doesn't have one.
-6. Make an empty folder and open it in File Explorer. Type `powershell` in the address bar and press Enter, then run `codex`. Ask for something small, such as "write a script that counts the words in a text file, and test it".
+6. Make an empty folder and open it in File Explorer. Type `cmd` in the address bar and press Enter, then run `codex`. Ask for something small, such as "write a script that counts the words in a text file, and test it".
 
 Codex may warn that it has no metadata for your model. That is expected with a local one. If every command it runs fails, add these lines at the end of `config.toml` and start Codex again:
 
@@ -147,7 +152,7 @@ When the context fills up, the agent stops to summarise the chat. Those summarie
 
 Tools let the model search the web, use a browser or control Windows. Most come as "MCP servers", small programs that the agent starts for you. Each one is another thing that can fail without telling you.
 
-1. Add one tool. This adds a browser to Codex:
+1. Add one tool. This command, run in Command Prompt, adds a browser to Codex:
 
    ```
    codex mcp add browser -- npx @playwright/mcp@latest --isolated

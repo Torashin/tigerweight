@@ -75,14 +75,14 @@ A small spill isn't always the worst choice. With 3.1 GB held by other programs,
 
 1. Close programs that use graphics memory: browsers, video players, recorders and game launchers.
 2. Load the model and time a reply of a few hundred tokens. Note the speed as your healthy figure.
-3. **If you use the Qwen4 version from the guide, stop there:** close programs and reload. Don't raise `--vram-reserve-mib`, because that made it slower.
+3. **If you use the Qwen4 version from the guide, stop there:** close programs and reload. On my AMD card, raising `--vram-reserve-mib` made it slower. On NVIDIA, follow [these steps](nvidia.md#if-the-card-gets-overfull) instead.
 4. For the other two engines, change the setting. Raise `--vram-reserve` by 512 and reload, but only for the Compact engine. For Inkling, lower `--vram-experts-gb` by 0.5.
 5. Stop when the speed stops improving.
 6. Or let the [router](../tools/router/README.md) do it. For the Compact engine it sets the reserve to other programs' use plus 2,000 MiB, and never less than 4608. For Inkling it lowers the amount on the card. It leaves `--vram-reserve-mib` alone.
 
 ## What this doesn't show
 
-- One PC and one card. The limits will differ on others.
+- One PC and one card. The limits will differ on others. NVIDIA cards spill too, and have [a driver setting against it](nvidia.md#if-the-card-gets-overfull).
 - The raw logs of the 15 December table weren't kept, only the results. Those of the 17 December tests were.
 - I haven't repeated the sweep on a newer engine.
 - I didn't test a game or a video starting while a model was running.

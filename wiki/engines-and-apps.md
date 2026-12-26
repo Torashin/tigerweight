@@ -97,4 +97,4 @@ That is too little to rank them. It does show that the agent changes the result,
 ## What this doesn't show
 
 - All of these projects change weekly. Check the version before you rely on a fault being there.
-- I didn't test Linux, or NVIDIA cards.
+- I didn't test Linux, or NVIDIA cards. [NVIDIA cards](nvidia.md) collects what others found.

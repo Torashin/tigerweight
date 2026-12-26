@@ -6,7 +6,7 @@ A practical guide to running big AI models on a 16 GB graphics card, with ready-
 
 How good can a local AI model get on an ordinary gaming PC? This project set out to answer that by testing different models, apps and settings to find the best combination.
 
-This repo shares what I learnt along the way, and gives you an [easy-to-follow guide](guide.md) to building the same setup on your own PC.
+This repo shares what I learnt along the way, and gives you an [easy-to-follow guide](guide.md) to building the same setup on your own PC. My card is AMD, and the guide covers [NVIDIA cards](wiki/nvidia.md) too.
 
 The best so far is Qwen4 35B running in Strata. It writes at about 90 tokens per second, even though the whole model doesn't fit on the graphics card. (A token is about three-quarters of a word.) Much of that speed came from settings, and an AI did most of the work of finding them.
 
@@ -59,6 +59,8 @@ Before that I tried LM Studio, llama.cpp, OpenClaw and OpenCode. LM Studio is st
 ## How far to trust this
 
 Everything was measured on one Windows 11 PC: an AMD Radeon RX 9060 XT (16 GB), a Ryzen 7 5700X3D and 32 GB of RAM. Many results come from one or two runs, and each page says how many. Treat the numbers as what happened here, not as a promise for your PC.
+
+**I have no NVIDIA card.** The [NVIDIA advice](wiki/nvidia.md) comes from Strata's documentation and other people's published results.
 
 Results from other PCs are welcome as issues, above all when they disagree with mine. The [open questions](wiki/open-questions.md) are a good place to start.
 

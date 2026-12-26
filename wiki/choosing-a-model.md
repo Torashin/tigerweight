@@ -102,6 +102,6 @@ Qwen4's programs worked nearly as often. Its code was clearly worse to read and 
 
 ## What this doesn't show
 
-- Nothing here was tested on another card, or with less than 32 GB of RAM.
+- Nothing here was tested on another card ([NVIDIA results from other people](nvidia.md#speeds-other-people-got)), or with less than 32 GB of RAM.
 - The question sets are small and I wrote them for my own use.
 - Scores from different graders or question sets can't be compared.
