@@ -47,6 +47,8 @@ Three changes brought it down:
 
 Codex by itself now starts at about 3,400 tokens.
 
+**This also ended the long wait before the first answer in every new chat.** The model has to read everything it is sent before it can reply. I didn't time the difference.
+
 The first two are set in Codex's model catalogue, a JSON file that describes each model: `supports_search_tool` and `base_instructions`. Point to your own copy with `model_catalog_json` in `config.toml`. In Claude Code, set `ENABLE_TOOL_SEARCH` to `"true"`. My [Claude Code settings](../tools/claude-code-local/README.md) already do.
 
 **Skills work the same way.** A skill is a file of instructions for one kind of job. A good agent lists only its name and a line about it, and reads the rest when it is needed. In Codex I turned that list off for the local model. In Claude Code, Qwen4 found, loaded and followed a test skill when it needed it.

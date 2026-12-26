@@ -30,7 +30,7 @@ The answer wasn't always the obvious one. The last step put *less* of the model 
 
 **5. Make Windows clear out its RAM first.** Programs sit on memory they aren't using. Windows can move that to the drive, but it often won't until it has to. In my test this freed about 6 GB without my closing anything, and the same settings went from about 40 to about 90 tokens per second. [How it works](wiki/ram-decides-speed.md#the-trick-make-windows-let-go).
 
-**6. Don't load everything at the start.** My coding agent was sending 38,000 tokens or more before I had typed a word: every tool it might need, plus long instructions written for a different model. Now it searches for a tool when it needs one, and the instructions are a few lines. A new chat starts at about 3,400 tokens. [How to do it](wiki/tool-calling.md#tool-lists-fill-the-prompt).
+**6. Don't load everything at the start.** Every new chat used to take ages to start answering its first message. My coding agent was sending 38,000 tokens or more before I had typed a word: every tool it might need, plus long instructions written for a different model. Now it searches for a tool when it needs one, and the instructions are a few lines. A new chat starts at about 3,400 tokens, and the long wait has gone. [How to do it](wiki/tool-calling.md#tool-lists-fill-the-prompt).
 
 **7. A small router ties it together.** Mine [comes with this project](tools/router/README.md). It loads whichever model an app asks for, clears RAM first, and can restart a model that has slowed down.
 

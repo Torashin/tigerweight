@@ -68,20 +68,27 @@ Inkling scored 17 with a different random seed. Gemma 4 26B scored 14 when I mov
 
 ## Compared with a small cloud model
 
-SlopCodeBench gives a model a program to write, then changes the requirements stage by stage. Hidden tests check each stage. I ran 5 of its problems, 26 stages, once each on 26 December.
+**Qwen4's programs passed about as many hidden tests as Claude Haiku 5.5's. Its code was harder to maintain.**
 
-| | Qwen4 IQ3_S in Codex | Claude Haiku 5.5 in Claude Code |
-|---|---|---|
-| Hidden tests passed | 2,745 of 3,104 (88.4%) | 2,798 of 3,104 (90.1%) |
-| Stages with every test passed | 3 of 26 | 3 of 26 |
-| Repetitive or wordy code (lower is better) | 0.441 | 0.244 |
-| Complexity packed into a few functions (lower is better) | 0.717 | 0.390 |
-| Blind code review, of 10 | 4.5 | 7.3 |
-| Time | 115 min | 95 min |
+[SlopCodeBench](https://github.com/SprocketLab/slop-code-bench) gives a model a program to write, then changes the requirements stage by stage. Hidden tests check each stage. I used 5 of its problems, 26 stages in all, and ran each model twice on 26 December:
 
-Qwen4's programs worked nearly as often. Its code was clearly worse to read and maintain.
+- **Plain:** no extra rules or skills. Haiku ran in Claude Code and Qwen4 in Codex.
+- **With help:** both in Claude Code, with a short set of working rules, some automatic checks and [Matt Pocock's public coding skills](https://github.com/mattpocock/skills). Haiku could also change how long it thought. Qwen4 stayed on high.
 
-**This result is provisional.** The two models used different coding agents, so it compares model plus agent. I am rerunning both in Claude Code. Qwen4's figures also include a second try at one problem, after it stopped its own agent by accident. Without that problem it passed 82.7% to Haiku's 86.2%. The benchmark is [slop-code-bench](https://github.com/SprocketLab/slop-code-bench).
+| | Haiku, plain | Haiku, with help | Qwen4, plain | Qwen4, with help |
+|---|---|---|---|---|
+| Hidden tests passed, of 3,104 | 2,798 (90.1%) | 2,806 (90.4%) | 2,745 (88.4%) | 2,843 (91.6%) |
+| Stages with every test passed, of 26 | 3 | 3 | 3 | 3 |
+| Complexity packed into a few functions (lower is better) | 0.390 | 0.111 | 0.717 | 0.461 |
+| Repetitive or wordy code (lower is better) | 0.244 | 0.268 | 0.445 | 0.249 |
+| Blind code review of two programs, each of 10 | 5 and 7 | 8 and 8.5 | 4 and 3 | 3 and 5 |
+| Time | 95 min | 98 min | 115 min | 177 min |
+
+- **The help made code tidier.** Complexity fell for both models. The tests passed barely moved for Haiku.
+- **Qwen4 passed 3 points more, but I can't say why.** It changed from Codex to Claude Code at the same time as it got the rules and skills. It also took about an hour longer.
+- **Haiku's code was still better** in the blind review, which was done by Claude Opus. The reviewer only read the code and didn't run it.
+
+Each result is one run, so a gap of a point or two proves nothing. The code measures leave out the test files the models wrote. Qwen4's plain figures include a second try at one problem, after it stopped its own agent by accident.
 
 ## Tried and dropped
 

@@ -18,7 +18,7 @@
 - **Is 128K really faster than a short window?** Two runs averaged 18 minutes against 33 for four short-window runs. One of those four took only 21. See [Long chats](long-chats.md).
 - **What happens above 128K?** Not tested.
 - **Do checking instructions still harm long coding jobs on the build I use now?** I tested them on an older one. See [Instructions and thinking](instructions-and-thinking.md).
-- **How do Qwen4 and Claude Haiku compare in the same agent?** The first test used two different ones. The rerun is in progress.
+- **What made Qwen4 do better in the second [coding test](choosing-a-model.md#compared-with-a-small-cloud-model)?** The app, the rules and the skills all changed together. Qwen4 in Claude Code with none of the extras would help to separate them.
 - **Is Claude Code as good as Codex with a local model?** Long chats, desktop work and my scored tests are still to do.
 - **Does the guide work as well on NVIDIA?** I have no NVIDIA card. [This page](nvidia.md) is built from other people's results.
 - **What does a card with different memory need?** Every number here is from 16 GB of graphics memory and 32 GB of RAM.
