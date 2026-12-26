@@ -1,12 +1,52 @@
 # Tigerweight
 
-**Make your gaming PC punch above its weights.**
+**Make your gaming PC punch above its weights!**
 
 A practical guide to running big AI models on a 16 GB graphics card, with ready-to-use tools and real test results.
 
-In December 2026 I set out to run a 35-billion-parameter AI model on my gaming PC, well enough to use for coding and everyday jobs. It worked, but at first it was slow and I kept fixing the wrong things. The same model, with the same settings, could write at about 40 tokens per second or about 90. (A token is about three-quarters of a word.)
+How good can a local AI model get on an ordinary gaming PC? This project set out to answer that by testing different models, apps and settings to find the best combination.
 
-Most of the difference was memory. This project is what I'd have liked to read on day one.
+This repo shares what I learnt along the way, and gives you an [easy-to-follow guide](guide.md) to building the same setup on your own PC.
+
+The best so far is Qwen4 35B running in Strata. It writes at about 90 tokens per second, even though the whole model doesn't fit on the graphics card. (A token is about three-quarters of a word.) Much of that speed came from settings, and an AI did most of the work of finding them.
+
+## What I found
+
+**1. An AI can tune your AI.** I had Claude and Codex read the logs, change one setting at a time, measure the result and fix faults in the code. In one day, the same model on the same PC went like this:
+
+| Qwen4 Compact, 15 December | Tokens per second |
+|---|---|
+| Without a drafter | 10 |
+| With a drafter | 15 |
+| With more of the graphics card left free as well | 67 |
+
+The answer wasn't always the obvious one. The last step put *less* of the model on the card.
+
+**2. Strata is very good with the right model.** [Strata](https://github.com/Niko1221/Strata) splits a big model between the graphics card, RAM and SSD. With Qwen4 it made a 16 GB card feel much bigger.
+
+**3. Qwen4 was the clear choice.** I tried about ten models, several of them in more than one version. Qwen4 35B scored about level with the next best, Inkling, or better, and wrote about three times as fast. [See the comparison](wiki/choosing-a-model.md).
+
+**4. A drafter is a massive speed-up.** This is a tiny helper model that guesses the next few words for the big one to check. Gemma 4 12B went from 37 to 70 tokens per second, and Qwen3.8 27B from 23 to 41. It slowed one model down, so [test it](wiki/settings-tried.md#drafting).
+
+**5. Make Windows clear out its RAM first.** Programs sit on memory they aren't using. Windows can move that to the drive, but it often won't until it has to. In my test this freed about 6 GB without my closing anything, and the same settings went from about 40 to about 90 tokens per second. [How it works](wiki/ram-decides-speed.md#the-trick-make-windows-let-go).
+
+**6. Don't load everything at the start.** My coding agent was sending 38,000 tokens or more before I had typed a word: every tool it might need, plus long instructions written for a different model. Now it searches for a tool when it needs one, and the instructions are a few lines. A new chat starts at about 3,400 tokens. [How to do it](wiki/tool-calling.md#tool-lists-fill-the-prompt).
+
+**7. A small router ties it together.** Mine [comes with this project](tools/router/README.md). It loads whichever model an app asks for, clears RAM first, and can restart a model that has slowed down.
+
+**Smaller changes that also earned their place:**
+
+- **[Faster summaries](wiki/long-chats.md#caching-the-summary):** one setting cut the pause when a long chat is summarised from about a minute to about 15 seconds.
+- **[A longer memory](wiki/long-chats.md#a-bigger-context):** 128K of context meant one summary in a long job instead of 5 to 11.
+- **[A repair to tool calling](wiki/tool-calling.md#found-tools-that-are-never-used):** Qwen4 found tools and then couldn't use them. The fault was in the server, not the model.
+- **[Reading pictures on the processor](wiki/desktop-and-browser.md#jobs-that-need-eyes):** this leaves more of the graphics card for the model.
+- **[Smaller screenshots](wiki/screenshot-coordinates.md):** clicks stopped landing in the wrong place.
+
+## What I settled on
+
+**Strata** runs the model, **Codex** does the work, and **[T3 Code](https://github.com/pingdotgg/t3code)** is the window I use it through. I may switch from Codex to Claude Code, which now works with the same model.
+
+Before that I tried LM Studio, llama.cpp, OpenClaw and OpenCode. LM Studio is still the easiest place to start. [What I made of each](wiki/engines-and-apps.md).
 
 ## Where to go
 
@@ -15,14 +55,6 @@ Most of the difference was memory. This project is what I'd have liked to read o
 | **[The guide](guide.md)** | Eight steps, in order. Only what you need to do | You want a big model running well |
 | **[The wiki](wiki/README.md)** | Everything I learned: measurements, dead ends and faults | You want to know why, or something is going wrong |
 | **[The tools](tools/README.md)** | What I built, what I changed and what I used | You want to use or check my setup |
-
-## The short version
-
-1. **Free up RAM and graphics memory before you load the model.** Nothing else I tried came close.
-2. **Learn your normal speed.** If it drops to a quarter, the graphics card is probably overfull.
-3. **Give the model a large context,** and tell both the engine and the app about it.
-4. **Keep standing instructions short.** With an earlier version of Qwen4, "check everything" spoilt a long coding job.
-5. **Test again after every update.** Updates undid one of my fixes without a word.
 
 ## How far to trust this
 

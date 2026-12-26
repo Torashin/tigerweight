@@ -4,7 +4,16 @@ A small local server that loads the right model when an app asks for it.
 
 [Strata](https://github.com/Niko1221/Strata) runs one saved setup, called a profile, at a time. The router sits between your apps and Strata. When an app asks for a model, the router stops the current one, starts the right profile and passes the request on. It understands the OpenAI-style APIs (`/v1/chat/completions` and `/v1/responses`) and the Anthropic-style one (`/v1/messages`).
 
-If you use only one model, you don't need it, although it can also free RAM before a load.
+## Why I use it
+
+- **I pick a model in the app, and it loads.** I don't have to open Strata, stop one model and start another.
+- **It makes room first.** Before each load it can ask Windows to [move idle programs' memory out of RAM](../../wiki/ram-decides-speed.md#the-trick-make-windows-let-go), so that more of the model fits.
+- **One address for everything.** Codex and Claude Code speak different formats, and both can use it.
+- **Small jobs don't cause a swap.** Apps ask for chat titles in the background, sometimes from another model. The router can give those to the model that is already loaded.
+- **It can restart a model that has slowed down.** It does this between messages. In my one test, speed recovered only when the router also made more room on the card.
+- **You can control it from the chat.** Type `/status`, `/reload` or `/unload`.
+
+Most of these are switches that you turn on below. If you use one model and don't mind running the RAM script yourself, you don't need the router.
 
 ## Set it up
 

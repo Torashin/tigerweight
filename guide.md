@@ -29,8 +29,18 @@ The model is too big for the graphics card, so part of it sits in RAM. If RAM is
 
 1. Close what you don't need, above all games, browsers, video players and screen recorders. They use graphics memory as well as RAM.
 2. Open Task Manager, then **Performance**, then **Memory**, and read "Available". On my PC about 18 GB was fast and about 12 GB was slow. I haven't found the exact point between them.
+3. Make Windows let go of memory that programs aren't using. This was one of my biggest wins.
+   - On this project's main page, choose **Code**, then **Download ZIP**, and unzip it.
+   - Open the `tools\router` folder in File Explorer, type `powershell` in the address bar and press Enter.
+   - Save your work, then run:
 
-Do this every time you load the model, not only the first time.
+     ```
+     powershell -ExecutionPolicy Bypass -File trim-ram.ps1
+     ```
+
+   It shows the available RAM before and after. Other programs may feel slow for a moment when you go back to them. Load the model straight away, before the RAM fills up again.
+
+Do this every time you load the model. My [router](tools/router/README.md) can run step 3 for you.
 
 *More: [RAM decides the speed](wiki/ram-decides-speed.md)*
 
@@ -42,7 +52,8 @@ Do this every time you load the model, not only the first time.
 4. Find **Qwen4-35B-A3B** and choose **GSQ-RCO-IQ3_S (ISTA-DASLab GGUF)**. The letters name one compressed version, so match them exactly. Strata may say it is meant for bigger cards. It ran well on my 16 GB card because part of it sits in RAM.
 5. Under **Computer use**, choose **Full performance**. The other choice, **Leave room for my work**, holds back some RAM and graphics memory.
 6. Check that **Conversation context** says 128K. A large context matters for long jobs, and it cost me only about 1 GB of the card.
-7. Press **Download & load**. The model loads as soon as the download finishes. If you opened other programs while you waited, press **Unload**, close them and load it again.
+7. Leave **Drafting** on **Auto**. A drafter is a tiny model that guesses ahead for the big one, and it is a large part of the speed.
+8. Press **Download & load**. The model loads as soon as the download finishes. The download takes a while, so press **Unload** afterwards, do step 2 again and load it once more.
 
 *More: [Settings I tried](wiki/settings-tried.md)*
 
@@ -147,9 +158,26 @@ Tools let the model search the web, use a browser or control Windows. Most come 
 3. Check that the tool was really used. A model can get the right answer another way.
 4. Repeat that check after every Strata or Codex update.
 
+**Keep the start of the chat small.** Every tool you add is described to the model before you type anything, and that uses up its memory. Codex's cloud apps are the worst for this. If you don't use them, add this at the end of `config.toml`:
+
+```toml
+[features]
+apps = false
+```
+
+With several tools, it is better to let the agent [search for them when needed](wiki/tool-calling.md#tool-lists-fill-the-prompt). My chats went from 38,000 tokens or more at the start to about 3,400.
+
 **If Qwen4 finds a tool but doesn't use it,** that is probably a [known fault](wiki/tool-calling.md), not a weak model. It happens when Codex is set to search for tools instead of listing them.
 
 Letting a model control your mouse and keyboard works too. Leave it until last, read the [safety advice](wiki/desktop-and-browser.md#safety-first) and stay at the PC.
+
+## Let an AI tune it for you
+
+Most of my speed came from settings I would never have found alone. If you have Codex or Claude Code with a good cloud model, ask it to help. Something like:
+
+> My local model runs in Strata on this PC. Read its logs and settings, and measure its speed. Then change one setting at a time, measure each change, and keep only what helps. Back up every file before you change it, and ask me before you change anything outside Strata.
+
+Ask to see the measurements. AIs give confident advice that is wrong: one told me that Qwen4's drafter did nothing, and testing showed that it made writing about 55% faster.
 
 ## If you change anything else
 

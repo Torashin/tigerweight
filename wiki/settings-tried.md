@@ -8,11 +8,11 @@ All results are from an RX 9060 XT 16 GB, Ryzen 7 5700X3D (8 cores) and 32 GB RA
 
 | Setting | Result |
 |---|---|
-| Free RAM before loading | **Helped a lot** ([page](ram-decides-speed.md)) |
+| Make Windows free RAM before loading | **Helped a lot** ([page](ram-decides-speed.md#the-trick-make-windows-let-go)) |
 | Avoid overfilling the card | **Helped a lot** ([page](graphics-memory-spill.md)) |
 | Let the engine use more RAM | **Helped**, by half or more |
 | Model on an SSD, not a hard disk | **Helped a lot** |
-| Drafting | Helped most models, slowed Inkling |
+| Drafting | **Helped a lot** on most models, up to nearly double. Slowed Inkling |
 | `STRATA_HIP_WMMA=1` | Read prompts 23% faster |
 | More processor threads | No gain; all 16 threads halved the speed |
 | Newer engine version | No difference beyond 5% |

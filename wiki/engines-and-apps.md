@@ -4,6 +4,8 @@
 
 An engine runs the model. An app or agent is what you type into; it sends your request to the engine and carries out tool calls. All of this was on Windows 11 with an RX 9060 XT 16 GB, 9 to 26 December 2026.
 
+**What I use now:** Strata, Codex and [T3 Code](https://github.com/pingdotgg/t3code), which puts all my agents in one window on the PC and phone. I may switch from Codex to Claude Code.
+
 ## Engines
 
 ### Strata

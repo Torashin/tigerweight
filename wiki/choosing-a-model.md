@@ -1,6 +1,8 @@
 # Choosing a model
 
-**On my 16 GB card, Qwen4 35B in the IQ3_S version was the best all-round choice, because it was fast and scored as well as anything else in Strata.** The score differences between the top builds are small enough to be chance, so speed and memory decided it.
+**Qwen4 35B was the clear choice on my 16 GB card.** I tried about ten models. Inkling, the closest rival, scored about the same on questions, but Qwen4 wrote about three times as fast. It also did better on the long research job, 25.5 points to 19. The version I use finished long coding in 41 and 32 minutes, against 84.
+
+Which *version* of Qwen4 to use was a closer call. Their scores are near enough to be chance, so I chose IQ3_S for its speed and smaller size.
 
 A "build" is one compressed version of a model. Bits per weight says how hard it was squeezed: fewer bits make a smaller file and lose more detail.
 

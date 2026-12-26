@@ -37,7 +37,21 @@ A related one with Inkling: calls to tools found by search came back as text. Th
 
 ## Tool lists fill the prompt
 
-Every tool description uses context, the amount of text the model can hold. I measured the first request of a chat in Codex 0.177.4. A token is about three-quarters of a word.
+Every tool description uses context, the amount of text the model can hold. On 13 December my chats started at 38,000 to 47,000 tokens, before I had typed anything. That was most of the 48K context I used that week, and the model had to read it all first.
+
+Three changes brought it down:
+
+1. **Search for tools instead of listing them.** The model gets one search tool, and sees the full description of another tool only when it looks for it. After this, chats in T3 Code mostly started at 7,000 to 9,000 tokens. Two started at about 22,700, and I never found out why.
+2. **Shorten the built-in instructions.** Codex was sending 17,793 characters of its own instructions, written for a different model. I replaced them with about 1,000. They are about 2,100 now.
+3. **Turn off cloud apps** that a local model doesn't need.
+
+Codex by itself now starts at about 3,400 tokens.
+
+The first two are set in Codex's model catalogue, a JSON file that describes each model: `supports_search_tool` and `base_instructions`. Point to your own copy with `model_catalog_json` in `config.toml`. In Claude Code, set `ENABLE_TOOL_SEARCH` to `"true"`. My [Claude Code settings](../tools/claude-code-local/README.md) already do.
+
+**Skills work the same way.** A skill is a file of instructions for one kind of job. A good agent lists only its name and a line about it, and reads the rest when it is needed. In Codex I turned that list off for the local model. In Claude Code, Qwen4 found, loaded and followed a test skill when it needed it.
+
+These are the figures behind the choice, from the first request of a chat in Codex 0.177.4. A token is about three-quarters of a word.
 
 | Setup | Tokens in the first request |
 |---|---|

@@ -35,7 +35,21 @@ Each row changes only what it names from the starting settings. "Trim RAM" means
 
 The long prompt also went faster: it was read at 826 tokens/s in load 1 and 1,373 in load 5.
 
-RAM became free during the test without my closing anything. Load 2 used nearly all of it, which probably pushed idle programs out to the page file.
+## The trick: make Windows let go
+
+I didn't close any programs between loads 1 and 5. Yet the RAM Windows showed as available, just before each load, went up:
+
+| Before load | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Available (GiB) | 12.5 | 11.6 | 16.0 | 18.2 | 18.0 |
+
+Load 2 used nearly all the RAM, down to 0.3 GiB. The likely reason for the rise is that this forced Windows to move idle programs' memory to the page file, its overflow space on the drive. Those programs didn't need it back, so the next loads had about 6 GiB more.
+
+Windows doesn't do this early by itself. Programs keep hold of memory they used once, and Strata sees a full PC and takes less.
+
+[`trim-ram.ps1`](../tools/router/trim-ram.ps1) asks for it on purpose. It tells Windows to take back the memory that every program is holding. Programs quickly fetch what they really use, and the rest can go to the drive. Load the model straight after, before it fills up again. The [router](../tools/router/README.md) can do both for you.
+
+In daily use the script has freed 0.9 to 2.6 GiB at a time, starting from a PC with 17 to 23 GiB already available. I haven't measured it on a crowded PC, where there should be more to gain.
 
 ## A desktop job, before and after
 
@@ -64,14 +78,14 @@ What it does show is how much a crowded PC can cost.
    ```
 
    In my starting settings `STRATA_RAM_KEEP_GIB` was 7 and `STRATA_RESIDENT_HEADROOM_GIB` was 4, which I had already lowered from the engine's own 8. If Windows becomes slow or programs close, put them back up. Then unload and load the model.
-5. **Optionally trim RAM first.** Run [`trim-ram.ps1`](../tools/router/trim-ram.ps1), or let the [router](../tools/router/README.md) run it before it starts a profile. Read the warning on the router page first.
+5. **Make Windows let go of RAM first.** Run [`trim-ram.ps1`](../tools/router/trim-ram.ps1), or let the [router](../tools/router/README.md) run it before it starts a profile. Read the warning on the router page first.
 
 ## What this doesn't show
 
 - Each load was tested once, on one PC, with one model. Repeat loads could differ.
 - Load 6 had plenty of RAM and was still slow. The cause is not known. It read files through the Windows cache, but so did load 2, and something else may have been using the PC.
 - The amount of graphics memory used by other programs wasn't controlled, and it affects how many experts fit on the card.
-- Trimming added only 0.5 to 1 GiB in this test because RAM was already mostly free. Its effect on a full PC is not measured.
+- The big gain came from Windows being short of RAM in load 2, not from the script. The script does the same job more gently, but I haven't shown that it frees as much.
 - In load 7, "about 21" is an estimate from Windows' own reading, because the engine didn't log its figure.
 
 To run a test like this on your own PC, use the [load test](../tools/load-test/README.md). Another version of Qwen4 also gained from [using more RAM](settings-tried.md#ram-the-engine-leaves-free).
