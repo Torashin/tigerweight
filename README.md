@@ -37,7 +37,7 @@ The answer wasn't always the obvious one. The last step put *less* of the model 
 **Smaller changes that also earned their place:**
 
 - **[Faster summaries](wiki/long-chats.md#caching-the-summary):** one setting cut the pause when a long chat is summarised from about a minute to about 15 seconds.
-- **[A longer memory](wiki/long-chats.md#a-bigger-context):** 128K of context meant one summary in a long job instead of 5 to 11.
+- **[A longer memory](wiki/long-chats.md#a-bigger-context):** Qwen4 didn't forget the start of a long chat. With up to 121K tokens in its context, it recalled all ten facts I had planted, most of them at the very start, in every one of 15 tests. The cost was smaller than expected: about 1 GB of the graphics card, and no clear loss of speed on short answers. Long jobs also needed one summary instead of 5 to 11.
 - **[A repair to tool calling](wiki/tool-calling.md#found-tools-that-are-never-used):** Qwen4 found tools and then couldn't use them. The fault was in the server, not the model.
 - **[Reading pictures on the processor](wiki/desktop-and-browser.md#jobs-that-need-eyes):** this leaves more of the graphics card for the model.
 - **[Smaller screenshots](wiki/screenshot-coordinates.md):** clicks stopped landing in the wrong place.

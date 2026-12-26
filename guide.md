@@ -51,7 +51,7 @@ Do this every time you load the model. My [router](tools/router/README.md) can r
 3. When the welcome screen appears, choose **Go straight to the app**, then open **Models**.
 4. Find **Qwen4-35B-A3B** and choose **GSQ-RCO-IQ3_S (ISTA-DASLab GGUF)**. The letters name one compressed version, so match them exactly. Strata may say it is meant for bigger cards. It ran well on my 16 GB card because part of it sits in RAM.
 5. Under **Computer use**, choose **Full performance**. The other choice, **Leave room for my work**, holds back some RAM and graphics memory.
-6. Check that **Conversation context** says 128K. A large context matters for long jobs, and it cost me only about 1 GB of the card.
+6. Check that **Conversation context** says 128K. This is how much of a chat the model can remember. In my tests it still recalled facts from near the start at 121K tokens, and it cost only about 1 GB of the card.
 7. Leave **Drafting** on **Auto**. A drafter is a tiny model that guesses ahead for the big one, and it is a large part of the speed.
 8. Press **Download & load**. The model loads as soon as the download finishes. The download takes a while, so press **Unload** afterwards, do step 2 again and load it once more.
 
