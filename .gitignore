@@ -1,0 +1,6 @@
+tools/router/settings.json
+tools/router/router.log
+tools/router/sized-profiles/
+tools/load-test/results.jsonl
+tools/agent-tests/results/
+node_modules/

@@ -1,0 +1,78 @@
+# Tool calling
+
+**If a model finds a tool and then doesn't use it, look at what the server puts in the prompt before you blame the model.** With Qwen4 in Strata, the found tools never reached the list it is allowed to call from.
+
+A tool is something the model can ask a program to do, such as open a web page or run a command. MCP is a common way to plug tools in. The agent, such as Codex, sends the model a list of tools, and the model writes a request to use one.
+
+## Found tools that are never used
+
+**Symptom.** Codex hides most MCP tools behind a search, to keep the prompt short. Qwen4 searched and got the right tool back. Then it ran a pointless shell command such as `echo placeholder`, or fetched the page with `curl`.
+
+**Cause.** Strata wrote the found tools as text inside the search result. Qwen4 only calls tools that are in the formal list at the top of its prompt. Its reasoning said so: the function list "only includes the listed functions". Inkling read the same results without trouble.
+
+**Fix.** A branch in my fork, [`fix/qwen4-found-tools-in-tool-list`](https://github.com/Torashin/Strata/tree/fix/qwen4-found-tools-in-tool-list), adds found tools to the formal list for Qwen4.
+
+| Test | Without the fix | With it |
+|---|---|---|
+| Six browser jobs, 15 December | 10 of 12.5 in 13 min | 11.5 of 12.5 in about 2 min |
+| Five desktop jobs, 20 December | 3.5 of 8.5 | 8.5 of 8.5 |
+
+These are single runs. The fault isn't constant: sometimes the model got there by chance.
+
+The cost is that the prompt cache restarts once after each new search, so that turn is slower.
+
+**Updates undo it.** On 20 December a Strata update replaced the patched files and the fault came back the same day. I haven't sent the fix to the project. Reading the code of version 0.2.44, Strata still puts found tools only in the search result, but I haven't run that version. After every update, ask the model to use a tool it has to search for.
+
+**Without the fix,** the simplest way round it is to let Codex list the tools instead of searching. In my setup the switch was `supports_search_tool` in Codex's model catalogue file. Then add only the tools you need, because every one takes up context. The next section but one has the figures.
+
+## Tool requests that arrive as plain text
+
+**Symptom.** The answer contains raw text such as `<tool_call>` and nothing happens.
+
+**Cause.** The model made a small mistake in the format. Strata has a setting to retry, `tool_markup_retry`, but it did nothing for Qwen4 up to version 0.2.35. The code turned it on only when the model family was unknown. In the code of 0.2.44 it also covers Qwen4, so a newer Strata may not need my fix.
+
+**Fix.** A branch in my fork, [`fix/qwen4-tool-markup-retry`](https://github.com/Torashin/Strata/tree/fix/qwen4-tool-markup-retry), turns it on. It builds on [pull request 9089](https://github.com/Niko1221/Strata/pull/9089) by another contributor. Its own tests pass, and normal tool calls still work. I haven't yet seen a real mistake trigger the retry, so it isn't proven in use.
+
+A related one with Inkling: calls to tools found by search came back as text. They worked after I changed three things together: `undeclared_tool_calls` set to `"call"`, `tool_markup_retry` turned on, and the tool added to the allowed list. I don't know which one mattered.
+
+## Tool lists fill the prompt
+
+Every tool description uses context, the amount of text the model can hold. I measured the first request of a chat in Codex 0.177.4. A token is about three-quarters of a word.
+
+| Setup | Tokens in the first request |
+|---|---|
+| Four MCP servers behind search | 4,395 |
+| No MCP servers | 4,384 |
+| Four MCP servers, search off | 39,300 |
+| Same, with Codex's cloud apps on | 172,000 |
+
+The browser server alone has about 25 tools and made up most of it.
+
+**So with several servers, keep the search on and fix the fault above.** With one or two small ones, a full list is fine. If you never use Codex's cloud apps, set `features.apps=false`. That cut the starting prompt from about 5,000 to 3,400 tokens.
+
+Other agents start higher. Claude Code used about 12,000 tokens, and OpenClaw about 33,000 in my setup before I cut its tools down.
+
+## Sub-agents with no tools in OpenCode
+
+On 12 December I asked Inkling, through OpenCode, to review a project. It started four sub-agents. Each wrote one line such as "Let me start by exploring" and stopped.
+
+Their requests contained no tools at all. The app that launched OpenCode had set permissions to "deny everything, then ask". It looks as if OpenCode took "deny" as "remove the tool" for sub-agents. With full access, or in plain OpenCode, sub-agents had their tools. I didn't rerun the original review to confirm the fix.
+
+## Tool names and arguments change
+
+- The Playwright browser server renamed an argument from `ref` to `target`. My test marked good calls as faults until I noticed.
+- Its `browser_evaluate` tool wants `function`, not `expression`.
+- MCP changes usually need the app restarted, not just a new chat.
+
+## What to do
+
+1. Test each tool on its own with one simple request, such as "open example.com and tell me the title".
+2. Check that the tool was called. A model can answer correctly by another route.
+3. If a tool is found but not called, log the request the server sends to the model and look for the tool in its list.
+4. Repeat step 1 after every update.
+
+## What this doesn't show
+
+- I tested these faults with Qwen4 and Inkling only.
+- The raw record of the 13-minute browser run wasn't kept.
+- Later versions of Strata, Codex and OpenCode may differ.

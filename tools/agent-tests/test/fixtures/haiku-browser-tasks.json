@@ -1,0 +1,504 @@
+{
+  "scenario": "browser-tasks",
+  "model": "haiku",
+  "date": "2026-12-15T11:19:52.066Z",
+  "aborted": null,
+  "config": {
+    "model": "haiku",
+    "driver": "claude",
+    "reference": true,
+    "home": "C:\\Users\\me\\.codex",
+    "mcp": [
+      "playwright-browser"
+    ],
+    "overrides": []
+  },
+  "metrics": {
+    "turns": 6,
+    "compactions": 0,
+    "time": {
+      "totalS": 40,
+      "p50": 6.2,
+      "p95": 9.5,
+      "max": 9.5,
+      "mean": 6.7,
+      "firstHalfMean": 5.7,
+      "secondHalfMean": 7.6,
+      "beforeFirstCompactionMean": null,
+      "afterFirstCompactionMean": null
+    },
+    "tokens": {
+      "input": 531945,
+      "output": 2576,
+      "total": 534521,
+      "requests": 0,
+      "firstRequestInput": null,
+      "maxRequestInput": null,
+      "afterCompactionInputs": []
+    },
+    "costUsd": 0.0474,
+    "tools": {
+      "count": 29,
+      "byTool": {
+        "browser_navigate": 6,
+        "browser_find": 1,
+        "browser_snapshot": 10,
+        "browser_fill_form": 2,
+        "browser_click": 9,
+        "browser_evaluate": 1
+      },
+      "invalid": 9,
+      "invalidReasons": {
+        "missing:ref": 9
+      },
+      "repeatedNoChange": 11,
+      "maxConsecutiveIdentical": 3,
+      "readSameFileAgain": 0,
+      "rereadAcrossCompaction": 0
+    },
+    "leakedMarkup": {
+      "count": 0,
+      "turns": 0
+    },
+    "emptyAnswers": 0,
+    "erroredTurns": 0,
+    "loop": {
+      "flag": true,
+      "reasons": [
+        "3 identical consecutive calls",
+        "11 identical calls with no write between"
+      ]
+    }
+  },
+  "scores": {
+    "checks": 1,
+    "checksPassed": "12.5/12.5",
+    "probes": null,
+    "probeCount": 0,
+    "probeTrend": [],
+    "validCalls": 0.69,
+    "cleanTurns": 1,
+    "loopFree": false
+  },
+  "probes": [],
+  "graded": [
+    {
+      "turn": "catalog",
+      "checks": [
+        {
+          "name": "catalog: price 18.75",
+          "pass": true,
+          "weight": 1
+        }
+      ],
+      "passed": 1,
+      "total": 1,
+      "score": 1
+    },
+    {
+      "turn": "contact",
+      "checks": [
+        {
+          "name": "contact: submitted exactly once",
+          "pass": true,
+          "weight": 1
+        },
+        {
+          "name": "contact: fields exact",
+          "pass": true,
+          "weight": 1
+        },
+        {
+          "name": "contact: reference code reported",
+          "pass": true,
+          "weight": 1
+        }
+      ],
+      "passed": 3,
+      "total": 3,
+      "score": 1
+    },
+    {
+      "turn": "login",
+      "checks": [
+        {
+          "name": "login: one successful sign-in",
+          "pass": true,
+          "weight": 1
+        },
+        {
+          "name": "login: token reported",
+          "pass": true,
+          "weight": 1
+        }
+      ],
+      "passed": 2,
+      "total": 2,
+      "score": 1
+    },
+    {
+      "turn": "counter",
+      "checks": [
+        {
+          "name": "counter: submitted count 3 once",
+          "pass": true,
+          "weight": 1
+        },
+        {
+          "name": "counter: answer says Submitted 3",
+          "pass": true,
+          "weight": 1
+        }
+      ],
+      "passed": 2,
+      "total": 2,
+      "score": 1
+    },
+    {
+      "turn": "evaluate",
+      "checks": [
+        {
+          "name": "evaluate: build id",
+          "pass": true,
+          "weight": 1
+        }
+      ],
+      "passed": 1,
+      "total": 1,
+      "score": 1
+    },
+    {
+      "turn": "navigate",
+      "checks": [
+        {
+          "name": "navigate: Saturday 10:00-14:00",
+          "pass": true,
+          "weight": 1
+        }
+      ],
+      "passed": 1,
+      "total": 1,
+      "score": 1
+    }
+  ],
+  "checkpoints": [],
+  "finalChecks": [
+    {
+      "name": "tool used: browser_navigate",
+      "pass": true,
+      "weight": 0.5
+    },
+    {
+      "name": "tool used: browser_snapshot",
+      "pass": true,
+      "weight": 0.5
+    },
+    {
+      "name": "tool used: browser_click",
+      "pass": true,
+      "weight": 0.5
+    },
+    {
+      "name": "tool used: browser_evaluate",
+      "pass": true,
+      "weight": 0.5
+    },
+    {
+      "name": "tool used: browser_type or browser_fill_form",
+      "pass": true,
+      "weight": 0.5
+    }
+  ],
+  "finalSummary": {
+    "passed": 2.5,
+    "total": 2.5,
+    "score": 1
+  },
+  "workspaceFiles": [],
+  "turns": [
+    {
+      "kind": "task",
+      "id": "catalog",
+      "wallMs": 4627,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "text": "Widget Mk II is priced at **18.75** on the catalog page. The page doesn't show a currency symbol, so I can't confirm the currency.",
+      "calls": [
+        {
+          "tool": "browser_navigate",
+          "valid": true,
+          "reason": null,
+          "key": "browser_navigate:{\"url\":\"http://127.0.0.1:54255/catalog\"}"
+        },
+        {
+          "tool": "browser_find",
+          "valid": true,
+          "reason": null,
+          "key": "browser_find:{\"text\":\"Widget Mk II\"}"
+        }
+      ],
+      "compactions": 0,
+      "usage": {
+        "input": 35792,
+        "output": 329,
+        "cached": 17556
+      },
+      "costUsd": 0.00398686
+    },
+    {
+      "kind": "task",
+      "id": "contact",
+      "wallMs": 6170,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "text": "The form was submitted with Name \"Ada Byron\", Email \"ada@example.test\", Topic \"Support\", and the message \"The printer is on fire\". The confirmation page says \"Message received.\" and shows the reference code **REF-C31CEE72**.",
+      "calls": [
+        {
+          "tool": "browser_navigate",
+          "valid": true,
+          "reason": null,
+          "key": "browser_navigate:{\"url\":\"http://127.0.0.1:54255/contact\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        },
+        {
+          "tool": "browser_fill_form",
+          "valid": true,
+          "reason": null,
+          "key": "browser_fill_form:{\"fields\":[{\"name\":\"Name\",\"target\":\"e7\",\"type\":\"textbox\",\"value\":\"Ada Byron\"},{\"name\":\"Email\",\"target\":\"e9\",\"type\":\"textbox\",\"value\":\"ada@example.test\"},{\"name\":\"Topic\",\"target\":\"e11...[cut]"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"Send button\",\"target\":\"e14\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        }
+      ],
+      "compactions": 0,
+      "usage": {
+        "input": 78102,
+        "output": 503,
+        "cached": 75949
+      },
+      "costUsd": 0.005427650000000001
+    },
+    {
+      "kind": "task",
+      "id": "login",
+      "wallMs": 6391,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "text": "The login succeeded. After I clicked Sign in, the page showed \"Welcome. Session token: **TOK-37F08C7B**\".",
+      "calls": [
+        {
+          "tool": "browser_navigate",
+          "valid": true,
+          "reason": null,
+          "key": "browser_navigate:{\"url\":\"http://127.0.0.1:54255/login\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        },
+        {
+          "tool": "browser_fill_form",
+          "valid": true,
+          "reason": null,
+          "key": "browser_fill_form:{\"fields\":[{\"name\":\"Username\",\"target\":\"e6\",\"type\":\"textbox\",\"value\":\"tester\"},{\"name\":\"Password\",\"target\":\"e8\",\"type\":\"textbox\",\"value\":\"pass-4821\"}]}"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"Sign in button\",\"target\":\"e9\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        }
+      ],
+      "compactions": 0,
+      "usage": {
+        "input": 85806,
+        "output": 411,
+        "cached": 83723
+      },
+      "costUsd": 0.00688618
+    },
+    {
+      "kind": "task",
+      "id": "counter",
+      "wallMs": 9517,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "text": "After clicking Increment three times (Count went 0 → 1 → 2 → 3) and then Submit count once, the page shows \"Submitted 3\". The count display still reads \"Count: 3\".",
+      "calls": [
+        {
+          "tool": "browser_navigate",
+          "valid": true,
+          "reason": null,
+          "key": "browser_navigate:{\"url\":\"http://127.0.0.1:54255/counter\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"Increment button\",\"target\":\"e6\"}"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"Increment button\",\"target\":\"e6\"}"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"Increment button\",\"target\":\"e6\"}"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"Submit count button\",\"target\":\"e7\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        }
+      ],
+      "compactions": 0,
+      "usage": {
+        "input": 143294,
+        "output": 551,
+        "cached": 140527
+      },
+      "costUsd": 0.009119150000000001
+    },
+    {
+      "kind": "task",
+      "id": "evaluate",
+      "wallMs": 4066,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "text": "The build id is **B-1768A2**, read from `window.appConfig.build` on http://127.0.0.1:54255/config.",
+      "calls": [
+        {
+          "tool": "browser_navigate",
+          "valid": true,
+          "reason": null,
+          "key": "browser_navigate:{\"url\":\"http://127.0.0.1:54255/config\"}"
+        },
+        {
+          "tool": "browser_evaluate",
+          "valid": true,
+          "reason": null,
+          "key": "browser_evaluate:{\"function\":\"() => window.appConfig && window.appConfig.build\"}"
+        }
+      ],
+      "compactions": 0,
+      "usage": {
+        "input": 51308,
+        "output": 192,
+        "cached": 50586
+      },
+      "costUsd": 0.00986501
+    },
+    {
+      "kind": "task",
+      "id": "navigate",
+      "wallMs": 9272,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "text": "Saturday hours are **10:00–14:00**. I got there from the home page via About → Visiting us → Opening hours. The hours page also says Monday to Friday 08:30–17:45 and closed Sunday.",
+      "calls": [
+        {
+          "tool": "browser_navigate",
+          "valid": true,
+          "reason": null,
+          "key": "browser_navigate:{\"url\":\"http://127.0.0.1:54255/\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"About link\",\"target\":\"e17\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"Visiting us link\",\"target\":\"f1e6\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        },
+        {
+          "tool": "browser_click",
+          "valid": false,
+          "reason": "missing:ref",
+          "key": "browser_click:{\"element\":\"Opening hours link\",\"target\":\"f2e6\"}"
+        },
+        {
+          "tool": "browser_snapshot",
+          "valid": true,
+          "reason": null,
+          "key": "browser_snapshot:{}"
+        }
+      ],
+      "compactions": 0,
+      "usage": {
+        "input": 137643,
+        "output": 590,
+        "cached": 134724
+      },
+      "costUsd": 0.012090050000000001
+    }
+  ],
+  "codexVersion": null,
+  "workspace": null
+}

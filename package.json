@@ -1,0 +1,12 @@
+{
+  "name": "tigerweight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tools and test results for running big AI models on a 16 GB graphics card",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "router": "node tools/router/router.mjs",
+    "test": "node --test \"tools/**/*.test.mjs\""
+  }
+}

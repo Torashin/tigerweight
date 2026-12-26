@@ -1,0 +1,26 @@
+{
+  "model": "my-coding-model",
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8094",
+    "ANTHROPIC_AUTH_TOKEN": "local",
+    "ANTHROPIC_API_KEY": "",
+    "ANTHROPIC_MODEL": "my-coding-model",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "my-coding-model",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "my-coding-model",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "my-coding-model",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "my-coding-model",
+    "ANTHROPIC_SMALL_FAST_MODEL": "my-coding-model",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "my-coding-model",
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "131072",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "16384",
+    "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "ENABLE_TOOL_SEARCH": "true",
+    "API_TIMEOUT_MS": "1800000"
+  },
+  "permissions": {
+    "defaultMode": "default",
+    "deny": ["WebSearch", "Agent"]
+  }
+}

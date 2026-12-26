@@ -1,0 +1,22 @@
+{
+  "port": 8094,
+  "enginePort": 8093,
+  "models": {
+    "my-coding-model": "my-coding-profile",
+    "my-general-model": "my-general-profile"
+  },
+  "strata": {
+    "controlDir": "%LOCALAPPDATA%\\Programs\\Strata\\control",
+    "componentsDir": "%LOCALAPPDATA%\\Strata\\components",
+    "profilesDir": "%APPDATA%\\Strata\\profiles",
+    "env": {}
+  },
+  "flags": {
+    "ROUTER_CHAT_COMMANDS": "1",
+    "ROUTER_POLICY_NO_SWITCH_AUX": "1",
+    "ROUTER_TRIM_RAM_AT_LOAD": "0",
+    "ROUTER_VRAM_SPILL_RELOAD": "0",
+    "ROUTER_CACHE_REWARM": "0",
+    "ROUTER_VRAM_SIZE_AT_LOAD": "0"
+  }
+}
