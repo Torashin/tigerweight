@@ -49,6 +49,14 @@ Runs 1 to 5 were on 20 December 2026, and runs 6 and 7 the day after.
 
 RAM was not measured alongside these three, so don't read them as a rule. Run 6 had only 4,346 experts on the card and still wrote at about 90, probably because the rest were in RAM. [RAM decides the speed](ram-decides-speed.md) compares runs 5 and 6 in detail.
 
+### If the mouse won't move
+
+Windows-MCP 0.9.1 has a fault. If you move the mouse just after clicking Allow, every later mouse or keyboard call can fail with `CONTROL_PREEMPTED` and `state: ai`. I reproduced it in a small test of its control code.
+
+Windows-MCP has since [fixed it](https://github.com/CursorTouch/Windows-MCP/pull/753), but on 1 January 2027 no release contained the fix yet. Use a release newer than 0.9.1 once there is one. I applied that fix and [a related one](https://github.com/CursorTouch/Windows-MCP/pull/770) to my copy of 0.9.1. The small test then passed, and so did Windows-MCP's own 534 control tests. I haven't yet repeated a full desktop job with it.
+
+jkind9 first reported this to me, with [a different workaround](t3-qwen4.md#test-mouse-control-separately).
+
 ### What didn't clearly help
 
 - **Shorter screen text.** Removing the taskbar and padding cut the tool's text by 28%. Together with the advice to batch actions, the model wrote 30% less. The run still took longer, because it wrote more slowly that time.
