@@ -28,7 +28,7 @@ The answer wasn't always the obvious one. The last step put *less* of the model 
 
 **4. A drafter is a massive speed-up.** This is a tiny helper model that guesses the next few words for the big one to check. Gemma 4 12B went from 37 to 70 tokens per second, and Qwen3.8 27B from 23 to 41. It slowed one model down, so [test it](wiki/settings-tried.md#drafting).
 
-**5. Make Windows clear out its RAM first.** Programs sit on memory they aren't using. Windows can move that to the drive, but it often won't until it has to. In my test this freed about 6 GB without my closing anything, and the same settings went from about 40 to about 90 tokens per second. [How it works](wiki/ram-decides-speed.md#the-trick-make-windows-let-go).
+**5. Make Windows clear out its RAM first.** Programs sit on memory they aren't using. Windows can move that to the drive, but it often won't until it has to. In my test on a full PC, this freed about 4 GB without my closing anything, and the same settings went from about 60 to about 90 tokens per second. [How it works](wiki/ram-decides-speed.md#the-trick-make-windows-let-go).
 
 **6. Don't load everything at the start.** Every new chat used to take ages to start answering its first message. My coding agent was sending 38,000 tokens or more before I had typed a word: every tool it might need, plus long instructions written for a different model. Now it searches for a tool when it needs one, and the instructions are a few lines. A new chat starts at about 3,400 tokens, and the long wait has gone. [How to do it](wiki/tool-calling.md#tool-lists-fill-the-prompt).
 

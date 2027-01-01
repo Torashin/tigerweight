@@ -49,7 +49,22 @@ Windows doesn't do this early by itself. Programs keep hold of memory they used 
 
 [`trim-ram.ps1`](../tools/router/trim-ram.ps1) asks for it on purpose. It tells Windows to take back the memory that every program is holding. Programs quickly fetch what they really use, and the rest can go to the drive. Load the model straight after, before it fills up again. The [router](../tools/router/README.md) can do both for you.
 
-In daily use the script has freed 0.9 to 2.6 GiB at a time, starting from a PC with 17 to 23 GiB already available. I haven't measured it on a crowded PC, where there should be more to gain.
+In daily use the script has freed 0.9 to 2.6 GiB at a time, starting from a PC with 17 to 23 GiB already available. On a full PC it freed more, as the next section shows.
+
+## Does the script help on a full PC?
+
+**Yes. Qwen4 went from about 60 to about 90 tokens/s on average.** On 1 January 2027 I ran a dummy program that took RAM until about 7 GiB was available, then left it idle. I loaded the same model with and without the script, twice each way for each group of settings. Each load wrote three short answers.
+
+| Strata settings for RAM kept back | Script | RAM available, engine's reading (GiB) | Short answers (tokens/s) |
+|---|---|---|---|
+| 7 and 4, the starting settings above | No | 4.0 and 3.3 | 46 to 81 |
+| 7 and 4 | Yes | 11.0 and 11.4 | 87 to 102 |
+| 3 and 1 | No | 3.0 and 2.8 | 46 to 64 |
+| 3 and 1 | Yes | 11.4 and 11.8 | 88 to 99 |
+
+- **RAM freed:** by Windows' reading, the script added 3.5 to 4 GiB straight away. The engine's readings in the table differ by more, probably because it takes them later, while it loads.
+- **RAM left over:** without the script, Windows had less than 1 GiB free while the model ran. With it, 3.5 to 4.2 GiB stayed free.
+- **Lower reserves didn't help a full PC by themselves.** The script did.
 
 ## A desktop job, before and after
 
@@ -67,7 +82,7 @@ What it does show is how much a crowded PC can cost.
 
 ## What to do
 
-1. **Free RAM before loading.** Close programs you don't need, check "Available" in Task Manager, then load the model. About 18 GiB there was fast here and 12 GiB was slow. I haven't found the minimum.
+1. **Free RAM before loading.** Close programs you don't need, check "Available" in Task Manager, then load the model. About 18 GiB there was fast here and 12 GiB was slow. In the script test, 10.4 to 11 GiB was fast when I loaded straight after running the script, so treat "Available" as a rough guide. I haven't found the minimum.
 2. **Free graphics memory too.** Browsers, video players and screen recorders all use some.
 3. **Let Strata use more RAM.** In the app, choose "Full performance" rather than "Leave room for my work".
 4. **Only if you still need more, lower the reserves by hand.** I use the values below, but load 5 was just as fast without them. [Strata's documentation](https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md) warns against a small headroom on Windows: in its test, free RAM fell to 0.9 GiB during loading. Save your work first. Open your profile in `%APPDATA%\Strata\profiles`. Its `source_config` line gives the path of the run configuration file. Make a copy of that file, then add these lines inside its `"env": { }` section:
@@ -82,12 +97,13 @@ What it does show is how much a crowded PC can cost.
 
 ## What this doesn't show
 
-- Each load was tested once, on one PC, with one model. Repeat loads could differ.
+- Each load in the first test was run once, and each in the script test twice, on one PC, with one model. Repeat loads could differ.
 - Load 6 had plenty of RAM and was still slow. The cause is not known. It read files through the Windows cache, but so did load 2, and something else may have been using the PC.
 - The amount of graphics memory used by other programs wasn't controlled, and it affects how many experts fit on the card.
-- The big gain came from Windows being short of RAM in load 2, not from the script. The script does the same job more gently, but I haven't shown that it frees as much.
+- In the first test, the big gain between loads 1 and 5 came from Windows being short of RAM in load 2, not from the script. The script test compares loads with and without it, but I haven't shown that the script frees as much as load 2 did.
+- The script test filled the RAM with a dummy program that sat idle. Real programs take back the memory they use, so the gain could be smaller.
 - In load 7, "about 21" is an estimate from Windows' own reading, because the engine didn't log its figure.
 
 To run a test like this on your own PC, use the [load test](../tools/load-test/README.md). Another version of Qwen4 also gained from [using more RAM](settings-tried.md#ram-the-engine-leaves-free).
 
-The numbers for each answer are in [ram-test.csv](data/ram-test.csv).
+The numbers for each answer are in [ram-test.csv](data/ram-test.csv) and [ram-script-test.csv](data/ram-script-test.csv).

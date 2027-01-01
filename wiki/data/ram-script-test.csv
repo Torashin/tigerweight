@@ -1,0 +1,9 @@
+run,ram_keep_gib,ram_headroom_gib,script,windows_available_before_gib,windows_available_after_script_gib,engine_available_gib,experts_on_gpu,short1_tok_s,short2_tok_s,short3_tok_s,lowest_free_ram_while_answering_gib
+1,7,4,no,6.93,,4.03,5189,46.3,68.2,77.8,0.4
+2,7,4,yes,6.96,10.38,10.97,5212,87.1,92.8,97.3,3.66
+3,3,1,no,6.88,,3.04,5212,46.5,55.5,57.7,0.73
+4,3,1,yes,6.78,10.5,11.38,5771,88.2,93.5,98.9,3.63
+5,7,4,no,6.91,,3.30,5771,54.3,71.6,81,0.29
+6,7,4,yes,6.77,10.49,11.42,5817,88.4,94.1,101.9,3.53
+7,3,1,no,6.73,,2.76,5744,51.2,63.7,64.1,0.52
+8,3,1,yes,7.05,11.01,11.78,5821,91,88.6,98.5,3.57
