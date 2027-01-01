@@ -4,6 +4,8 @@
 
 **I haven't tested any of this myself.** My card is an AMD one. This page comes from Strata's documentation, its source code and results other people have published, all read on 26 December 2026 at version 0.2.44.
 
+For a community test on a 16 GB RTX 5070 Ti, see [Qwen4 in T3 Code with Codex and Basalt](t3-qwen4.md).
+
 ## Before you start
 
 1. **Update the graphics driver** with the NVIDIA app or from [nvidia.com/drivers](https://www.nvidia.com/drivers), then restart. Strata's normal NVIDIA engine needs driver 580 or newer.
