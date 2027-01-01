@@ -44,6 +44,7 @@ Everything I learned while getting big AI models to run on a gaming PC, includin
 - [Tool calling](tool-calling.md): when the model finds a tool and doesn't use it
 - [Desktop and browser control](desktop-and-browser.md): letting it use the PC, and doing so safely
 - [Clicks that miss](screenshot-coordinates.md): why clicks land in the wrong place
+- [Making pictures](making-pictures.md): two picture models on the same card, and what made them faster
 
 **Checking and fixing**
 - [Testing models](testing-models.md): how I tested, and how the tests misled me

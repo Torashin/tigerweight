@@ -14,6 +14,7 @@ These are my own and have no repo of their own. They need [Node.js](https://node
 | [Load test](load-test/README.md) | Loads a model with one setting changed, and records its speed and memory | Rewritten from the script behind the [RAM result](../wiki/ram-decides-speed.md). This version was tested with a stand-in engine only |
 | [Agent tests](agent-tests/README.md) | Gives a model long, realistic jobs through Codex or Claude Code, and marks them | The scripts behind most scores in the wiki, with file locations changed |
 | [Claude Code on a local model](claude-code-local/README.md) | Settings that run Claude Code on your own model, apart from your normal setup | A shorter version of the setup I use. This version was tested with a stand-in server only |
+| [Quicker Qwen-Image edits](qwen-image-edit/README.md) | A ComfyUI add-on that lets Qwen-Image 2.1 Turbo edit pictures on my AMD card | I use it, and tested it with a handful of edits. It needs ComfyUI, not Node.js |
 
 To check them, run `npm test` in the main folder. It needs no model or graphics card. One of the tests uses Codex, so install that first.
 
