@@ -11,10 +11,12 @@ import { loadGuardConfig } from './guard-config.mjs';
 import { createVramGuard } from './vram-guard.mjs';
 import { writeCommandReply } from './chat-commands.mjs';
 import { applyMessagesPolicies, messagesPath, requestKind, streamError } from './anthropic.mjs';
+import { createBasalt } from './basalt.mjs';
 import { loadSettings } from './settings.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const settings = loadSettings();
+const basalt = settings.basalt ? createBasalt(settings) : null;
 const control = settings.controlDir;
 const python = path.join(control, 'python', 'python.exe');
 const strataCli = path.join(control, 'strata.py');
@@ -49,6 +51,7 @@ const queue = [];
 
 const modelOf = profile => Object.keys(profiles).find(id => profiles[id] === profile) ?? null;
 const guardConfig = loadGuardConfig(settings.flags);
+if (basalt && guardConfig.sizeAtLoad) throw new Error('ROUTER_VRAM_SIZE_AT_LOAD needs a Strata profile');
 const guard = guardConfig.enabled ? createVramGuard({
   cfg: guardConfig,
   upstream,
@@ -59,11 +62,13 @@ const guard = guardConfig.enabled ? createVramGuard({
     lock: () => { switching = true; },
     unlock: () => { switching = false; processQueue(); },
     activeProfile: () => activeProfile,
+    basalt,
     modelOf,
     restart: async profile => {
       await log(`restarting profile ${profile}`);
       await stopAll();
       await startProfile(profile);
+      if (basalt) await basalt.control('load');
       lastResponseHadToolCall = false;
     },
     unload: () => stopAll(),
@@ -114,6 +119,7 @@ const STATUS_RETRY_MS = 2_000;
 const STATUS_ATTEMPTS = 6;
 
 async function status(profile) {
+  if (basalt) return { state: await basalt.health() ? 'ready' : 'stopped' };
   for (let attempt = 1; ; attempt += 1) {
     try {
       return await strata(['runtime', 'status', '--profile', profile, '--json'], true);
@@ -134,8 +140,10 @@ async function stop(profile) {
 }
 
 async function stopAll() {
+  if (basalt) await basalt.control('unload');
   activeProfile = null;
   activeRuntime = null;
+  if (basalt) return;
   for (const profile of guard ? guard.runtimeNames(profileNames) : profileNames) {
     await stop(profile);
   }
@@ -143,6 +151,14 @@ async function stopAll() {
 
 async function startProfile(profile) {
   const runtime = guard ? await guard.runtimeFor(profile) : profile;
+  if (basalt) await basalt.start();
+  else await startStrata(runtime);
+  activeProfile = profile;
+  activeRuntime = runtime;
+  guard?.onStarted();
+}
+
+async function startStrata(runtime) {
   const started = await strata([
     'runtime', 'start', '--profile', runtime,
     '--die-with-pid', String(process.pid), '--wait', '120', '--json',
@@ -150,9 +166,6 @@ async function startProfile(profile) {
   if (!started.ok || started.state !== 'ready') {
     throw new Error(`Strata profile ${runtime} did not become ready`);
   }
-  activeProfile = profile;
-  activeRuntime = runtime;
-  guard?.onStarted();
 }
 
 function clearGraceTimer() {
@@ -190,7 +203,7 @@ async function ensureProfileAndRun(item) {
 
     if (activeProfile !== item.desired) {
       await log(`switching profile ${activeProfile ?? 'none'} -> ${item.desired} for ${item.model}`);
-      await stopAll();
+      if (!basalt) await stopAll();
       if (item.signal.aborted) {
         throw new Error('Client disconnected while switching model');
       }
@@ -318,7 +331,7 @@ const server = createServer(async (request, response) => {
   if (request.method === 'GET' && ['/models', '/v1/models'].includes(url.pathname)) {
     json(response, 200, {
       object: 'list',
-      data: Object.keys(profiles).map(id => ({ id, object: 'model', created: 0, owned_by: 'strata' })),
+      data: Object.keys(profiles).map(id => ({ id, object: 'model', created: 0, owned_by: basalt ? 'basalt' : 'strata' })),
     });
     return;
   }
@@ -509,5 +522,5 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(settings.port, '127.0.0.1', async () => {
-  await log(`listening on http://127.0.0.1:${settings.port}; Strata upstream ${upstream}; policies ${policyConfig.enabled ? JSON.stringify(policyConfig) : 'off'}; vram guard ${guard ? guard.describe() : 'off'}`);
+  await log(`listening on http://127.0.0.1:${settings.port}; ${basalt ? 'Basalt' : 'Strata'} upstream ${upstream}; policies ${policyConfig.enabled ? JSON.stringify(policyConfig) : 'off'}; vram guard ${guard ? guard.describe() : 'off'}`);
 });

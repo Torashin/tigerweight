@@ -10,11 +10,12 @@ const expand = (text, env) => text.replace(/%([^%]+)%/g, (whole, name) => env[na
 
 export function parseSettings(raw, env = process.env) {
   const { port = 8094, enginePort = 8093, models, strata = {}, flags = {} } = raw;
-  if (!models || !Object.keys(models).length) throw new Error('settings: "models" must map at least one model id to a Strata profile name');
+  if (!models || !Object.keys(models).length) throw new Error('settings: "models" must map at least one model id to a profile name');
   return {
     port,
     upstream: `http://127.0.0.1:${enginePort}`,
     models,
+    basalt: raw.basalt,
     controlDir: expand(strata.controlDir ?? '%LOCALAPPDATA%\\Programs\\Strata\\control', env),
     componentsDir: expand(strata.componentsDir ?? '%LOCALAPPDATA%\\Strata\\components', env),
     profilesDir: expand(strata.profilesDir ?? '%APPDATA%\\Strata\\profiles', env),
