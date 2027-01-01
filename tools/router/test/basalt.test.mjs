@@ -1,3 +1,6 @@
+import { samplerScript } from '../gpu-counters.mjs';
+import { createVramGuard } from '../vram-guard.mjs';
+import { loadGuardConfig } from '../guard-config.mjs';
 import { devNull } from 'node:os';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -80,4 +83,28 @@ test('start on loopback, wait through 503 and leave the lazy listener running', 
 test('a 200 response alone does not prove that loading succeeded', async () => {
   const engine = createBasalt(config, async () => Response.json(info));
   await assert.rejects(engine.control('load'), /did not load/);
+});
+
+test('only the selected backend contributes engine counters', () => {
+  assert.match(samplerScript(3), /strata-q4-lite/);
+  assert.doesNotMatch(samplerScript(3), /basalt/);
+  assert.match(samplerScript(3, 42, true), /Get-Process -Name 'basalt'/);
+  assert.doesNotMatch(samplerScript(3, 42, true), /strata/i);
+});
+
+test('status follows a surviving Basalt listener through idle unload and exit', async () => {
+  let current = { ...info, loaded: true };
+  const router = {
+    activeProfile: () => null, modelOf: () => 'qwen', log: async () => {},
+    basalt: { profile: 'local', health: async () => current },
+  };
+  const guard = createVramGuard({
+    router, cfg: loadGuardConfig({ ROUTER_CHAT_COMMANDS: '1' }),
+    startSampler: () => null,
+  });
+  assert.match(await guard.runCommand('/status'), /Loaded: qwen/);
+  current = info;
+  assert.match(await guard.runCommand('/status'), /Loaded: none/);
+  current = null;
+  assert.match(await guard.runCommand('/status'), /Loaded: none/);
 });

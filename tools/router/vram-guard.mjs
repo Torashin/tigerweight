@@ -22,6 +22,7 @@ export function createVramGuard({ cfg, router, upstream, profilesDir, sizedDir, 
 
   const sampler = cfg.needsCounters
     ? startSampler({
+      basalt: Boolean(router.basalt),
       intervalSeconds: cfg.sampleSeconds,
       log,
       onSample: summary => {
