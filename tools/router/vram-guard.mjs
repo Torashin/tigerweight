@@ -22,6 +22,7 @@ export function createVramGuard({ cfg, router, upstream, profilesDir, sizedDir, 
 
   const sampler = cfg.needsCounters
     ? startSampler({
+      basalt: Boolean(router.basalt),
       intervalSeconds: cfg.sampleSeconds,
       log,
       onSample: summary => {
@@ -46,7 +47,7 @@ export function createVramGuard({ cfg, router, upstream, profilesDir, sizedDir, 
   }
 
   async function restartActive() {
-    const profile = router.activeProfile();
+    const profile = router.activeProfile() ?? router.basalt?.profile;
     if (!profile) throw new Error('no model is loaded');
     lastSizing = null;
     lastRewarm = null;
@@ -76,6 +77,10 @@ export function createVramGuard({ cfg, router, upstream, profilesDir, sizedDir, 
   // record isn't enough, because the engine can unload itself when idle, or exit, without the router hearing of it.
   async function isLoaded() {
     try {
+      if (router.basalt) {
+        const info = await router.basalt.health();
+        return info ? info.loaded ?? null : false;
+      }
       const response = await fetchFn(`${upstream}/health`, { signal: AbortSignal.timeout(3_000) });
       const { loaded } = await response.json();
       return typeof loaded === 'boolean' ? loaded : null;
@@ -147,8 +152,9 @@ export function createVramGuard({ cfg, router, upstream, profilesDir, sizedDir, 
     command: (api, payload, headers) => (cfg.chatCommands ? chatCommand(api, payload, headers) : null),
 
     async runCommand(command) {
+      // A single Basalt listener can outlive this router.
+      const profile = router.activeProfile() ?? router.basalt?.profile;
       if (command === '/status') {
-        const profile = router.activeProfile();
         return statusText({
           profile,
           model: profile ? router.modelOf(profile) : null,
@@ -162,10 +168,9 @@ export function createVramGuard({ cfg, router, upstream, profilesDir, sizedDir, 
         });
       }
       if (command === '/reload') {
-        if (!router.activeProfile()) return 'No model is loaded, so there is nothing to reload.';
+        if (!profile) return 'No model is loaded, so there is nothing to reload.';
         return reloadSummary(await reloads.runNow('/reload'));
       }
-      const profile = router.activeProfile();
       if (!profile) return 'No model is loaded.';
       const result = await reloads.runNow('/unload', () => router.unload());
       return result.ok ? `Unloaded ${router.modelOf(profile) ?? profile}. The next request loads its model again.` : `Unload failed: ${result.error}`;

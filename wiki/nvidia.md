@@ -72,7 +72,7 @@ The next message normally starts the engine again. Some people found that a long
 |---|---|
 | The guide's steps, prompts and Codex settings | The same |
 | [`trim-ram.ps1`](../tools/router/trim-ram.ps1) | Should work the same. It uses Windows, not the graphics driver |
-| The [router](../tools/router/README.md) | Untested. Loading models should work the same. Its automatic reload assumes a 16 GB card, so [change that number](../tools/router/README.md#optional-features) first |
+| The [router](../tools/router/README.md) | Launch, status, reload and unload worked [with Basalt on an RTX 5070 Ti](t3-qwen4.md#separate-server-readiness-from-gpu-use). Automatic spill reload remains untested on that setup. Its automatic reload assumes a 16 GB card, so [change that number](../tools/router/README.md#optional-features) first |
 | The router's `ROUTER_VRAM_SIZE_AT_LOAD` | Leave it off. Its numbers were measured on my card, and it doesn't act on the guide's model anyway |
 | Any setting with `HIP` in its name, such as `STRATA_HIP_WMMA` | Ignore it. HIP is AMD's version of CUDA |
 | Notes about ROCm | Ignore them. LM Studio and llama.cpp use CUDA on NVIDIA cards |

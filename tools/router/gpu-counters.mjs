@@ -1,6 +1,6 @@
 // Windows GPU memory counters from one long-lived PowerShell process (one Get-Counter call per interval, not one process
 // per sample). Counters: \GPU Adapter Memory(*)\Dedicated|Shared Usage and \GPU Process Memory(pid_<engine>_*)\... for
-// the Strata engine processes (strata-q4-lite, strata, strata-inkling under ...\Strata\components\). Values are bytes.
+// Basalt or the Strata engine processes (strata-q4-lite, strata, strata-inkling under ...\Strata\components\). Values are bytes.
 // The engine's shared usage is never zero: its pinned RAM experts count as shared.
 import { spawn } from 'node:child_process';
 
@@ -9,11 +9,12 @@ const ENGINE_NAMES = ['strata-q4-lite', 'strata', 'strata-inkling'];
 
 // The loop ends when the router process is gone: Windows does not end a child with its parent, and the supervisor
 // restarts the router.
-export function samplerScript(intervalSeconds, parentPid = process.pid) {
+export function samplerScript(intervalSeconds, parentPid = process.pid, basalt = false) {
+  const processes = basalt ? "@(Get-Process -Name 'basalt')" : `@(Get-Process -Name ${ENGINE_NAMES.map(n => `'${n}'`).join(',')} | Where-Object { $_.Path -like '*\\Strata\\components\\*' })`;
   return `
 $ErrorActionPreference = 'SilentlyContinue'
 while (Get-Process -Id ${parentPid}) {
-  $procs = @(Get-Process -Name ${ENGINE_NAMES.map(n => `'${n}'`).join(',')} | Where-Object { $_.Path -like '*\\Strata\\components\\*' })
+  $procs = ${processes}
   $paths = @('\\GPU Adapter Memory(*)\\Dedicated Usage', '\\GPU Adapter Memory(*)\\Shared Usage')
   foreach ($p in $procs) { $paths += "\\GPU Process Memory(pid_$($p.Id)_*)\\Dedicated Usage"; $paths += "\\GPU Process Memory(pid_$($p.Id)_*)\\Shared Usage" }
   $s = Get-Counter -Counter $paths -MaxSamples 1
@@ -92,7 +93,7 @@ export function summarize(sample) {
 }
 
 // Starts the sampler. latest() is the last summary; next(timeoutMs) waits for a sample taken after the call.
-export function startCounterSampler({ intervalSeconds = 3, log = () => {}, onSample = () => {}, spawnFn = spawn, restartMs = 30_000 } = {}) {
+export function startCounterSampler({ basalt = false, intervalSeconds = 3, log = () => {}, onSample = () => {}, spawnFn = spawn, restartMs = 30_000 } = {}) {
   let latest = null;
   let waiters = [];
   let child = null;
@@ -107,7 +108,7 @@ export function startCounterSampler({ intervalSeconds = 3, log = () => {}, onSam
   };
 
   const launch = () => {
-    child = spawnFn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', samplerScript(intervalSeconds)], {
+    child = spawnFn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', samplerScript(intervalSeconds, process.pid, basalt)], {
       windowsHide: true,
       stdio: ['ignore', 'pipe', 'ignore'],
     });

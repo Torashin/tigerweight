@@ -89,7 +89,7 @@ A chat window is only the start. An agent such as Codex lets the model read file
    ```
 
 2. In Strata, open **More**, then **Serving**. Copy the **API base URL** and the **Model ID**.
-3. In File Explorer, type `%USERPROFILE%` in the address bar. Open the `.codex` folder there, or make one.
+3. In File Explorer, type `%USERPROFILE%` in the address bar. Open the `.codex` folder there, or make one. If you use a separate Codex home, edit that folder instead.
 4. Open `config.toml` in that folder with Notepad. If it exists, make a copy first. You can put the copy back to return to your old settings. If it doesn't exist, make a new file. When you save it, set **Save as type** to **All files** and name it `config.toml`.
 5. Put these lines at the top, with your own Model ID:
 
@@ -170,9 +170,9 @@ Tools let the model search the web, use a browser or control Windows. Most come 
 apps = false
 ```
 
-With several tools, it is better to let the agent [search for them when needed](wiki/tool-calling.md#tool-lists-fill-the-prompt). My chats went from 38,000 tokens or more at the start to about 3,400.
+With several tools, you can let the agent [search for them when needed](wiki/tool-calling.md#tool-lists-fill-the-prompt). My chats went from 38,000 tokens or more at the start to about 3,400.
 
-**If Qwen4 finds a tool but doesn't use it,** that is probably a [known fault](wiki/tool-calling.md), not a weak model. It happens when Codex is set to search for tools instead of listing them.
+**If Qwen4 finds a tool but doesn't use it,** that is probably a [known fault](wiki/tool-calling.md), not a weak model. It happens when Codex is set to search for tools instead of listing them. If the tool is missing on the first turn, [check that the server is ready](wiki/t3-qwen4.md#check-tools-on-the-first-turn).
 
 Letting a model control your mouse and keyboard works too. Leave it until last, read the [safety advice](wiki/desktop-and-browser.md#safety-first) and stay at the PC.
 

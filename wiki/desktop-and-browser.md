@@ -55,7 +55,7 @@ Windows-MCP 0.9.1 has a fault. If you move the mouse just after clicking Allow, 
 
 Windows-MCP has since [fixed it](https://github.com/CursorTouch/Windows-MCP/pull/753), but on 1 January 2027 no release contained the fix yet. Use a release newer than 0.9.1 once there is one. I applied that fix and [a related one](https://github.com/CursorTouch/Windows-MCP/pull/770) to my copy of 0.9.1. The small test then passed, and so did Windows-MCP's own 534 control tests. I haven't yet repeated a full desktop job with it.
 
-jkind9 first reported this to me, with [a different workaround](t3-qwen4.md#test-mouse-control-separately).
+[The workaround on the NVIDIA PC](t3-qwen4.md#test-mouse-control-separately) waited a second after approval and released a stuck control session. PR 753 honours the grace period after Allow and retries the visual acknowledgement when it failed. PR 770 fixes a separate race when a hook sees control end. The local test found no extra fault that needs the workaround. Use the upstream fixes and keep takeover protection on.
 
 ### What didn't clearly help
 
