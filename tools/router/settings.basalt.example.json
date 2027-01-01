@@ -1,0 +1,41 @@
+{
+  "port": 8094,
+  "enginePort": 8080,
+  "models": {
+    "qwen4": "basalt-128k"
+  },
+  "basalt": {
+    "executable": "C:/AI/basalt/bin/basalt.exe",
+    "pack": "C:/AI/models/Qwen4-35B-A3B-STQ-3.000bpw-16GB-v4.basalt",
+    "context": 131072,
+    "idleSeconds": 600,
+    "log": "C:/AI/basalt.log",
+    "args": [
+      "--kv",
+      "nvfp4",
+      "--vision",
+      "dynamic",
+      "--ple-io",
+      "direct",
+      "--drafter",
+      "dflash2",
+      "--spec",
+      "8",
+      "--vram-reserve-mib",
+      "768",
+      "--ram-reserve-mib",
+      "4096",
+      "--max-running",
+      "1",
+      "--reasoning-effort",
+      "none",
+      "--request-lines"
+    ]
+  },
+  "flags": {
+    "ROUTER_CHAT_COMMANDS": "1",
+    "ROUTER_POLICY_NO_SWITCH_AUX": "1",
+    "ROUTER_POLICY_LOOP_BREAKER": "1",
+    "ROUTER_LOOP_NO_TOOLS_AT": "5"
+  }
+}
