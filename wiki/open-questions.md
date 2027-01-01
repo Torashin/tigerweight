@@ -40,4 +40,4 @@
 
 ## Not sent to the projects yet
 
-None of the [branches in my fork](https://github.com/Torashin/Strata/branches) has been submitted to Strata. Some may already be out of date.
+Neither of the [two fixes in my fork](https://github.com/Torashin/Strata/tree/integrate/upstream-v0.2.49) has been submitted to Strata. They are based on version 0.2.49 and may go out of date.

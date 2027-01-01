@@ -23,7 +23,7 @@ A fork is a copy of someone else's project with changes. The original authors di
 
 | Fork | Original | What I changed | Why it's here |
 |---|---|---|---|
-| [Strata](https://github.com/Torashin/Strata/branches) | [Niko1221/Strata](https://github.com/Niko1221/Strata) | Four small fixes, listed below | It runs the models |
+| [Strata](https://github.com/Torashin/Strata/tree/integrate/upstream-v0.2.49) | [Niko1221/Strata](https://github.com/Niko1221/Strata) | Two small fixes for Qwen4, listed below | It runs the models |
 | [Task-record harness](https://github.com/Torashin/TaskSystemAudabilityHarness) | [jkind9/TaskSystemAudabilityHarness](https://github.com/jkind9/TaskSystemAudabilityHarness) | Working rules, thinking levels and choice of model for each job | I used it to keep records while I worked with Claude Code and Codex |
 | [VISOR](https://github.com/Torashin/VISOR) | [SirjohnQC/VISOR](https://github.com/SirjohnQC/VISOR) | Person detection, and more reliable waking and brightness | It darkens the screen when I walk away. It also [blacked out the model's screenshots](../wiki/desktop-and-browser.md#traps), so close it before desktop jobs |
 
@@ -31,16 +31,14 @@ Strata and VISOR are under the MIT licence. The task-record harness has no licen
 
 ### The Strata fixes
 
-Each fix is a separate branch. The main branch of my fork has none of them.
+Both fixes are on [one branch](https://github.com/Torashin/Strata/tree/integrate/upstream-v0.2.49), on top of Strata 0.2.49. The main branch of my fork has neither.
 
-| Branch | What it fixes | State |
+| Fix | What it does | State |
 |---|---|---|
-| [`fix/qwen4-found-tools-in-tool-list`](https://github.com/Torashin/Strata/tree/fix/qwen4-found-tools-in-tool-list) | Qwen4 [couldn't call tools it had just found](../wiki/tool-calling.md#found-tools-that-are-never-used). Includes the next fix too | Worked in my tests, until a Strata update replaced it. From reading the code, 0.2.44 doesn't have it |
-| [`fix/qwen4-tool-markup-retry`](https://github.com/Torashin/Strata/tree/fix/qwen4-tool-markup-retry) | Retries a tool request that arrives as plain text. Builds on [pull request 9089](https://github.com/Niko1221/Strata/pull/9089) by another contributor | Its tests pass, but I never saw it rescue a real one. Strata 0.2.44 has its own version |
-| [`fix/qwen4-cpu-vision`](https://github.com/Torashin/Strata/tree/fix/qwen4-cpu-vision) | Lets Qwen4 read pictures on the processor, which saves graphics memory | Worked in my tests. Newer Strata versions have their own |
-| [`fix/hip-kv-init-cells`](https://github.com/Torashin/Strata/tree/fix/hip-kv-init-cells) | Passes on a setting that may avoid a [driver reset](../wiki/windows-troubleshooting.md#the-driver-reset-an-explanation-i-havent-tested). This is [pull request 9147](https://github.com/Niko1221/Strata/pull/9147) by MarrasFederico, unchanged | Never run with a model. Only for versions before 0.2.34 |
+| [Found tools](https://github.com/Torashin/Strata/commit/467a9d6a9d02f5ebb30a22d6f4d50965154a6056) | Lets Qwen4 [call tools it has just found](../wiki/tool-calling.md#found-tools-that-are-never-used) | Strata 0.2.49 still needs it. With both fixes, one browser job worked 4 times out of 4. Without them, it worked once in 4 |
+| [Retry text](https://github.com/Torashin/Strata/commit/ce66ac67c42c00e8f4eba2c093e96f557292dd75) | Corrects the opening text when Strata [retries a tool request that arrived as plain text](../wiki/tool-calling.md#tool-requests-that-arrive-as-plain-text) | Its tests pass, but I never saw it rescue a real one |
 
-These branches are based on Strata 0.2.31, so they are well behind the current version. There is no easy way to install them: they are source code, for people who already build or patch Strata. I haven't sent them to the Strata project.
+There is no easy way to install them: they are source code, for people who already build or patch Strata. I haven't sent them to the Strata project.
 
 ## Used as they are
 

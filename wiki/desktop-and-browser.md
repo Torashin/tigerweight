@@ -74,7 +74,7 @@ The browser tools give the model the page as text, so it doesn't need to see. Th
 
 Some things can't be read as text, such as a chart drawn as a picture. I made three: click the green triangle among six shapes, read an unlabelled bar chart, and read a clock face. Qwen4 passed all of them in both runs, in 199 and 318 seconds. It missed some clicks at first. [Clicks that miss](screenshot-coordinates.md) explains why and how to fix it.
 
-The picture reader can run on the processor, which frees graphics memory. The Strata version I had didn't offer that for Qwen4. Newer ones do. A branch in my fork, [`fix/qwen4-cpu-vision`](https://github.com/Torashin/Strata/tree/fix/qwen4-cpu-vision), added it for mine. One picture took 5.5 seconds to read.
+The picture reader can run on the processor, which frees graphics memory. The Strata version I had didn't offer that for Qwen4, so I patched mine, and one picture took 5.5 seconds to read. Newer versions offer it.
 
 ## Traps
 

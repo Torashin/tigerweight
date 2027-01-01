@@ -57,7 +57,7 @@ By my sums, this would happen when the cache reaches 7,281, 21,845, 29,127, 43,6
 **What to do:**
 
 1. Use `--kv int8`. Its entries divide evenly, so this fault can't happen. The cache grew 30 times on my PC, up to 45,059 tokens, with no error.
-2. If you must use `q4_0` on an older version, make the engine reserve the whole cache at the start. A branch in my fork, [`fix/hip-kv-init-cells`](https://github.com/Torashin/Strata/tree/fix/hip-kv-init-cells), passes that setting through. The code is [pull request 9147](https://github.com/Niko1221/Strata/pull/9147) by MarrasFederico, and I haven't run it with a model. Strata removed that way of starting in 0.2.34, so the branch is only for versions before that.
+2. If you must use `q4_0` on an older version, make the engine reserve the whole cache at the start. [Pull request 9147](https://github.com/Niko1221/Strata/pull/9147) by MarrasFederico passes that setting through. I haven't run it with a model. Strata removed that way of starting in 0.2.34, so the change is only for versions before that.
 3. Don't change Windows' graphics timeout settings (TDR) in the registry for this. They deal with a card that is too slow to answer, not with a bad write.
 
 Don't try to trigger it for fun. If the idea is right, it resets your graphics driver and can close other programs.
