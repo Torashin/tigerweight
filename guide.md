@@ -57,7 +57,7 @@ Do this every time you load the model. My [router](tools/router/README.md) can r
 5. Find **Qwen4-35B-A3B** and choose **GSQ-RCO-IQ3_S (ISTA-DASLab GGUF)**. The letters name one compressed version, so match them exactly. Strata may say it is meant for bigger cards. It ran well on my 16 GB card because part of it sits in RAM.
 6. Under **Computer use**, choose **Full performance**. The other choice, **Leave room for my work**, holds back some RAM and graphics memory.
 7. Check that **Conversation context** says 128K. This is how much of a chat the model can remember. In my tests it still recalled facts from near the start at 121K tokens, and it cost only about 1 GB of the card.
-8. Leave **Drafting** on **Auto**. A drafter is a tiny model that guesses ahead for the big one, and it is a large part of the speed.
+8. Set **Drafting** to **DFlash2** if it is offered, and let it download. Otherwise leave it on **Auto**. A drafter is a tiny model that guesses ahead for the big one, and it is a large part of the speed. DFlash2 was [the faster one here](wiki/settings-tried.md#dflash2-or-mtp-for-qwen4), above all for code.
 9. Press **Download & load**. The model loads as soon as the download finishes. The download takes a while, so press **Unload** afterwards, repeat step 2 of this guide (**Make room**) and load it once more.
 
 *More: [Settings I tried](wiki/settings-tried.md)*
@@ -66,7 +66,7 @@ Do this every time you load the model. My [router](tools/router/README.md) can r
 
 In Strata's chat, ask for about 400 words on anything, twice. Note the **tok/s** figure under the second reply, because the first one after loading is often slower.
 
-On my PC a healthy load wrote at 83 to 97. I had lowered one of Strata's RAM reserves by hand, so yours may be slower with the app's own settings. On NVIDIA, [other people's results](wiki/nvidia.md#speeds-other-people-got) run from under 20 on an 8 GB card short of RAM to over 400 on an RTX 5090. What matters is knowing your own figure.
+On my PC a healthy load wrote at 83 to 97. With DFlash2 and a newer engine it wrote prose at 96 to 108. I had lowered one of Strata's RAM reserves by hand, so yours may be slower with the app's own settings. On NVIDIA, [other people's results](wiki/nvidia.md#speeds-other-people-got) run from under 20 on an 8 GB card short of RAM to over 400 on an RTX 5090. What matters is knowing your own figure.
 
 | What you see | Likely cause | What to do |
 |---|---|---|

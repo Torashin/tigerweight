@@ -8,7 +8,7 @@ How good can a local AI model get on an ordinary gaming PC? This project set out
 
 This repo shares what I learnt along the way, and gives you an [easy-to-follow guide](guide.md) to building the same setup on your own PC. My card is AMD, and the guide covers [NVIDIA cards](wiki/nvidia.md) too.
 
-The best so far is Qwen4 35B running in Strata. It writes at about 90 tokens per second, even though the whole model doesn't fit on the graphics card. (A token is about three-quarters of a word.) Much of that speed came from settings, and an AI did most of the work of finding them.
+The best so far is Qwen4 35B running in Strata. It writes prose at about 100 tokens per second and code at about 160, even though the whole model doesn't fit on the graphics card. (A token is about three-quarters of a word.) Much of that speed came from settings, and an AI did most of the work of finding them.
 
 ## What I found
 
@@ -26,7 +26,7 @@ The answer wasn't always the obvious one. The last step put *less* of the model 
 
 **3. Qwen4 was the clear choice.** I tried about ten models, several of them in more than one version. Qwen4 35B scored about level with the next best, Inkling, or better, and wrote about three times as fast. [See the comparison](wiki/choosing-a-model.md).
 
-**4. A drafter is a massive speed-up.** This is a tiny helper model that guesses the next few words for the big one to check. Gemma 4 12B went from 37 to 70 tokens per second, and Qwen3.8 27B from 23 to 41. It slowed one model down, so [test it](wiki/settings-tried.md#drafting).
+**4. A drafter is a massive speed-up.** This is a tiny helper model that guesses the next few words for the big one to check. Gemma 4 12B went from 37 to 70 tokens per second, and Qwen3.8 27B from 23 to 41. On Qwen4, changing to a newer drafter called DFlash2 took code from 128 to 164. A drafter slowed one model down, so [test it](wiki/settings-tried.md#drafting).
 
 **5. Make Windows clear out its RAM first.** Programs sit on memory they aren't using. Windows can move that to the drive, but it often won't until it has to. In my test on a full PC, this freed about 4 GB without my closing anything, and the same settings went from about 60 to about 90 tokens per second. [How it works](wiki/ram-decides-speed.md#the-trick-make-windows-let-go).
 

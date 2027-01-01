@@ -68,6 +68,23 @@ On Qwen4 in Strata, drafting raised writing from 9.8 to about 15.5. Those runs w
 
 Longer drafts weren't always better. At 16K context Gemma 26B wrote 57 tokens/s with two draft tokens and 43 with five. I settled on three.
 
+### DFlash2 or MTP for Qwen4
+
+**DFlash2 wrote code about 28% faster than MTP, and was about level on everything else.** It is now my default.
+
+| Qwen4 IQ3_S, tokens/s | MTP, engine 0.1.85 | MTP, engine 0.1.101 | **DFlash2, engine 0.1.101** |
+|---|---|---|---|
+| Writing prose | 89 | 96 | 102 |
+| Writing code | 118 | 128 | **164** |
+| Writing after an 18,852-token prompt | 99 | 111 | 110 |
+| Reading that prompt | 1,435 | 2,267 | 2,255 |
+
+Code probably gains most because it is easier to guess. The newer engine helped too: it read a long prompt more than 50% faster than the old one.
+
+These are averages of two loads each on 1 January 2027, run in the order 0.1.85, 0.1.101, DFlash2, DFlash2, 0.1.101, 0.1.85. Each load wrote two pieces of prose, one of code and one summary. A download ran throughout, and other tests overlapped some loads. The gap on code is clear in every load. The gap on prose is small enough to be chance. The figures are in [drafter-test.csv](data/drafter-test.csv).
+
+With DFlash2, Qwen4 still read a picture, called tools and recalled two codes from a prompt of 79,931 tokens. I haven't repeated the long scored jobs with it. A drafter shouldn't lower quality, because the big model checks every guess.
+
 ## Context size
 
 The context is how much text the model can hold at once. A bigger one uses graphics memory that could hold experts. Qwen4 IQ3_S, engine 0.1.79, 18 December, one load each:
@@ -84,7 +101,7 @@ Short answers came at 86 to 106 tokens/s at every size. Two other loads at 48K g
 ## Switches that hurt or did nothing
 
 - **`STRATA_SH_STREAM=1`:** writing fell from 50 to 39.5 on UD-IQ4_XS. No change on Compact (71.2 and 70.8).
-- **Engine 0.1.75.1, 0.1.76 and 0.1.79:** within 5% of each other. One check of 0.1.85 gave 89 tokens/s, against 93 on 0.1.79 two days earlier.
+- **Engine 0.1.75.1, 0.1.76 and 0.1.79:** within 5% of each other. One check of 0.1.85 gave 89 tokens/s, against 93 on 0.1.79 two days earlier. The later [0.1.101 was faster](#dflash2-or-mtp-for-qwen4).
 - **`--ram-reserve-mib 6144` instead of 12288 (Compact engine):** locked a 20 GiB table in RAM and left almost none free. Loads took 53 to 62 seconds, against 23 to 29 in six of eight runs. Writing was no faster.
 - **A maths library tuning file for a similar AMD card:** the library ignored it.
 - **llama.cpp cache checkpoints:** no help for Gemma. They did help Inkling, where adding to an 11K chat fell from 28.0 to 6.3 seconds.
