@@ -72,6 +72,18 @@ export function createVramGuard({ cfg, router, upstream, profilesDir, sizedDir, 
     return parts.join(' ');
   }
 
+  // Whether the engine holds the model now: true, false, or null when its server gives no answer. The router's own
+  // record isn't enough, because the engine can unload itself when idle, or exit, without the router hearing of it.
+  async function isLoaded() {
+    try {
+      const response = await fetchFn(`${upstream}/health`, { signal: AbortSignal.timeout(3_000) });
+      const { loaded } = await response.json();
+      return typeof loaded === 'boolean' ? loaded : null;
+    } catch {
+      return null;
+    }
+  }
+
   return {
     describe: () => describeGuardConfig(cfg),
 
@@ -140,6 +152,7 @@ export function createVramGuard({ cfg, router, upstream, profilesDir, sizedDir, 
         return statusText({
           profile,
           model: profile ? router.modelOf(profile) : null,
+          loaded: profile ? await isLoaded() : false,
           vram: sampler?.latest() ?? null,
           medianTokS: profile ? detector.median(profile) : null,
           recentTokS: profile ? detector.recent(profile) : [],

@@ -2,6 +2,11 @@
 
 This field report covers Qwen4-35B-A3B with 131,072 tokens of context on a 16 GB RTX 5070 Ti. The [original measurements](https://github.com/Torashin/tigerweight/issues/1) cover three engine configurations and a long recall test. The steps below describe the later T3 setup.
 
+[jkind9](https://github.com/jkind9) ran these tests and wrote this page. I can't repeat them on my AMD card. Two things to know first:
+
+- **[Basalt](https://github.com/jesdga95/basalt) is a different engine from Strata**, which [the guide](../guide.md) uses. It is built for newer NVIDIA cards. Its own page explains how to install it.
+- **The router in this repo can't start Basalt by itself.** It worked in the first tests through an adapter. The later tests used a modified router. Neither is published here. The advice on profiles, tools and mouse control doesn't depend on it.
+
 ## Give Qwen its own Codex profile
 
 1. Add a Codex provider instance in T3. Set its `homePath` to a separate Codex home and give it a recognisable name such as **Qwen4 Local 128K**. Put the model catalogue and MCP servers in that home so other providers keep their settings.

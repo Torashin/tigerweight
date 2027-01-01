@@ -117,8 +117,16 @@ export function writeCommandReply(response, api, stream, text, model) {
 const mib = n => (Number.isFinite(n) ? `${n} MiB` : 'n/a');
 
 // s: { profile, model, vram (gpu-counters summary or null), medianTokS, recentTokS, lastReload, pending, flags }
+function loadedText(s) {
+  if (!s.profile) return 'none';
+  const name = `${s.model ?? 'unknown model'} (profile ${s.profile})`;
+  if (s.loaded === true) return name;
+  return s.loaded === false ? `none. ${name} is selected and loads on the next request` : `unknown. ${name} is selected, but its server didn't say`;
+}
+
+// s.loaded: whether the engine holds the model now (true, false, or null when it gave no answer).
 export function statusText(s) {
-  const lines = [`Router status`, `- Loaded: ${s.model ?? 'none'}${s.profile ? ` (profile ${s.profile})` : ''}`];
+  const lines = [`Router status`, `- Loaded: ${loadedText(s)}`];
   if (s.vram) {
     lines.push(`- Engine VRAM: dedicated ${mib(s.vram.engineDedicatedMiB)}, shared ${mib(s.vram.engineSharedMiB)}`);
     lines.push(`- Card: dedicated ${mib(s.vram.adapterDedicatedMiB)}, shared ${mib(s.vram.adapterSharedMiB)}; other programs ${mib(s.vram.othersMiB)}`);

@@ -24,7 +24,7 @@ function setup(env, { samples = [], fetchFn, trim } = {}) {
   const source = path.join(dir, 'coding-qwen4.json');
   writeFileSync(source, JSON.stringify({ exe: 'x', tokenizer: 't', args: ['--vram-reserve', '5632'] }));
   writeFileSync(path.join(profilesDir, 'coding-qwen4.json'), JSON.stringify({ id: 'coding-qwen4', source_config: source }));
-  const state = { active: 'coding-qwen4', idle: true, locked: false, restarts: [], unloads: 0, logs: [], strata: [], fetches: [] };
+  const state = { active: 'coding-qwen4', loaded: true, idle: true, locked: false, restarts: [], unloads: 0, logs: [], strata: [], fetches: [] };
   const guard = createVramGuard({
     cfg: loadGuardConfig({ ROUTER_RELOAD_IDLE_MS: '10', ...env }),
     upstream: 'http://engine',
@@ -33,6 +33,10 @@ function setup(env, { samples = [], fetchFn, trim } = {}) {
     startSampler: fakeSampler(samples),
     ...(trim && { trim }),
     fetchFn: fetchFn ?? (async (url, init) => {
+      if (url.endsWith('/health')) {
+        if (state.loaded === null) throw new Error('connection refused');
+        return new Response(JSON.stringify({ loaded: state.loaded }));
+      }
       state.fetches.push(JSON.parse(init.body));
       return new Response(JSON.stringify({ usage: { input_tokens: 5000, input_tokens_details: { cached_tokens: 0 } } }));
     }),
@@ -132,6 +136,17 @@ test('/reload waits for idle, restarts and rewarms; /status and /unload answer f
   assert.equal(state.unloads, 1);
   assert.match(await guard.runCommand('/reload'), /No model is loaded/);
   assert.match(await guard.runCommand('/unload'), /No model is loaded/);
+});
+
+test('/status says when the selected model is no longer in memory, or its server is gone', async () => {
+  const { guard, state } = setup({ ROUTER_CHAT_COMMANDS: '1' });
+  assert.match(await guard.runCommand('/status'), /Loaded: qwen4-35b-a3b-compact \(profile coding-qwen4\)/);
+  state.loaded = false;
+  assert.match(await guard.runCommand('/status'), /Loaded: none\. qwen4-35b-a3b-compact .* is selected and loads on the next request/);
+  state.loaded = null;
+  assert.match(await guard.runCommand('/status'), /Loaded: unknown\. qwen4-35b-a3b-compact .* is selected, but/);
+  state.active = null;
+  assert.match(await guard.runCommand('/status'), /Loaded: none\n/);
 });
 
 test('without ROUTER_CHAT_COMMANDS a /status message goes to the model', () => {

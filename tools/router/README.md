@@ -36,7 +36,7 @@ Turn a feature on by setting its flag to `"1"` under `flags` in `settings.json`,
 
 | Flag | What it does | How far it was tested |
 |---|---|---|
-| `ROUTER_CHAT_COMMANDS` | Answers `/status`, `/reload` and `/unload` typed as a chat message, without using the model | Through Codex. Claude Code keeps `/status` for itself, so use [these commands](../claude-code-local/README.md) |
+| `ROUTER_CHAT_COMMANDS` | Answers `/status`, `/reload` and `/unload` typed as a chat message, without using the model. `/status` asks the engine whether the model is still in memory | Through Codex. Claude Code keeps `/status` for itself, so use [these commands](../claude-code-local/README.md) |
 | `ROUTER_POLICY_NO_SWITCH_AUX` | Lets the loaded model write chat titles and summaries, so they don't cause a model switch. Doesn't apply to `/v1/chat/completions` | In daily use |
 | `ROUTER_TRIM_RAM_AT_LOAD` | Before the router starts a profile, asks Windows to move other programs' memory out of RAM. They take back what they use | In daily use. It gained 0.5 to 2.6 GiB when 17 GiB or more was already available. Its gain on a full PC is not measured |
 | `ROUTER_VRAM_SPILL_RELOAD` | Restarts the model between messages when its speed collapses. One cause is a [spill](../../wiki/graphics-memory-spill.md): Windows has moved the model's graphics memory into ordinary RAM | One deliberate spill. Together with the sizing flag below, speed recovered from 13 to 15 tokens/s to 60 to 63. The reload alone didn't help |

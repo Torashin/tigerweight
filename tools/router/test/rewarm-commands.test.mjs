@@ -136,7 +136,7 @@ test('writeCommandReply adds only the body when keep-alive comments already sent
 
 test('status text names the model, VRAM, decode median and last reload', () => {
   const text = statusText({
-    profile: 'coding-qwen4', model: 'qwen4-35b-a3b-compact',
+    profile: 'coding-qwen4', model: 'qwen4-35b-a3b-compact', loaded: true,
     vram: { engineDedicatedMiB: 11670, engineSharedMiB: 6086, adapterDedicatedMiB: 14747, adapterSharedMiB: 6463, othersMiB: 3078 },
     medianTokS: 61.2, recentTokS: [60, 62.4], lastReload: { at: 0, reason: 'spill: x', ok: true, ms: 31_000 }, pending: null, flags: 'spillReload',
   });

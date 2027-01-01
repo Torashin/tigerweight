@@ -30,6 +30,7 @@ Everything I learned while getting big AI models to run on a gaming PC, includin
 **Speed and memory**
 - [RAM decides the speed](ram-decides-speed.md): the same settings, at twice the speed
 - [NVIDIA cards](nvidia.md): what differs from my AMD card, and speeds other people got
+- [Qwen4 on a 16 GB NVIDIA card](t3-qwen4.md): jkind9's T3 Code setup and speeds, using an engine called Basalt
 - [Graphics memory spill](graphics-memory-spill.md): when the card is overfull and nothing tells you
 - [Settings I tried](settings-tried.md): what helped, did nothing or made it worse
 
