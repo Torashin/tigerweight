@@ -8,7 +8,7 @@
 |---|---|---|
 | Which RAM setting matters, `STRATA_RAM_KEEP_GIB` or `STRATA_RESIDENT_HEADROOM_GIB`? | I only tested the current pair together | Change one at a time, two loads each |
 | How much free RAM is enough? | Windows showed 12 GiB before the slow load and 18 GiB before the fast one, one load each | Try 14, 15, 16 and 17 GiB |
-| Does trimming RAM first help on a full PC? | It freed 0.5 to 1 GiB when RAM was mostly free already | Open your usual programs, then load with and without it |
+| How much does trimming RAM first help when real programs fill the PC? | It took Qwen4 from about 60 to about 90 tokens/s, but [that test](ram-decides-speed.md#does-the-script-help-on-a-full-pc) filled the RAM with an idle dummy program | Open your usual programs, then load with and without it |
 | How much does drafting help Qwen4 in Strata? | +55%, but on an overfull card | Repeat with free memory |
 | Is `STRATA_HIP_WMMA=1` still 23% faster at reading? | Same problem | Same |
 | Does ROCm still misread free memory on Windows? | It did in LM Studio's runtime 2.86.1 | Run `llama-server --list-devices` while a model is loaded |
