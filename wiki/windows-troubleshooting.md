@@ -8,6 +8,7 @@
 |---|---|---|
 | Writes several times slower than usual | The graphics card is overfull | [Graphics memory spill](graphics-memory-spill.md) |
 | Slow, and the drive is busy | Too little RAM was free when the model loaded | [RAM decides the speed](ram-decides-speed.md) |
+| Models are slow to load when a scheduled task starts the server | Possibly low priority: Windows gives it to scheduled tasks, and the model inherits it | [Raise the task's priority](../tools/router/README.md#if-windows-starts-it-for-you-raise-its-priority) |
 | First answer after switching models takes a minute or more | The model file has left RAM and is read from the drive again | Normal. Leave more RAM free, or switch less often |
 | Long pause in the middle of a long chat | The agent is summarising | [Long chats](long-chats.md) |
 | Every shell command fails after about 50 seconds | Codex's Windows sandbox is refusing them | Set `windows.sandbox="unelevated"` in Codex (0.177.4). `elevated` also worked |

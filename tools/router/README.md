@@ -34,6 +34,24 @@ You need Windows, Strata with at least one saved profile that already works, and
 
 The router accepts connections only from your own PC, and it has no password. Any program on the PC can use it, and a web page open in your browser may be able to send it requests too.
 
+### If Windows starts it for you, raise its priority
+
+Skip this if you start the router by hand, as in step 6.
+
+You can have Task Scheduler start the router when you sign in. But unless you change it, Windows gives a scheduled task below-normal processor priority and low priority on the drive. The router passes that on to every model it starts, which can make them slower to load.
+
+On my PC, a picture model's first picture took 50 seconds at the default priority and 37 at normal. That was one run of each, from a cold start. I haven't measured how much it helps Strata's loading.
+
+Task Scheduler's own window doesn't show this setting. Open PowerShell and run this, with your task's name in place of `My router`:
+
+```powershell
+$task = Get-ScheduledTask -TaskName "My router"
+$task.Settings.Priority = 4
+Set-ScheduledTask -InputObject $task
+```
+
+The default is 7, and 4 is normal. Then restart the router. Ending the task may leave the old router running. If so, end the `node.exe` that is running `router.mjs` first.
+
 ## Optional features
 
 Turn a feature on by setting its flag to `"1"` under `flags` in `settings.json`, then restart the router. The example file turns on the first two. "Tested" means tested on my PC (RX 9060 XT 16 GB, 32 GB RAM), in the private version this router was copied from.
