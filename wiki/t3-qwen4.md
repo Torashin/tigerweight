@@ -36,7 +36,7 @@ For a smoke test, record the cursor position in physical pixels, move 36 pixels,
 
 ## Separate server readiness from GPU use
 
-A local modification to [Tigerweight](../tools/router/README.md) at base `62d964f8` launched Basalt `7cf66b35bbda` directly. This experiment used one STQ v4 pack per instance, NVFP4 KV, DFlash2 window 8, direct SSD reads and dynamic vision. The earlier 128K throughput measurements used a Python adapter. There is no measured speedup for removing it.
+A local modification to [Tigerweight](../tools/router/README.md) at base `62d964f8` launched Basalt `7cf66b35bbda` directly. This experiment used one STQ v4 pack per instance, NVFP4 KV, DFlash2 window 8, direct SSD reads and dynamic vision. The earlier 128K throughput measurements used a Python adapter. The comparison below uses the native backend.
 
 Recommendations for a native backend:
 
@@ -44,3 +44,24 @@ Recommendations for a native backend:
 - Before reusing a listener, verify service, model and context. Allow bounded retries for HTTP 503 while a router-launched process starts.
 - Use `--lazy --idle-unload 600` and the native `/v1/load` and `/v1/unload` endpoints. Report residency from the `loaded` field of `/health`. The API can stay up after the weights leave GPU memory.
 - Test manual unload independently of idle expiry. In one native run, `/unload` took 0.8 seconds and `/status` reported no resident model. Run benchmarks without competing GPU jobs and report cold starts separately.
+
+### Measuring the native router at 128K
+
+Both paths used the same warm Basalt process and the same weight placement (6.9 GB of experts in RAM). The client sent streaming `/v1/chat/completions` requests to Basalt on port 8080 first, then to Tigerweight on 8094. The router used the local native backend described above. A preliminary unload and reload changed automatic placement from 6.7 to 7.1 GB, so those trials are excluded.
+
+Each path ran six numbered pairs of prompts about diagnosing a slow database query and implementing a Python LRU cache with expiry and tests. We repeated the pairs after prepending a synthetic task log to exercise about 90% of the 131,072-token window. One warm-up per workload and path was excluded. Requests used one stream at a time, temperature 0, seed 42 and thinking off. All 48 timed requests generated 256 tokens with zero cached input tokens.
+
+| Input tokens | Path | Prose tok/s | Python tok/s | Mixed tok/s | First text (ms) | Total (ms) | Outside engine (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 56–65 | Direct | 364.4 | 425.9 | 392.7 | 107.7 | 739.8 | 23.5 |
+| 56–65 | Tigerweight | 345.6 | 526.8 | 417.4 | 101.5 | 707.8 | 11.7 |
+| 118,027–118,036 | Direct | 283.7 | 423.9 | 339.9 | 11906.1 | 12671.0 | 34.1 |
+| 118,027–118,036 | Tigerweight | 283.1 | 419.6 | 338.1 | 11880.6 | 12650.2 | 20.0 |
+
+Mixed decode speed is the harmonic mean of all 12 rates per row. Each task column uses six rates. Each rate uses 255 tokens divided by the time from first to last visible text chunk. First text and total time are client medians. Total time includes reading the stream to completion. Streaming chunks can contain multiple tokens.
+
+Outside engine is the median of client elapsed time minus Basalt’s logged total for each request. This includes client processing, transport and timing differences. It cannot isolate router overhead.
+
+**Near 118K input tokens, the routed rate was 0.5% lower and median completion time was 21 ms shorter.** Basalt’s own decode rates were also close (333.9 direct and 332.9 routed). There was no clear slowdown in this run. The short-input mix was 6.3% faster through Tigerweight, driven by the Python samples while prose slowed down.
+
+Keep the router for its lifecycle controls. The short-input gain is weak evidence for a speedup. The direct block ran first throughout, and none of the 24 matched output pairs were byte-identical despite the fixed seed. Different completions can change speculative decoding speed. This test covers warm Chat Completions requests. It does not measure cold starts, Codex tool use or the Responses API.
