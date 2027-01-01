@@ -10,7 +10,7 @@ These are my own and have no repo of their own. They need [Node.js](https://node
 
 | Tool | What it does | How far it was tested |
 |---|---|---|
-| [Router](router/README.md) | Loads the right Strata model when an app asks for it, and can free RAM first | The version I use daily. This copy, with its settings moved into a file, was tested with a stand-in engine only |
+| [Router](router/README.md) | Loads the right Strata model when an app asks for it, and can free RAM first. On NVIDIA it can also be set up to run [one Basalt model](router/README.md#basalt-on-windows) in place of Strata | I use the Strata version daily. This copy, with its settings moved into a file, was tested with a stand-in engine only. jkind9 ran the Basalt part on [an RTX 5070 Ti](../wiki/t3-qwen4.md#checks-on-the-rtx-5070-ti) |
 | [Load test](load-test/README.md) | Loads a model with one setting changed, and records its speed and memory | Rewritten from the script behind the [RAM result](../wiki/ram-decides-speed.md). This version was tested with a stand-in engine only |
 | [Agent tests](agent-tests/README.md) | Gives a model long, realistic jobs through Codex or Claude Code, and marks them | The scripts behind most scores in the wiki, with file locations changed |
 | [Claude Code on a local model](claude-code-local/README.md) | Settings that run Claude Code on your own model, apart from your normal setup | A shorter version of the setup I use. This version was tested with a stand-in server only |

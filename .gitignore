@@ -1,5 +1,6 @@
 tools/router/settings.json
 tools/router/router.log
+basalt.log
 tools/router/sized-profiles/
 tools/load-test/results.jsonl
 tools/agent-tests/results/

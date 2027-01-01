@@ -83,7 +83,7 @@ One change is always on. For Anthropic-style requests that carry no tools and do
 4. From the top of this repo run `npm run router`. Set your client's base URL to `http://127.0.0.1:8094/v1` and model to `qwen4`. Keep both ports on loopback. Local clients can use them without a key.
 5. Check `curl.exe http://127.0.0.1:8094/v1/models`. Ask for six times seven. The first request starts Basalt and loads the weights. Check `curl.exe http://127.0.0.1:8080/health` for the service, model, context and `loaded` flag.
 
-If you often start a second copy by mistake, run `.\tools\router\start-basalt.ps1` in PowerShell instead of `npm run router`. It leaves the new router in the foreground. Running the shortcut again checks the advertised model and owner on that port. In a local test the second run returned without launching another copy and a different alias was refused.
+If you often start a second copy by mistake, run `powershell -ExecutionPolicy Bypass -File tools\router\start-basalt.ps1` instead of `npm run router`. Windows normally blocks scripts, and `-ExecutionPolicy Bypass` allows this one run. The script leaves the new router in the foreground. Running the shortcut again checks the advertised model and owner on that port. In a local test the second run returned without launching another copy and a different alias was refused.
 
 The example enables the existing loop breaker for Responses. Three identical calls with identical results trigger a warning. At five the router asks for an answer without tools. This sets a limit on repeated placeholder calls. It cannot make a missing tool available.
 

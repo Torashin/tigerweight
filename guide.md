@@ -170,7 +170,7 @@ Tools let the model search the web, use a browser or control Windows. Most come 
 apps = false
 ```
 
-With several tools, you can let the agent [search for them when needed](wiki/tool-calling.md#tool-lists-fill-the-prompt). My chats went from 38,000 tokens or more at the start to about 3,400.
+With several tools, it is better to let the agent [search for them when needed](wiki/tool-calling.md#tool-lists-fill-the-prompt). My chats went from 38,000 tokens or more at the start to about 3,400.
 
 **If Qwen4 finds a tool but doesn't use it,** that is probably a [known fault](wiki/tool-calling.md), not a weak model. It happens when Codex is set to search for tools instead of listing them. If the tool is missing on the first turn, [check that the server is ready](wiki/t3-qwen4.md#check-tools-on-the-first-turn).
 
