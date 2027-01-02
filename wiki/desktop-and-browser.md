@@ -12,7 +12,7 @@
 - **Use a separate browser profile** that isn't signed in to anything. A web page can contain text written to trick the model.
 - **Leave out tools you don't need.** For Windows-MCP, I list the allowed ones in Codex's `config.toml` (below). I keep file upload and "run any code" switched off in the browser server.
 - **Tell the model to stop if you take over.** My instructions say to stop and ask when the tool reports that control was interrupted.
-- **Check that approval prompts reach you.** One of my jobs needed 13 clicks, so it would ask 13 times. I haven't confirmed that the prompts show properly in my chat app.
+- **Don't approve every click on the same PC.** The prompts do show in my chat app, T3 Code, but [moving the mouse to approve one cancels the job](#approving-each-click-doesnt-work-on-the-same-pc).
 
 ## Desktop
 
@@ -24,6 +24,17 @@ default_tools_approval_mode = "prompt"
 ```
 
 It is still not a full barrier. A model that can click and type can open a terminal like you can.
+
+### Approving each click doesn't work on the same PC
+
+With `"prompt"`, Codex asks before every click. Windows-MCP also watches for a person using the mouse, and treats that as you taking over. So moving the mouse to approve the second action takes control away from the model. On 2 January 2027 a Calculator job stopped this way at its first click, with the code `USER_CONTROL`. (Codex 0.180.0, and Windows-MCP 0.9.1 with the two fixes below.)
+
+There are two ways round it:
+
+- **Approve from another device**, such as a phone, if your chat app allows it. I haven't tried this.
+- **Set it to `"approve"`** and rely on Windows-MCP's own protection. It shows one box before it takes control, and you can take over at any time by moving the mouse. My scored runs used this setting, with nobody answering the box.
+
+The second way is looser. You no longer see each action first, and **if nobody answers the box, control starts by itself after 10 seconds.** Use it only while you are watching, with private windows closed.
 
 I used Windows-MCP with Codex and Qwen4 IQ3_S. The test has five jobs worth 8.5 points: save a file in Notepad, do a sum in Calculator, rename a file, copy text between two documents, and read a value from Settings. The shell couldn't write to the test folder, so the file jobs needed the desktop tools.
 
