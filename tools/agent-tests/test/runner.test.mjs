@@ -174,6 +174,8 @@ test('claude with a local settings folder: no cloud login can reach the child, a
   const a = claudeArgs({ model: 'local', claudeHome: home }, {});
   assert.ok(!a.includes('--dangerously-skip-permissions') && !a.includes('--max-budget-usd'));
   assert.equal(a[a.indexOf('--setting-sources') + 1], 'user');
+  const own = claudeArgs({ model: 'local', claudeHome: home, instructionsFile: 'i.md', replaceInstructions: true }, {});
+  assert.ok(own.includes('--system-prompt-file') && !own.includes('--append-system-prompt-file'));
 });
 
 test('claude request sizes: several events of one message count once', () => {

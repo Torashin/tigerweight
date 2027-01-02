@@ -49,7 +49,7 @@ export function claudeArgs(cfg, { sessionId, mcpFile }) {
     // The folder's own settings decide the tools and permissions. In print mode anything that would ask is refused.
     const a = ['-p', '--output-format', 'stream-json', '--verbose', '--model', cfg.model, '--setting-sources', 'user', '--strict-mcp-config'];
     if (mcpFile) a.push('--mcp-config', mcpFile);
-    if (cfg.instructionsFile) a.push('--append-system-prompt-file', cfg.instructionsFile);
+    if (cfg.instructionsFile) a.push(cfg.replaceInstructions ? '--system-prompt-file' : '--append-system-prompt-file', cfg.instructionsFile);
     if (cfg.effort) a.push('--effort', cfg.effort);
     if (sessionId) a.push('--resume', sessionId);
     return a;

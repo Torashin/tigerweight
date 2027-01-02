@@ -51,6 +51,8 @@ It stops if the folder's `ANTHROPIC_BASE_URL` isn't on this PC, so nothing goes 
 - For the file, research and coding tests, set `defaultMode` to `acceptEdits` and add `Bash` and `PowerShell` to `allow`.
 - For the desktop tests, move the click and typing tools from `ask` to `allow`, and leave the shell out.
 
+Add `--instructions file.md` to give the agent your own instructions. Claude Code adds them after its own. With `--claude-home`, add `--replace-instructions` as well to use yours instead, as Codex does.
+
 > **These tests let the agent run commands without asking.** Codex limits shell commands to a temporary folder, but not what is done through MCP tools. Claude Code has no such limit on Windows. With a cloud model these tests also skip its permission checks, and with a local one they allow whatever your settings folder allows. So use it only on a PC or virtual machine you can afford to have changed. `desktop-tasks` and `browser-visual` take over the mouse and keyboard, so save your work and leave the PC alone until they finish. Windows-MCP also includes PowerShell, registry and file tools. Before a desktop test, [limit it to the tools it needs](../../wiki/desktop-and-browser.md#desktop).
 
 ## Good to know

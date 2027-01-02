@@ -14,7 +14,7 @@ import { SCENARIOS, byName } from './scenarios/index.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 const { values: v } = parseArgs({
   options: {
-    model: { type: 'string' }, driver: { type: 'string', default: 'codex' }, 'compact-every': { type: 'string' }, instructions: { type: 'string' }, scenario: { type: 'string', default: 'all' }, out: { type: 'string' },
+    model: { type: 'string' }, driver: { type: 'string', default: 'codex' }, 'compact-every': { type: 'string' }, instructions: { type: 'string' }, 'replace-instructions': { type: 'boolean' }, scenario: { type: 'string', default: 'all' }, out: { type: 'string' },
     override: { type: 'string', multiple: true }, 'compact-limit': { type: 'string' }, 'context-window': { type: 'string' },
     effort: { type: 'string' }, 'base-url': { type: 'string' }, provider: { type: 'string' }, 'codex-home': { type: 'string' }, 'claude-home': { type: 'string' },
     sandbox: { type: 'string' }, 'keep-mcp': { type: 'boolean' }, turns: { type: 'string' }, 'max-probes': { type: 'string' },
@@ -23,12 +23,13 @@ const { values: v } = parseArgs({
   }
 });
 if (v.help || !v.model) {
-  console.log('node tools/agent-tests/run.mjs --model <id> --scenario <name|a,b|all> [--out file] [--compact-limit N] [--context-window N]\n  [--effort low|medium|high] [--override key=value]... [--turns N] [--max-probes N] [--no-probe] [--turn-timeout S]\n  [--max-minutes M] [--base-url URL --provider NAME] [--codex-home DIR] [--sandbox MODE] [--keep-mcp] [--keep] [--dry-run]\n  [--hooks hooks.json] [--workspace-files DIR]\n  [--driver codex|claude]  claude = reference run through Claude Code (e.g. --model haiku); uses --compact-every N instead of --compact-limit\n  [--claude-home DIR]  with --driver claude: a Claude Code settings folder that points to a local model');
+  console.log('node tools/agent-tests/run.mjs --model <id> --scenario <name|a,b|all> [--out file] [--compact-limit N] [--context-window N]\n  [--effort low|medium|high] [--override key=value]... [--turns N] [--max-probes N] [--no-probe] [--turn-timeout S]\n  [--max-minutes M] [--base-url URL --provider NAME] [--codex-home DIR] [--sandbox MODE] [--keep-mcp] [--keep] [--dry-run]\n  [--hooks hooks.json] [--workspace-files DIR]\n  [--driver codex|claude]  claude = reference run through Claude Code (e.g. --model haiku); uses --compact-every N instead of --compact-limit\n  [--claude-home DIR]  with --driver claude: a Claude Code settings folder that points to a local model\n  [--instructions FILE]  extra instructions; with --claude-home, --replace-instructions puts them in place of Claude Code\'s own');
   process.exit(v.help ? 0 : 2);
 }
 const names = v.scenario === 'all' ? SCENARIOS.map(s => s.name) : v.scenario.split(',');
 const scenarios = names.map(n => byName(n) || (console.error(`unknown scenario: ${n}`), process.exit(2)));
 if (v.out && scenarios.length > 1) { console.error('--out needs a single scenario'); process.exit(2); }
+if (v['replace-instructions'] && !(v.instructions && v['claude-home'])) { console.error('--replace-instructions needs --instructions and --claude-home'); process.exit(2); }
 if (!['codex', 'claude'].includes(v.driver)) { console.error('--driver must be codex or claude'); process.exit(2); }
 const claude = v.driver === 'claude';
 if (v['claude-home'] && !claude) { console.error('--claude-home needs --driver claude'); process.exit(2); }
@@ -47,7 +48,7 @@ const num = x => x === undefined ? undefined : Number(x);
 
 for (const scenario of scenarios) {
   const cfg = {
-    model: v.model, driver: v.driver, reference: claude && !claudeHome, claudeHome, instructionsFile: v.instructions, home: v['codex-home'] || DEFAULT_HOME, effort: v.effort, baseUrl: v['base-url'], provider: v.provider,
+    model: v.model, driver: v.driver, reference: claude && !claudeHome, claudeHome, instructionsFile: v.instructions, replaceInstructions: v['replace-instructions'], home: v['codex-home'] || DEFAULT_HOME, effort: v.effort, baseUrl: v['base-url'], provider: v.provider,
     sandbox: v.sandbox, keepMcp: v['keep-mcp'], mcp: scenario.mcp, overrides: [...(v.override || []), ...hookArgs],
     contextWindow: claude ? num(claudeEnv?.CLAUDE_CODE_MAX_CONTEXT_TOKENS) : num(v['context-window']) ?? scenario.defaults?.contextWindow,
     compactLimit: claude ? undefined : num(v['compact-limit']) ?? scenario.defaults?.compactLimit

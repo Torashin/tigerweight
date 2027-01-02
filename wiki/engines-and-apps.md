@@ -115,7 +115,7 @@ Version 2.1.356, set up on 26 December.
 | Jobs that need eyes | 4.5 of 4.5 | **2.3** | 3.0 |
 | Browser | 12 of 12.5 | 2.1 | **1.4** |
 
-**The model wasn't slower. It wrote more.** It ran at about 125 tokens/s in both. In the coding job it wrote about 48,000 tokens in Codex and 109,000 to 116,000 in Claude Code, and most of the extra was thinking. I don't know why. The two apps give it different instructions and tools, and I didn't separate those.
+**The model wasn't slower. It wrote more.** It ran at about 125 tokens/s in both. In the coding job it wrote about 48,000 tokens in Codex and 109,000 to 116,000 in Claude Code, and most of the extra was thinking.
 
 | | Codex | Claude Code |
 |---|---|---|
@@ -124,9 +124,20 @@ Version 2.1.356, set up on 26 December.
 | Skills | I turned the list off for the local model | Found and followed a test skill |
 | Long chats | Filled up more slowly | Filled up sooner, and its own summaries worked |
 
-So I'd pick Codex for a local model, and Claude Code if you want its skills and commands or already know it.
+**Part of the difference was the instructions.** In Codex, my short instructions replace the built-in ones. In Claude Code they were only added after its own. So I ran three jobs again with Claude Code's own replaced too, using `--system-prompt-file`. The scores stayed the same.
+
+| Job | Codex, minutes | Claude Code, minutes | Claude Code, instructions replaced |
+|---|---|---|---|
+| Long research | 2.2 | 7.1, 4.1 | 3.2, 2.9 |
+| Long office task | 2.3 | 4.0 | 2.3 |
+| Long coding | **8.7, 8.4** | 18.7, 19.4 | 15.0, and one spoiled time |
+
+In the two shorter jobs it then wrote about as much as in Codex. In the coding job it still wrote 84,000 and 134,000 tokens, against about 48,000. I don't know why. The second coding run's time doesn't count, because graphics memory overflowed into ordinary RAM and slowed the model for 35 minutes.
+
+**I'm staying with Codex for the local model.** At its best, Claude Code matched it on the shorter jobs, and it stayed slower at long coding. Claude Code still makes sense if you want its skills and commands or already know it. If you use it, replace its instructions.
 
 - **"Medium" thinking does nothing for Qwen4 in Strata.** Strata turns it into "high". I found this in its code after asking Claude Code for medium in some runs, so every run here really used high. Choose low if you want less thinking. I didn't test that.
+- Claude Code also lists its built-in skills in every chat. Turning off seven I didn't need, with `skillOverrides` in its settings, cut that list from about 6,200 characters to under 2,000. I didn't measure what that does to speed.
 - The desktop gap is smaller than it looks. Settings was already open in the Codex run, which saved about a minute.
 - Claude Code's browser win is one run each, so it could be chance.
 
