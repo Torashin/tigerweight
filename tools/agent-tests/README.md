@@ -40,14 +40,27 @@ node tools/agent-tests/compare.mjs tools/agent-tests/results > table.md
 
 To run the same test on Claude Code with a cloud model, add `--driver claude --model haiku`. That uses your Claude account and counts towards its limits.
 
-> **These tests let the agent run commands without asking.** Codex limits shell commands to a temporary folder, but not what is done through MCP tools. The Claude Code version skips permission checks and has no such limit on Windows, so use it only on a PC or virtual machine you can afford to have changed. `desktop-tasks` and `browser-visual` take over the mouse and keyboard, so save your work and leave the PC alone until they finish. Windows-MCP also includes PowerShell, registry and file tools. Before a desktop test, [limit it to the tools it needs](../../wiki/desktop-and-browser.md#desktop).
+To run it on Claude Code with a local model, point to a settings folder for that model, such as the one from [Claude Code on a local model](../claude-code-local/README.md):
+
+```
+node tools/agent-tests/run.mjs --driver claude --claude-home C:\path\to\settings --model my-coding-model --scenario long-project
+```
+
+It stops if the folder's `ANTHROPIC_BASE_URL` isn't on this PC, so nothing goes to the cloud by mistake. This way keeps Claude Code's permission rules, and nobody is there to answer a question, so anything set to "ask" is refused. Use a copy of the folder for testing:
+
+- For the file, research and coding tests, set `defaultMode` to `acceptEdits` and add `Bash` and `PowerShell` to `allow`.
+- For the desktop tests, move the click and typing tools from `ask` to `allow`, and leave the shell out.
+
+> **These tests let the agent run commands without asking.** Codex limits shell commands to a temporary folder, but not what is done through MCP tools. Claude Code has no such limit on Windows. With a cloud model these tests also skip its permission checks, and with a local one they allow whatever your settings folder allows. So use it only on a PC or virtual machine you can afford to have changed. `desktop-tasks` and `browser-visual` take over the mouse and keyboard, so save your work and leave the PC alone until they finish. Windows-MCP also includes PowerShell, registry and file tools. Before a desktop test, [limit it to the tools it needs](../../wiki/desktop-and-browser.md#desktop).
 
 ## Good to know
 
 - The long tests take from 6 minutes to over an hour each.
 - The browser tests expect a Playwright MCP server named `playwright-browser`. `long-research` also uses one named `web-fetch`. The desktop tests expect one named `windows-mcp`.
 - The desktop tests also need `--override 'mcp_servers.windows-mcp.default_tools_approval_mode="approve"'`, so that clicks don't wait for approval. That approves every tool you left enabled.
-- They were written for Codex 0.177.4. `long-project` and `long-assistant` also ran on 0.180.0 without changes. A newer version may need some.
+- They were written for Codex 0.177.4. All but `shell-files` also ran on 0.180.0 without changes. A newer version may need some.
+- `long-project` has one check that the job never asks for, at least four test files. No run has passed it, so 38 of 39 is really full marks.
+- Scores from before 2 January 2027 used an older marker, which could take up to two points off `long-assistant` by mistake. `rescore.mjs` marks saved results again. It changes the files, so give it copies.
 - Run your starting setup twice before you compare anything.
 
 `examples/state-file` holds an experiment that made the model keep notes for itself. [It didn't help.](../../wiki/long-chats.md#what-didnt-work)

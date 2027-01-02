@@ -50,6 +50,8 @@ The scripts are in [agent-tests](../tools/agent-tests/README.md).
 - Token counts came out about three times too high, because the agent reports a running total when a chat continues.
 - My "128K context" test kept an old 40K limit in the agent. It measured nothing about 128K.
 - An expired login made the grader fail every request for a while.
+- The office test looked for "noon", the old start time, and found it in "after**noon**". It also marked "replaces bouncy castle" as out of date. Seven saved results lost a point or two they had earned. I fixed this on 2 January 2027 and marked every saved run again.
+- Long coding has a check for at least four test files, which the job never asks for. No run has passed it, so **38 of 39 is really full marks**. I've left it in so that old and new scores still compare.
 
 ### The model got through by another route
 

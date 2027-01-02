@@ -94,7 +94,7 @@ The long scored jobs agree. All of these used DFlash2 and engine 0.1.101, on 2 J
 | Job | Now | December, older engine |
 |---|---|---|
 | Long coding, of 39 | 38, 38 | 38, 38 |
-| Long office task, of 33 | 32 | 33 |
+| Long office task, of 33 | 33 | 33 |
 | Long research, of 25.5 | 25.5 in 2.2 minutes | 25.5 in 10 minutes |
 | Browser, of 12.5 | 12 in 2.1 minutes | 12.5 in 2.4 minutes |
 

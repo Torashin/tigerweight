@@ -129,6 +129,11 @@ test('long-assistant final checks: change notes and date spellings pass, a curre
   assert.deepEqual(bad(await assistant.finalChecks({ ws })), []);
   writeFileSync(join(ws, 'plan.md'), plan + '\nDate: Saturday 14 June\nParty starts at 12:00.');
   assert.deepEqual(bad(await assistant.finalChecks({ ws })), ['plan: superseded 14 june absent', 'plan: superseded 12:00 start absent']);
+  // Both cost correct answers a point before grader 3.
+  writeFileSync(join(ws, 'plan.md'), plan + '\nJoin us for an afternoon of food and fun.\n| Face painting | 35 | replaces bouncy castle |');
+  assert.deepEqual(bad(await assistant.finalChecks({ ws })), []);
+  writeFileSync(join(ws, 'plan.md'), plan + '\nWe open at noon.\nThere is a bouncy castle.');
+  assert.deepEqual(bad(await assistant.finalChecks({ ws })), ['plan: superseded bouncy absent', 'plan: superseded 12:00 start absent']);
   assert.ok(mkdirSync);
 });
 

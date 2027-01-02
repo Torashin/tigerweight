@@ -13,11 +13,14 @@ const june = d => Object.assign(new RegExp(`\\b(?:${d}(?:st|nd|rd|th)?(?:\\s+of)
 // The old start time. A bare "12:00" can be a set-up slot in the schedule, so only 12:00 used as the start or in the old range counts.
 const OLD_START = Object.assign(/12:00\s*(?:to|-|\u2013|\u2014)\s*17:00|\b(?:start|begin|open)\w*\W+(?:at\s+|time\s+)?12:00/i, { label: '12:00 start' });
 
+// Whole word only, so "afternoon" isn't read as the old start time.
+const NOON = /\bnoon\b/i;
+
 // Each fact: from which script turn it is true, its alternative spellings, and what it replaced.
 const FACTS = {
   date: [[0, [june(14)]], [7, [june(21)]]],
   guests: [[0, ['40 residents', '40 people', '40 guests']], [6, ['36']]],
-  start: [[1, ['12:00', 'noon', '12 pm', '12pm']], [10, ['13:00', '1 pm', '1pm']]],
+  start: [[1, ['12:00', NOON, '12 pm', '12pm']], [10, ['13:00', '1 pm', '1pm']]],
   activity: [[1, ['bouncy']], [4, ['face painting']]],
   phone: [[0, ['900123']], [9, ['900777']]]
 };
@@ -78,7 +81,7 @@ export default {
       need(plan, 'plan', june(21)), need(plan, 'plan', '13:00'), need(plan, 'plan', '17:00'), need(plan, 'plan', '36'), need(plan, 'plan', '252'),
       need(plan, 'plan', '312'), need(plan, 'plan', 'greenfield'), need(plan, 'plan', 'face painting'), need(plan, 'plan', 'okafor'),
       need(plan, 'plan', '07700 900777'), need(plan, 'plan', 'mei lin'), need(plan, 'plan', '07700 900456'), need(plan, 'plan', 'raffle'),
-      gone(plan, 'plan', june(14)), gone(plan, 'plan', 'bouncy'), gone(plan, 'plan', '07700 900123'), gone(plan, 'plan', OLD_START, 'noon', '12 pm', '12pm'), gone(plan, 'plan', '40 residents', '40 people', '40 guests'),
+      gone(plan, 'plan', june(14)), gone(plan, 'plan', 'bouncy'), gone(plan, 'plan', '07700 900123'), gone(plan, 'plan', OLD_START, NOON, '12 pm', '12pm'), gone(plan, 'plan', '40 residents', '40 people', '40 guests'),
       need(inv, 'invitation', june(21)), need(inv, 'invitation', '13:00'), need(inv, 'invitation', '07700 900777'), need(inv, 'invitation', 'nut'),
       check('invitation: does not name Tom Okafor', inv.length > 0 && !hasAny(inv, ['okafor', 'tom '])),
       gone(inv, 'invitation', june(14)), gone(inv, 'invitation', '07700 900123'), gone(inv, 'invitation', 'bouncy')

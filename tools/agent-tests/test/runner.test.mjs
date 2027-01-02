@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { collect, table } from '../compare.mjs';
-import { claudeArgs, childEnv, mcpFromCodexConfig, runTurn as claudeTurn } from '../lib/claude.mjs';
+import { claudeArgs, childEnv, localSettings, mcpFromClaudeHome, mcpFromCodexConfig, runTurn as claudeTurn } from '../lib/claude.mjs';
 import { buildArgs, codexVersion, configArgs, runTurn } from '../lib/codex.mjs';
 import { check } from '../lib/grade.mjs';
 import { runScenario } from '../lib/scenario-run.mjs';
-import { normalizeCall } from '../lib/trace.mjs';
+import { fromClaudeEvents, normalizeCall } from '../lib/trace.mjs';
 import { startMock } from './mock-responses.mjs';
 
 const tmp = p => mkdtempSync(join(tmpdir(), p));
@@ -158,4 +158,35 @@ test('mcpFromCodexConfig copies a server definition from config.toml', () => {
   const home = tmp('home-');
   writeFileSync(join(home, 'config.toml'), '[mcp_servers.pw]\ncommand = "C:/node.exe"\nargs = ["cli.js", "--headless"]\nstartup_timeout_sec = 45\n[mcp_servers.other]\ncommand = "x"\nargs = []\n');
   assert.deepEqual(mcpFromCodexConfig(home, ['pw']), { mcpServers: { pw: { command: 'C:/node.exe', args: ['cli.js', '--headless'] } } });
+});
+
+test('claude with a local settings folder: no cloud login can reach the child, and its own MCP servers are used', () => {
+  const home = tmp('claude-home-');
+  const write = url => writeFileSync(join(home, 'settings.json'), JSON.stringify({ env: { ANTHROPIC_BASE_URL: url, ANTHROPIC_AUTH_TOKEN: 'local', CLAUDE_CODE_MAX_CONTEXT_TOKENS: '131072' } }));
+  for (const bad of ['https://api.anthropic.com', 'http://127.0.0.1.example.com', undefined]) { write(bad); assert.throws(() => localSettings(home), /server on this PC/); }
+  write('http://127.0.0.1:8094');
+  const env = childEnv({ PATH: 'p', ANTHROPIC_API_KEY: 'cloud', CLAUDE_CODE_OAUTH_TOKEN: 'cloud', CLAUDE_CODE_USE_BEDROCK: '1' }, home);
+  assert.deepEqual([env.PATH, env.ANTHROPIC_API_KEY, env.CLAUDE_CODE_OAUTH_TOKEN, env.CLAUDE_CODE_USE_BEDROCK], ['p', undefined, undefined, undefined]);
+  assert.deepEqual([env.ANTHROPIC_BASE_URL, env.CLAUDE_CONFIG_DIR, env.CLAUDE_CODE_MAX_CONTEXT_TOKENS], ['http://127.0.0.1:8094', home, '131072']);
+  writeFileSync(join(home, '.claude.json'), JSON.stringify({ mcpServers: { a: { command: 'x', env: { K: '1' } }, b: { command: 'y' } } }));
+  assert.deepEqual(mcpFromClaudeHome(home, ['a']), { mcpServers: { a: { command: 'x', env: { K: '1' } } } });
+  assert.throws(() => mcpFromClaudeHome(home, ['c']), /no MCP server named c/);
+  const a = claudeArgs({ model: 'local', claudeHome: home }, {});
+  assert.ok(!a.includes('--dangerously-skip-permissions') && !a.includes('--max-budget-usd'));
+  assert.equal(a[a.indexOf('--setting-sources') + 1], 'user');
+});
+
+test('claude request sizes: several events of one message count once', () => {
+  const msg = (id, n) => ({ type: 'assistant', message: { id, usage: { input_tokens: n, cache_read_input_tokens: 10 }, content: [] } });
+  const t = fromClaudeEvents([msg('m1', 5), msg('m1', 5), msg('m2', 20), { type: 'result', usage: { input_tokens: 25, cache_read_input_tokens: 20, output_tokens: 3 } }]);
+  assert.deepEqual(t.usage.requests, [15, 30]);
+});
+
+test('claude traces: descriptions do not hide a repeat, refused tools are invalid, other cloud providers are rejected', () => {
+  const sh2 = d => normalizeCall({ name: 'Bash', args: { command: 'npm test', description: d }, result: 'x' });
+  assert.equal(sh2('run tests').key, sh2('try again').key);
+  assert.equal(normalizeCall({ name: 'mcp__windows-mcp__Click', args: { loc: [1, 2] }, output: "Claude requested permissions to use mcp__windows-mcp__Click, but you haven't granted it yet." }).reason, 'refused_permission');
+  const home = tmp('claude-home-');
+  writeFileSync(join(home, 'settings.json'), JSON.stringify({ env: { ANTHROPIC_BASE_URL: 'http://localhost:1', CLAUDE_CODE_USE_BEDROCK: '1' } }));
+  assert.throws(() => localSettings(home), /CLAUDE_CODE_USE_BEDROCK/);
 });

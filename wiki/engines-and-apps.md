@@ -1,12 +1,12 @@
 # Engines and apps
 
-**For Qwen4 35B on a 16 GB card, Strata was the engine that worked best here. LM Studio was easier for smaller models.** For the app on top, Codex gave me the fewest problems. Claude Code now works too, with less testing.
+**For Qwen4 35B on a 16 GB card, Strata was the engine that worked best here. LM Studio was easier for smaller models.** For the app on top, Codex gave me the fewest problems. Claude Code scored the same in my tests, but usually took longer.
 
 *Tested with: the versions given in each section, 9 December 2026 to 2 January 2027. Most of these projects release something new every week or so. Newer versions may behave differently. [All versions](versions.md).*
 
 An engine runs the model. An app or agent is what you type into; it sends your request to the engine and carries out tool calls. All of this was on Windows 11 with an RX 9060 XT 16 GB, 9 December 2026 to 2 January 2027.
 
-**What I use now:** Strata, Codex and [T3 Code](https://github.com/pingdotgg/t3code), which puts all my agents in one window on the PC and phone. I may switch from Codex to Claude Code.
+**What I use now:** Strata, Codex and [T3 Code](https://github.com/pingdotgg/t3code), which puts all my agents in one window on the PC and phone. I may still switch from Codex to Claude Code, but it was [slower in most of my tests](#codex-or-claude-code).
 
 ## Engines
 
@@ -55,10 +55,10 @@ Two newer engines with code written for AMD's RDNA 4 cards. I tested both agains
 | Recall, tool call and picture checks | all right | all right | all right |
 | `long-project`, two runs | 38/39 and 38/39 | 38/39 and 38/39 | not run |
 | Time for each run | 8.7 and 8.7 min | 10.5 and 7.9 min | |
-| `long-assistant`, one run | 32/33, 1.7 min | 32/33, 2.4 min | not run |
+| `long-assistant`, one run | 33/33, 1.7 min | 33/33, 2.4 min | not run |
 | Model version | IQ3_S | IQ4R-V4, 40 GiB file | STQ 3.0-bit, 27 GiB file |
 
-Speeds are averages: two loads for Brilliance, one each for Strata and Caldera. The 80,000-token wait is a single run. Each answer is in [engine-test.csv](data/engine-test.csv). The scored tests are described in [agent tests](../tools/agent-tests/README.md).
+Speeds are averages: two loads for Brilliance, one each for Strata and Caldera. The 80,000-token wait is a single run. Each answer is in [engine-test.csv](data/engine-test.csv). The scored tests are described in [agent tests](../tools/agent-tests/README.md). I first gave both office runs 32, because of [a fault in my marking](testing-models.md#the-test-was-wrong).
 
 Why doesn't the faster reading show up? My best guess is that an agent mostly adds a little to a chat the engine already holds, so there isn't much new text to read. It should help more when you open a long chat cold or paste in something big. I didn't time those with an agent.
 
@@ -83,7 +83,7 @@ Brilliance's lead doesn't seem to come from a setting I could copy. It reads onl
 
 ### Codex
 
-Versions 0.177.3 to 0.180.0. Most of my results come from 0.177.4. Only the January [engine comparison](#brilliance-and-caldera) is known to have used 0.180.0.
+Versions 0.177.3 to 0.180.0. Most of my results come from 0.177.4. The tests from 2 January 2027 used 0.180.0.
 
 - About 3,400 tokens of fixed prompt once cloud apps are off, the smallest I measured.
 - On Windows, set `windows.sandbox="unelevated"` if [every command is blocked](windows-troubleshooting.md).
@@ -95,11 +95,42 @@ Versions 0.177.3 to 0.180.0. Most of my results come from 0.177.4. Only the Janu
 Version 2.1.356, set up on 26 December.
 
 - It connects to Strata through `/v1/messages`.
-- Its fixed prompt was about 12,000 tokens.
+- Its fixed prompt was 10,500 to 12,000 tokens.
 - In a short check it read and wrote files, searched, used the browser and wrote at mostly 80 to 130 tokens/s.
 - Its built-in web search needs Anthropic's servers. Use a search MCP server instead.
 - It has no sandbox on Windows.
-- I haven't tested a chat long enough to need a summary, desktop clicking, or my scored tests.
+- **Its own summaries worked.** Four chats filled up, at 101,000 to 113,000 tokens. Each was cut to between 7,600 and 16,300 in 25 to 77 seconds, and the job still got full marks.
+- My desktop clicks ran with every click approved in advance. Left on "ask", I'd expect the same [clash with the mouse](desktop-and-browser.md#approving-each-click-doesnt-work-on-the-same-pc) as in Codex.
+
+### Codex or Claude Code?
+
+**With Qwen4 on my PC, both got the same marks. Codex was quicker in five of the six jobs, and about twice as fast at long coding.** I ran them on 2 January 2027 with Codex 0.180.0, Claude Code 2.1.356, Strata 0.2.49 with engine 0.1.101, and DFlash2. Each time is one run.
+
+| Job | Score, both | Codex, minutes | Claude Code, minutes |
+|---|---|---|---|
+| Long coding | 38 of 39 | **8.7, 8.4** | 18.7, 19.4 |
+| Long research | 25.5 of 25.5 | **2.2** | 7.1, 4.1 |
+| Long office task | 33 of 33 | **2.3** | 4.0 |
+| Desktop | 8.5 of 8.5 | **7.2** | 9.2, 10.3 |
+| Jobs that need eyes | 4.5 of 4.5 | **2.3** | 3.0 |
+| Browser | 12 of 12.5 | 2.1 | **1.4** |
+
+**The model wasn't slower. It wrote more.** It ran at about 125 tokens/s in both. In the coding job it wrote about 48,000 tokens in Codex and 109,000 to 116,000 in Claude Code, and most of the extra was thinking. I don't know why. The two apps give it different instructions and tools, and I didn't separate those.
+
+| | Codex | Claude Code |
+|---|---|---|
+| Start of every chat | 3,500 to 4,100 tokens | 10,500 to 11,000 |
+| Commands on Windows | Kept in a sandbox | No sandbox; it asks first |
+| Skills | I turned the list off for the local model | Found and followed a test skill |
+| Long chats | Filled up more slowly | Filled up sooner, and its own summaries worked |
+
+So I'd pick Codex for a local model, and Claude Code if you want its skills and commands or already know it.
+
+- **"Medium" thinking does nothing for Qwen4 in Strata.** Strata turns it into "high". I found this in its code after asking Claude Code for medium in some runs, so every run here really used high. Choose low if you want less thinking. I didn't test that.
+- The desktop gap is smaller than it looks. Settings was already open in the Codex run, which saved about a minute.
+- Claude Code's browser win is one run each, so it could be chance.
+
+Every run is in [codex-or-claude-code.csv](data/codex-or-claude-code.csv).
 
 ### OpenCode
 

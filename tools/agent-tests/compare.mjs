@@ -13,7 +13,7 @@ export function collect(paths) {
 const fmt = x => x === null || x === undefined ? '-' : typeof x === 'number' ? String(x) : String(x);
 
 // Claude Code runs use another agent harness and tool names, so they are context, not like-for-like scores.
-export const label = r => r.config?.driver === 'claude' ? `**REFERENCE** ${r.model} (Claude Code)` : r.model;
+export const label = r => r.config?.driver !== 'claude' ? r.model : r.config.claudeHome ? `${r.model} (Claude Code)` : `**REFERENCE** ${r.model} (Claude Code)`;
 
 export function table(results) {
   const head = ['scenario', 'model (driver)', 'checks', 'probes (per compaction)', 'compactions', 'turn s p50/p95/max', 'later vs earlier mean s', 'calls', 'invalid', 'repeat/reread', 'leaks', 'loop', 'tokens', 'cost USD'];
@@ -25,7 +25,7 @@ export function table(results) {
       m.loop.flag ? 'LOOP: ' + m.loop.reasons.join('; ') : 'no', fmt(m.tokens.total || null), fmt(m.costUsd)];
   });
   const md = [head, head.map(() => '---'), ...rows].map(r => `| ${r.join(' | ')} |`).join('\n');
-  return results.some(r => r.config?.driver === 'claude') ? md + '\n\nREFERENCE rows ran through Claude Code (different harness, tool names and compaction), so tool counts, invalid calls and timings are not like-for-like with Codex rows.' : md;
+  return results.some(r => r.config?.driver === 'claude' && !r.config.claudeHome) ? md + '\n\nREFERENCE rows ran through Claude Code (different harness, tool names and compaction), so tool counts, invalid calls and timings are not like-for-like with Codex rows.' : md;
 }
 
 if (import.meta.url === `file:///${process.argv[1].replaceAll('\\', '/')}`) {

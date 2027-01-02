@@ -23,10 +23,10 @@ Strata engine 0.1.79 for Qwen4 and 0.1.73 for Inkling, Codex 0.177.4, 16 to 18 D
 | Long coding, of 39 | 38, 38 | 38, 38 | 38, 38 | 37 |
 | Long coding, minutes | 27, 60 | 37, 23 | 41, 32 | 84 |
 | Long research, of 25.5 | 25.5 | 25.5 | 25.5 | 19 |
-| Long office task, of 33 | 33 | 32 | 33 | 31 |
+| Long office task, of 33 | 33 | 33 | 33 | 32 |
 | Browser, of 12.5 | 12 | 12 | 12.5 | 12.5 |
 
-The question scores are the mean of two runs, each marked by two AI graders who didn't know which model wrote the answer. Long coding was run twice for each Qwen4 build. The other tasks were run once. [Testing models](testing-models.md) explains them.
+The question scores are the mean of two runs, each marked by two AI graders who didn't know which model wrote the answer. Long coding was run twice for each Qwen4 build. The other tasks were run once. [Testing models](testing-models.md) explains them. On 2 January 2027 I corrected two office scores by a point each, after finding [a fault in my marking](testing-models.md#the-test-was-wrong).
 
 Read it with three warnings:
 
@@ -87,7 +87,7 @@ Inkling scored 17 with a different random seed. Gemma 4 26B scored 14 when I mov
 | Time | 95 min | 98 min | 115 min | 177 min |
 
 - **The help made code tidier.** Complexity fell for both models. The tests passed barely moved for Haiku.
-- **Qwen4 passed 3 points more, but I can't say why.** It changed from Codex to Claude Code at the same time as it got the rules and skills. It also took about an hour longer.
+- **Qwen4 passed 3 points more, but I can't say why.** It changed from Codex to Claude Code at the same time as it got the rules and skills. It also took about an hour longer. In later tests Qwen4 [thought much more in Claude Code](engines-and-apps.md#codex-or-claude-code), which may be part of it.
 - **Haiku's code was still better** in the blind review, which was done by Claude Opus. The reviewer only read the code and didn't run it.
 
 Each result is one run, so a gap of a point or two proves nothing. The code measures leave out the test files the models wrote. Qwen4's plain figures include a second try at one problem, after it stopped its own agent by accident.

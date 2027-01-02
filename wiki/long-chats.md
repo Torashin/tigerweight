@@ -92,5 +92,5 @@ With no cap, I counted 43 summaries. None was cut off and none took over two min
 ## What this doesn't show
 
 - Nothing above 128K was tested.
-- Compaction in Claude Code wasn't tested.
+- Claude Code has summarised only four chats in my tests, [all without trouble](engines-and-apps.md#claude-code).
 - The long coding test is one kind of work. Two runs per row is few, when the same settings vary this much.

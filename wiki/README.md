@@ -14,7 +14,7 @@ Everything I learned while getting big AI models to run on a gaming PC, includin
 
 **Letting it use the PC (20 to 21 December).** The model could control Windows, but five small jobs took half an hour. I shortened its screen text and changed its instructions. Neither made it quicker. The next day, with much more RAM and graphics memory free and two settings changed, the same jobs took eight minutes. A separate test showed why RAM matters so much: once Windows had moved idle programs' memory to the drive, the same settings ran twice as fast. The router now asks Windows to do that before every load. → [RAM decides the speed](ram-decides-speed.md), [Desktop and browser control](desktop-and-browser.md), [Clicks that miss](screenshot-coordinates.md)
 
-**Where I ended up:** Qwen4 in Strata, with Codex as the agent, T3 Code as the window and my own [router](../tools/router/README.md) between them. I may move from Codex to Claude Code.
+**Where I ended up:** Qwen4 in Strata, with Codex as the agent, T3 Code as the window and my own [router](../tools/router/README.md) between them. I may still move from Codex to Claude Code, which [scored the same but was usually slower](engines-and-apps.md#codex-or-claude-code).
 
 **The lesson that kept coming back:** the hardware could do far more than it did on day one. When a local model seems slow or stupid, let an AI read the logs and measure. The cause was usually memory, or what the server really sent to the model.
 

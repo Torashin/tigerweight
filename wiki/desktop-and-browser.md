@@ -115,4 +115,4 @@ The picture reader can run on the processor, which frees graphics memory. The St
 
 - The desktop test has five simple jobs on one PC. It doesn't cover long or risky work.
 - Runs 2 to 8 each changed something. Only run 9 repeated the one before.
-- I haven't tested desktop clicking through Claude Code.
+- Claude Code has done these jobs only twice. It got 8.5 both times, in 9.2 and 10.3 minutes, with [every click approved in advance](engines-and-apps.md#claude-code).

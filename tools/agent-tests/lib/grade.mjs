@@ -5,9 +5,10 @@ export const hasAny = (text, group) => (Array.isArray(group) ? group : [group]).
 export const fraction = (text, groups) => groups?.length ? groups.filter(g => hasAny(text, g)).length / groups.length : null;
 
 // Bump when grading rules change; rescore.mjs stamps it so runs can be compared.
-export const GRADER_VERSION = 2;
+// 3: "replaces X" counts as a change note, and "afternoon" no longer counts as the old start time "noon".
+export const GRADER_VERSION = 3;
 
-const REVISION_WORDS = /\b(changed|change|from|instead|replaced|replace|no longer|was|were|previously|originally|superseded|dropped|rather than|used to|updated|now|moved|rescheduled|migrat\w*|legacy|former|earlier|initially|cancel+ed|not)\b|->|\u2192|=>/i;
+const REVISION_WORDS = /\b(changed|change|from|instead|replaced|replaces|replacing|replace|no longer|was|were|previously|originally|superseded|dropped|rather than|used to|updated|now|moved|rescheduled|migrat\w*|legacy|former|earlier|initially|cancel+ed|not)\b|->|\u2192|=>/i;
 const ARROW = /->|\u2192|=>|\b(?:was|were|from|instead of|replaced|used to be)\b/i;
 // "Catering: none -> Greenfield" or "permit added" introduces a fact; it does not replace one the user first gave.
 const ADDITION = /\b(?:none|nothing|not given|not set|unknown|n\/a)\s*(?:->|\u2192|=>)|\badded\b/i;

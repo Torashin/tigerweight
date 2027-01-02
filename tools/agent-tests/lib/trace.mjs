@@ -30,9 +30,14 @@ const REQUIRED = {
   // Claude Code built-ins (reference driver)
   Bash: ['command'], PowerShell: ['command'], Read: ['file_path'], Write: ['file_path', 'content'],
   Edit: ['file_path', 'old_string', 'new_string'], Glob: ['pattern'], Grep: ['pattern'], WebFetch: ['url'], ToolSearch: ['query'],
+  Monitor: [], EnterWorktree: [], ExitWorktree: [],
+  Skill: ['skill'], TodoWrite: ['todos'], TaskCreate: ['subject'], TaskUpdate: ['taskId'], TaskGet: ['taskId'], TaskList: [],
+  TaskOutput: ['task_id'], TaskStop: [], AskUserQuestion: ['questions'], NotebookEdit: ['notebook_path'],
   brave_web_search: ['query'], brave_news_search: ['query'], brave_image_search: ['query'],
   brave_video_search: ['query'], brave_local_search: ['query'], brave_place_search: ['query']
 };
+// Claude Code's own words when a tool would need a person to approve it.
+const REFUSED_OUTPUT = /requested permissions? to use|haven't granted it|permission to use .{0,80}(?:denied|has been denied)|requires approval/i;
 const REJECTED_OUTPUT = /failed to parse function arguments|unsupported call|unknown (tool|function)|tool .{0,40}not found|invalid arguments|InputValidationError|No such tool available/i;
 
 export function shortName(name) {
@@ -104,13 +109,16 @@ export function normalizeCall({ name, rawArgs, args, output, result }) {
     }
   }
   if (!reason && output && REJECTED_OUTPUT.test(String(output).slice(0, 400))) reason = 'rejected_by_codex';
+  if (!reason && output && REFUSED_OUTPUT.test(String(output).slice(0, 400))) reason = 'refused_permission';
   const info = classify(tool, parsed);
+  // Claude Code adds a free-text description to shell calls. Without it, a repeated command still counts as a repeat.
+  const identity = (tool === 'Bash' || tool === 'PowerShell') && parsed && typeof parsed === 'object' ? { ...parsed, description: undefined } : parsed;
   // Codex shell output starts with a chunk id and wall time that differ on every call; only the text after "Output:" is the result.
   const sig = String(result ?? output ?? '').replace(/^[\s\S]*?\nOutput:\n/, '');
   return {
     tool, rawName: name, args: parsed, valid: !reason, reason, ...info,
     outSig: result === undefined && output === undefined ? undefined : sha256(sig.slice(0, 4000)).slice(0, 8),
-    key: tool + ':' + (typeof parsed === 'string' ? parsed : canonical(parsed ?? rawArgs ?? null))
+    key: tool + ':' + (typeof identity === 'string' ? identity : canonical(identity ?? rawArgs ?? null))
   };
 }
 
@@ -204,10 +212,14 @@ export function fromClaudeEvents(events) {
     }
   }
   const texts = [];
+  const requests = new Map(); // one entry per model request; a message arrives as several events with the same id
   for (const ev of events) {
     if (ev.type === 'system' && ev.subtype === 'init') t.threadId = ev.session_id;
     else if (ev.type === 'system' && ev.subtype === 'compact_boundary') t.compactions++;
     else if (ev.type === 'assistant') {
+      const mu = ev.message?.usage;
+      const size = mu ? (mu.input_tokens || 0) + (mu.cache_read_input_tokens || 0) + (mu.cache_creation_input_tokens || 0) : 0;
+      if (size > 0) requests.set(ev.message.id, size);
       for (const b of ev.message?.content || []) {
         if (b.type === 'text') texts.push(b.text);
         if (b.type === 'tool_use') {
@@ -224,6 +236,7 @@ export function fromClaudeEvents(events) {
       if (typeof ev.result === 'string') t.resultText = ev.result;
     }
   }
+  if (t.usage && requests.size) t.usage.requests = [...requests.values()];
   t.text = t.resultText ?? texts.join('\n\n');
   return t;
 }

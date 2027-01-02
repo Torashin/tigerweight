@@ -1,0 +1,17 @@
+test,agent,level_asked_for,score,out_of,seconds,tokens_written,first_prompt_tokens,largest_prompt_tokens,summaries,note
+desktop-tasks,Codex,high,8.5,8.5,430,18469,3536,74748,0,Settings already open at the start
+desktop-tasks,Claude Code,high,8.5,8.5,552,28437,10978,98582,1,
+desktop-tasks,Claude Code,medium,8.5,8.5,621,28231,10981,99710,1,
+browser-tasks,Codex,high,12,12.5,126,3886,4024,36295,0,
+browser-tasks,Claude Code,medium,12,12.5,83,4856,10750,22865,0,
+browser-visual,Codex,high,4.5,4.5,136,3800,3519,21286,0,
+browser-visual,Claude Code,high,4.5,4.5,177,10658,10957,33914,0,
+long-research,Codex,high,25.5,25.5,134,10390,4122,20165,0,
+long-research,Claude Code,high,25.5,25.5,425,44275,10871,66779,0,
+long-research,Claude Code,medium,25.5,25.5,246,25589,10873,42548,0,
+long-assistant,Codex,high,33,33,138,12099,3629,18468,0,marked with grader 3
+long-assistant,Claude Code,medium,33,33,239,26546,10527,42894,0,marked with grader 3
+long-project,Codex,high,38,39,520,47873,3771,79465,0,
+long-project,Codex,high,38,39,506,47570,3771,76450,0,
+long-project,Claude Code,medium,38,39,1123,116392,10675,100279,1,
+long-project,Claude Code,medium,38,39,1162,108616,10677,100611,1,
