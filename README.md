@@ -46,7 +46,7 @@ The answer wasn't always the obvious one. The last step put *less* of the model 
 
 **Strata** runs the model, **Codex** does the work, and **[T3 Code](https://github.com/pingdotgg/t3code)** is the window I use it through. I may switch from Codex to Claude Code, which now works with the same model.
 
-Before that I tried LM Studio, llama.cpp, OpenClaw and OpenCode. LM Studio is still the easiest place to start. [What I made of each](wiki/engines-and-apps.md).
+Before that I tried LM Studio, llama.cpp, OpenClaw and OpenCode. LM Studio is still the easiest place to start. I have since tested two newer engines, Brilliance and Caldera. Brilliance read new text twice as fast, but finished my agent tests no sooner. [What I made of each](wiki/engines-and-apps.md).
 
 ## Where to go
 

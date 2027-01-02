@@ -2,7 +2,7 @@
 
 **For Qwen4 35B on a 16 GB card, Strata was the engine that worked best here. LM Studio was easier for smaller models.** For the app on top, Codex gave me the fewest problems. Claude Code now works too, with less testing.
 
-An engine runs the model. An app or agent is what you type into; it sends your request to the engine and carries out tool calls. All of this was on Windows 11 with an RX 9060 XT 16 GB, 9 to 26 December 2026.
+An engine runs the model. An app or agent is what you type into; it sends your request to the engine and carries out tool calls. All of this was on Windows 11 with an RX 9060 XT 16 GB, 9 December 2026 to 2 January 2027.
 
 **What I use now:** Strata, Codex and [T3 Code](https://github.com/pingdotgg/t3code), which puts all my agents in one window on the PC and phone. I may switch from Codex to Claude Code.
 
@@ -33,6 +33,40 @@ Version 0.4.30, with its ROCm runtime 2.86.1. ROCm is AMD's software for running
 - **ROCm on Windows misread free memory.** With 15,736 MiB of the card in use, the 2.86.1 runtime reported 16,158 of 16,304 MiB free. Automatic fitting then overfilled the card and ignored the margin I set. Choose the number of layers yourself, or add what other programs use to the margin. Vulkan reported 12,936 MiB free at the same moment, which is also wrong but closer. I haven't checked newer versions.
 - **Memory mapping filled my RAM.** By default, a Vulkan build kept the whole model file in RAM, even the parts already on the card. `--load-mode none` stopped that. It also put 4.4 GB in shared graphics memory.
 - **Vulkan or ROCm?** It depends on the model. Vulkan was half as fast with Qwen3.8 27B (about 12 against 23 tokens/s). It was slightly faster with Gemma 4 26B QAT (31 against 29, on 12 matching questions).
+
+### Brilliance and Caldera
+
+Two newer engines with code written for AMD's RDNA 4 cards. I tested both against Strata overnight on 1 and 2 January 2027, on a quiet PC.
+
+**Brilliance reads new text about twice as fast as Strata, but finished the agent tests no sooner. Caldera was slower than both. Strata is still my default.**
+
+| Qwen4 35B, 128K context | Strata | Brilliance | Caldera |
+|---|---|---|---|
+| Reading about 18,900 tokens, tokens/s | 2,190 | **4,390** | 1,680 |
+| Wait before answering 80,000 tokens | 36 s | **17 s** | 64 s |
+| Writing prose, tokens/s | 104 | 109 | 77 |
+| Writing code, tokens/s | **166** | 156 | 108 |
+| Recall, tool call and picture checks | all right | all right | all right |
+| `long-project`, two runs | 38/39 and 38/39 | 38/39 and 38/39 | not run |
+| Time for each run | 8.7 and 8.7 min | 10.5 and 7.9 min | |
+| `long-assistant`, one run | 32/33, 1.7 min | 32/33, 2.4 min | not run |
+| Model version | IQ3_S | IQ4R-V4, 40 GiB file | STQ 3.0-bit, 27 GiB file |
+
+Speeds are averages: two loads for Brilliance, one each for Strata and Caldera. The 80,000-token wait is a single run. Each answer is in [engine-test.csv](data/engine-test.csv). The scored tests are described in [agent tests](../tools/agent-tests/README.md).
+
+Why doesn't the faster reading show up? My best guess is that an agent mostly adds a little to a chat the engine already holds, so there isn't much new text to read. It should help more when you open a long chat cold or paste in something big. I didn't time those with an agent.
+
+**[Brilliance](https://github.com/adamczhang/Brilliance), version 2026.12.31**
+
+- **Codex can't use it directly.** It refused every request, because it doesn't accept the "custom" format Codex uses for `apply_patch`. I put a small translator between them for these tests. It also left out two other kinds of tool entry, `namespace` and `tool_search`, so finding tools during a chat is untested.
+- **It wants an SSD with space.** Its 19 GiB lookup table was copied to the NVMe drive. The rest of the model was on a hard drive, so loading took 4 to 8 minutes.
+- **Memory is tight.** The first start ran out of RAM just after making that copy. The second worked. It also warned that none of the graphics memory I asked it to leave free was left.
+
+**[Caldera](https://github.com/yassinsolim/caldera), version 0.7.3**
+
+- **I had to build it from source** with AMD's development tools.
+- **Don't run its lookup table from a hard drive.** It wrote at 10 tokens/s. I changed one line so that it read the table from a copy on the NVMe drive, and that is the version in the table above.
+- **Locking the table in RAM didn't help here.** With about 18 GiB of RAM free, it ran out while loading. With 22 GiB it loaded and wrote at 79 tokens/s, but read the long prompt at only about 170. I think RAM was nearly full, but I didn't confirm that.
 
 ## Apps and agents
 
@@ -97,4 +131,5 @@ That is too little to rank them. It does show that the agent changes the result,
 ## What this doesn't show
 
 - All of these projects change weekly. Check the version before you rely on a fault being there.
+- The three engines each used their own compressed version of Qwen4, with their own default settings. So this compares whole setups, not engines alone.
 - I didn't test Linux, or NVIDIA cards. [NVIDIA cards](nvidia.md) collects what others found.

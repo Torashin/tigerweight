@@ -1,0 +1,52 @@
+engine,run,pass,task,prompt_tokens,tokens_cached,tokens_written,seconds_to_first_output,writing_tokens_per_s,reading_tokens_per_s
+Caldera,lookup table read from NVMe drive,1,prose,37,0,687,0.233,76.7,
+Caldera,lookup table read from NVMe drive,1,prose,36,0,900,0.212,77.6,
+Caldera,lookup table read from NVMe drive,1,code,49,0,2000,0.307,99.9,
+Caldera,lookup table read from NVMe drive,1,long,18861,0,515,11.757,77.5,1604
+Caldera,lookup table read from NVMe drive,2,prose,37,0,671,0.291,78,
+Caldera,lookup table read from NVMe drive,2,prose,36,0,900,0.235,77.4,
+Caldera,lookup table read from NVMe drive,2,code,49,0,1591,0.301,115,
+Caldera,lookup table read from NVMe drive,2,long,18860,0,558,10.784,77.4,1749
+Caldera,lookup table read from NVMe drive,1,deep,80039,0,1115,63.842,103.4,1254
+Brilliance,load 1,1,prose,37,0,729,0.106,102.9,
+Brilliance,load 1,1,prose,36,0,900,0.086,113.9,
+Brilliance,load 1,1,code,49,0,2000,0.208,159.7,
+Brilliance,load 1,1,long,18861,0,788,4.459,104.7,4230
+Brilliance,load 1,2,prose,37,0,696,0.133,111.6,
+Brilliance,load 1,2,prose,36,0,900,0.113,108.1,
+Brilliance,load 1,2,code,49,0,2000,0.168,143.8,
+Brilliance,load 1,2,long,18862,0,606,4.164,106.4,4529
+Brilliance,load 1,1,deep,80042,0,1032,16.868,112,4745
+Strata,"same load, before the agent tests",1,prose,37,0,851,0.484,101.9,
+Strata,"same load, before the agent tests",1,prose,36,0,821,0.475,100.8,
+Strata,"same load, before the agent tests",1,code,49,0,2000,0.608,170.9,
+Strata,"same load, before the agent tests",1,long,18861,0,584,8.637,101.1,2184
+Strata,"same load, before the agent tests",2,prose,37,0,900,0.55,111.8,
+Strata,"same load, before the agent tests",2,prose,36,0,900,0.494,96.7,
+Strata,"same load, before the agent tests",2,code,49,45,2000,0.384,158.9,
+Strata,"same load, before the agent tests",2,long,18861,0,517,8.427,98.2,2238
+Strata,"same load, before the agent tests",1,deep,80042,0,2251,35.517,134.2,2254
+Strata,"same load, after the agent tests",1,prose,37,0,733,0.514,102.5,
+Strata,"same load, after the agent tests",1,prose,36,0,900,0.484,104.1,
+Strata,"same load, after the agent tests",1,code,49,45,2000,0.52,171.2,
+Strata,"same load, after the agent tests",1,long,18862,0,569,9.009,109.9,2094
+Strata,"same load, after the agent tests",2,prose,37,0,819,0.509,103.1,
+Strata,"same load, after the agent tests",2,prose,36,0,900,0.491,107.9,
+Strata,"same load, after the agent tests",2,code,49,0,2000,0.58,163.6,
+Strata,"same load, after the agent tests",2,long,18862,0,564,8.484,109.9,2223
+Caldera,lookup table locked in RAM,1,prose,37,0,773,0.234,79.4,
+Caldera,lookup table locked in RAM,1,prose,36,0,900,0.215,77.4,
+Caldera,lookup table locked in RAM,1,code,49,0,2000,0.304,119.4,
+Caldera,lookup table locked in RAM,1,long,18863,0,712,112.543,84.3,168
+Caldera,lookup table locked in RAM,2,prose,37,0,835,0.293,82.2,
+Caldera,lookup table locked in RAM,2,prose,36,0,790,0.227,75,
+Caldera,lookup table locked in RAM,2,code,49,0,2000,0.298,129.4,
+Caldera,lookup table locked in RAM,2,long,18861,0,593,106.414,79.9,177
+Brilliance,load 2,1,prose,37,0,750,0.148,101,
+Brilliance,load 2,1,prose,36,0,900,0.079,114.9,
+Brilliance,load 2,1,code,49,0,2000,0.197,154.8,
+Brilliance,load 2,1,long,18861,0,642,4.417,96.1,4270
+Brilliance,load 2,2,prose,37,0,900,0.142,113.1,
+Brilliance,load 2,2,prose,36,0,900,0.102,105.2,
+Brilliance,load 2,2,code,49,0,1517,0.165,167.3,
+Brilliance,load 2,2,long,18860,0,643,4.18,100.3,4512

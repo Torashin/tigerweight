@@ -20,6 +20,7 @@
 - **Do checking instructions still harm long coding jobs on the build I use now?** I tested them on an older one. See [Instructions and thinking](instructions-and-thinking.md).
 - **What made Qwen4 do better in the second [coding test](choosing-a-model.md#compared-with-a-small-cloud-model)?** The app, the rules and the skills all changed together. Qwen4 in Claude Code with none of the extras would help to separate them.
 - **Is Claude Code as good as Codex with a local model?** Long chats, desktop work and my scored tests are still to do.
+- **Is Brilliance worth switching to?** It [read twice as fast as Strata](engines-and-apps.md#brilliance-and-caldera) and scored the same in two agent tests. Searching for tools, browser and desktop work, and days of ordinary use are untested.
 - **Does the guide work as well on NVIDIA?** I have no NVIDIA card. [This page](nvidia.md) is built from other people's results.
 - **What does a card with different memory need?** Every number here is from 16 GB of graphics memory and 32 GB of RAM.
 

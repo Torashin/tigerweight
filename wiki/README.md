@@ -36,7 +36,7 @@ Everything I learned while getting big AI models to run on a gaming PC, includin
 
 **Models and apps**
 - [Choosing a model](choosing-a-model.md): scores, speeds and what I dropped
-- [Engines and apps](engines-and-apps.md): Strata, LM Studio, llama.cpp, Codex, Claude Code, OpenCode and OpenClaw
+- [Engines and apps](engines-and-apps.md): Strata, LM Studio, llama.cpp, Brilliance, Caldera, Codex, Claude Code, OpenCode and OpenClaw
 
 **Getting work done**
 - [Long chats](long-chats.md): context, summaries and the prompt cache
