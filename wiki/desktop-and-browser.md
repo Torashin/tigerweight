@@ -32,7 +32,7 @@ With `"prompt"`, Codex asks before every click. Windows-MCP also watches for a p
 There are two ways round it:
 
 - **Approve from another device**, such as a phone, if your chat app allows it. I haven't tried this.
-- **Set it to `"approve"`** and rely on Windows-MCP's own protection. It shows one box before it takes control, and you can take over at any time by moving the mouse. My scored runs used this setting, with nobody answering the box.
+- **Set it to `"approve"`** and rely on Windows-MCP's own protection. It shows one box before it takes control, and you can take over at any time by moving the mouse. My scored runs used this setting, with nobody answering the box. I then ran the Calculator job from T3 Code and answered the box myself. All seven clicks worked and the answer was right, in about a minute. That run used T3 Code's full access mode, which also skips the prompts but lifts the limits on shell commands too. The setting here is narrower, so prefer it.
 
 The second way is looser. You no longer see each action first, and **if nobody answers the box, control starts by itself after 10 seconds.** Use it only while you are watching, with private windows closed.
 
@@ -72,7 +72,7 @@ RAM was not measured alongside these three, so don't read them as a rule. Run 6 
 
 Windows-MCP 0.9.1 has a fault. If you move the mouse just after clicking Allow, every later mouse or keyboard call can fail with `CONTROL_PREEMPTED` and `state: ai`. I reproduced it in a small test of its control code.
 
-Windows-MCP has since [fixed it](https://github.com/CursorTouch/Windows-MCP/pull/753), but on 1 January 2027 no release contained the fix yet. Use a release newer than 0.9.1 once there is one. I applied that fix and [a related one](https://github.com/CursorTouch/Windows-MCP/pull/770) to my copy of 0.9.1. The small test then passed, and so did Windows-MCP's own 534 control tests. Runs 8 and 9 above used the patched copy, and the mouse and keyboard worked throughout. Those runs approve every action automatically, so they didn't repeat the exact fault, which needs a click on Allow.
+Windows-MCP has since [fixed it](https://github.com/CursorTouch/Windows-MCP/pull/753), but on 1 January 2027 no release contained the fix yet. Use a release newer than 0.9.1 once there is one. I applied that fix and [a related one](https://github.com/CursorTouch/Windows-MCP/pull/770) to my copy of 0.9.1. The small test then passed, and so did Windows-MCP's own 534 control tests. Runs 8 and 9 above used the patched copy, and the mouse and keyboard worked throughout. Those runs approve every action automatically, so they didn't repeat the exact fault, which needs a click on Allow. A short Calculator job where I did click Allow also worked, but I don't know whether the mouse moved straight afterwards.
 
 jkind9 first reported this to me. [Their workaround on the NVIDIA PC](t3-qwen4.md#test-mouse-control-separately) waited a second after approval and released a stuck control session. PR 753 honours the grace period after Allow and retries the visual acknowledgement when it failed. PR 770 fixes a separate race when a hook sees control end. jkind9 compared these fixes with the workaround, but hasn't run them. Use the upstream fixes and keep takeover protection on.
 
