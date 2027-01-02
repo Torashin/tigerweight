@@ -70,6 +70,7 @@ Brilliance's lead doesn't seem to come from a setting I could copy. It reads onl
 
 - **Codex can't use it directly.** It refused every request, because it doesn't accept the "custom" format Codex uses for `apply_patch`. I put a small translator between them for these tests. It also left out two other kinds of tool entry, `namespace` and `tool_search`, so finding tools during a chat is untested.
 - **It wants an SSD with space.** Its 19 GiB lookup table was copied to the NVMe drive. The rest of the model was on a hard drive, so loading took 4 to 8 minutes.
+- **Running several agents at once [gained nothing](settings-tried.md#the-same-test-in-brilliance),** though it didn't slow down as Strata did.
 - **Memory is tight.** The first start ran out of RAM just after making that copy. The second worked. It also warned that none of the graphics memory I asked it to leave free was left.
 
 **[Caldera](https://github.com/yassinsolim/caldera), version 0.7.3**

@@ -17,7 +17,7 @@ All results are from an RX 9060 XT 16 GB, Ryzen 7 5700X3D (8 cores) and 32 GB RA
 | Drafting | **Helped a lot** on most models, up to nearly double. Slowed Inkling |
 | Read prompts in chunks of 8,192 tokens (`--prefill 8192`) | Read long prompts 11 to 12% faster ([see the warning](#prompt-chunk-size)) |
 | `STRATA_HIP_WMMA=1` | Read prompts 23% faster |
-| Several agents at once (`"parallel": 2` or `3`) | **Slower** than letting them take turns, often by half ([why](#several-agents-at-once)) |
+| Several agents at once (`"parallel": 2` or `3`) | **Slower** than letting them take turns, often by half, in Strata. No gain in Brilliance ([why](#several-agents-at-once)) |
 | More processor threads | No gain; all 16 threads halved the speed |
 | Newer engine version | 0.1.101 read long prompts over 50% faster than 0.1.85. Earlier updates made no difference beyond 5% |
 | `STRATA_SH_STREAM=1` | Up to 21% slower |
@@ -132,6 +132,20 @@ Room on the card matters less than I expected. At 128K context each slot takes 1
 **Taking turns already works well.** While one agent waits for a tool, another uses the model. Three agents finished in about 42 seconds, against 20 for one. Strata's [own guide](https://github.com/Niko1221/Strata/blob/main/docs/BATCHING.md) also advises one at a time on a single 16 GB card.
 
 These are one load each, apart from the first row, on 2 January 2027, with Strata 0.2.49, engine 0.1.101 and DFlash2. The agents were scripts, not Codex or Claude Code, and all rows used 8,192-token chunks. The figures are in [parallel-agents-test.csv](data/parallel-agents-test.csv).
+
+### The same test in Brilliance
+
+**No gain there either, but no loss.** Brilliance gives all the agents one shared pool of memory on the card, where Strata sets aside a full-size space for each.
+
+| Seconds until all had finished | Together | Taking turns |
+|---|---|---|
+| 1 agent | 17.7 and 17.2 | |
+| 2 agents | 25.2 and 28.1 | 29.0 and 25.0 |
+| 3 agents | 43.1 | 41.8 |
+
+With two agents, each way won once. With three together, one agent waited 31 seconds for its first word. Three agents taking turns needed about 42 seconds in Strata too.
+
+This was one load of Brilliance 2026.12.31 with its own version of Qwen4 (IQ4R-V4) and DFlash2, on 2 January 2027. It allowed three requests at once, sharing room for 102,680 tokens. Every agent wrote the same amount. The figures are in the same file as Strata's.
 
 ## Context size
 

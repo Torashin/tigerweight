@@ -29,6 +29,7 @@ Newest first. All were on Windows 11 with an RX 9060 XT 16 GB, except the last r
 | Date | Test | Software |
 |---|---|---|
 | 2 January 2027 | [Prompt chunks](settings-tried.md#prompt-chunk-size) and [several agents at once](settings-tried.md#several-agents-at-once) | Strata 0.2.49, engine 0.1.101, DFlash2 |
+| 2 January | [Several agents at once in Brilliance](settings-tried.md#the-same-test-in-brilliance) | Brilliance 2026.12.31, DFlash2 |
 | 1 to 2 January | [Brilliance and Caldera against Strata](engines-and-apps.md#brilliance-and-caldera) | Brilliance 2026.12.31; Caldera 0.7.3; Strata 0.2.49, engine 0.1.101, DFlash2; agent tests in Codex 0.180.0 |
 | 1 January | [DFlash2 against MTP](settings-tried.md#dflash2-or-mtp-for-qwen4) | Strata 0.2.49, engines 0.1.85 and 0.1.101 |
 | 1 January | [Found tools, one browser job](tool-calling.md#found-tools-that-are-never-used) | Strata 0.2.49, engine 0.1.101, MTP. Codex version not recorded |

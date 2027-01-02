@@ -39,7 +39,7 @@ The answer wasn't always the obvious one. The last step put *less* of the model 
 - **[Faster summaries](wiki/long-chats.md#caching-the-summary):** one setting cut the pause when a long chat is summarised from about a minute to about 15 seconds.
 - **[A longer memory](wiki/long-chats.md#a-bigger-context):** Qwen4 didn't forget the start of a long chat. With up to 121K tokens in its context, it recalled all ten facts I had planted, most of them at the very start, in every one of 15 tests. The cost was smaller than expected: about 1 GB of the graphics card, and no clear loss of speed on short answers. My long coding test also needed only one context compaction instead of 5 to 11. (Compaction is when the agent stops to summarise a full chat, then carries on from the summary.)
 - **[Bigger bites of a long prompt](wiki/settings-tried.md#prompt-chunk-size):** one number made long prompts read 11 to 12% faster. Read the warning there first.
-- **[One agent at a time](wiki/settings-tried.md#several-agents-at-once):** serving two or three at once was much slower than letting them take turns.
+- **[One agent at a time](wiki/settings-tried.md#several-agents-at-once):** in Strata, serving two or three at once was slower than letting them take turns, usually by a lot.
 - **[A repair to tool calling](wiki/tool-calling.md#found-tools-that-are-never-used):** Qwen4 found tools and then couldn't use them. The fault was in the server, not the model. I've sent the fix to Strata.
 - **[Reading pictures on the processor](wiki/desktop-and-browser.md#jobs-that-need-eyes):** this leaves more of the graphics card for the model.
 - **[Smaller screenshots](wiki/screenshot-coordinates.md):** clicks stopped landing in the wrong place.

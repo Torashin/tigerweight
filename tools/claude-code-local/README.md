@@ -19,7 +19,7 @@ With the router, `/local-status`, `/local-reload` and `/local-unload` show, rest
 
 - **There is no sandbox on Windows.** Claude Code asks before it runs a command. Leave that on.
 - **Its own web search is switched off,** because it needs Anthropic's servers. Add a search MCP server if you want one.
-- **Helpers (sub-agents) are switched off,** because one graphics card serves one at a time here. Taking turns works, but [serving several at once was much slower](../../wiki/settings-tried.md#several-agents-at-once).
+- **Helpers (sub-agents) are switched off,** because one graphics card serves one at a time here. Taking turns works, but [serving several at once in Strata was slower](../../wiki/settings-tried.md#several-agents-at-once).
 - **It starts with about 12,000 tokens of prompt,** against 3,400 for Codex in my setup.
 - You may see an "unrecognized model" notice. That is expected with a local model name.
 
