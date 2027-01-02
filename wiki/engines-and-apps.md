@@ -15,7 +15,7 @@ My tests used versions 0.2.31 to 0.2.35 of the app. [Project page](https://githu
 - **Good:** it splits big models between the card, RAM and SSD by how often each part is used. It ran Qwen4 at about 90 tokens/s here.
 - **Three engine programs.** Qwen4 Compact, Qwen4 GGUF files and Inkling each have their own, with different memory settings. `--vram-reserve` and `--vram-reserve-mib` aren't the same setting. See [Graphics memory spill](graphics-memory-spill.md).
 - **Speaks several formats.** Codex, Claude Code and ordinary chat apps can all connect directly.
-- **Fixes I needed:** two for [tool calling](tool-calling.md) and one to [read pictures on the processor](desktop-and-browser.md#jobs-that-need-eyes). All are branches in my fork. An update overwrites them.
+- **Fixes I needed:** two for [tool calling](tool-calling.md), both now [sent to the project](open-questions.md#waiting-for-the-strata-project), and one to [read pictures on the processor](desktop-and-browser.md#jobs-that-need-eyes). All are branches in my fork. An update overwrites them.
 - **Health check trap:** the server can answer "200 OK" after the engine has died. Look at `loaded` in the reply ([issue 9709](https://github.com/Niko1221/Strata/issues/9709)).
 
 ### LM Studio
@@ -55,6 +55,10 @@ Two newer engines with code written for AMD's RDNA 4 cards. I tested both agains
 Speeds are averages: two loads for Brilliance, one each for Strata and Caldera. The 80,000-token wait is a single run. Each answer is in [engine-test.csv](data/engine-test.csv). The scored tests are described in [agent tests](../tools/agent-tests/README.md).
 
 Why doesn't the faster reading show up? My best guess is that an agent mostly adds a little to a chat the engine already holds, so there isn't much new text to read. It should help more when you open a long chat cold or paste in something big. I didn't time those with an agent.
+
+**Strata has gained a little since.** These runs used 4,096-token chunks. With [8,192](settings-tried.md#prompt-chunk-size) it reads long prompts 11 to 12% faster, which still leaves Brilliance well ahead.
+
+Brilliance's lead doesn't seem to come from a setting I could copy. It reads only 2,048 tokens at a time. When I timed Strata on one prompt of about 20,700 tokens, 40% of the time went on multiplying by the experts' weights, and no other step took more than about 10%. An AI compared the two programs' code for me. It found that Brilliance has more routines written by hand for this kind of card, and keeps more of its numbers in a smaller format the card handles faster. I haven't tested how much each of those adds.
 
 **[Brilliance](https://github.com/adamczhang/Brilliance), version 2026.12.31**
 

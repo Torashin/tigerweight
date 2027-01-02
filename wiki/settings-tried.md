@@ -2,7 +2,7 @@
 
 **Memory settings mattered most. Several popular switches did nothing, and a few made things slower.** Test on your own PC before copying a number.
 
-All results are from an RX 9060 XT 16 GB, Ryzen 7 5700X3D (8 cores) and 32 GB RAM on Windows 11, in December 2026. "Writing" is the speed of the answer and "reading" is the speed of taking in the prompt. Both are in tokens per second; a token is about three-quarters of a word.
+All results are from an RX 9060 XT 16 GB, Ryzen 7 5700X3D (8 cores) and 32 GB RAM on Windows 11, in December 2026 and January 2027. "Writing" is the speed of the answer and "reading" is the speed of taking in the prompt. Both are in tokens per second; a token is about three-quarters of a word.
 
 ## At a glance
 
@@ -13,9 +13,11 @@ All results are from an RX 9060 XT 16 GB, Ryzen 7 5700X3D (8 cores) and 32 GB RA
 | Let the engine use more RAM | **Helped**, by half or more |
 | Model on an SSD, not a hard disk | **Helped a lot** |
 | Drafting | **Helped a lot** on most models, up to nearly double. Slowed Inkling |
+| Read prompts in chunks of 8,192 tokens (`--prefill 8192`) | Read long prompts 11 to 12% faster ([see the warning](#prompt-chunk-size)) |
 | `STRATA_HIP_WMMA=1` | Read prompts 23% faster |
+| Several agents at once (`"parallel": 2` or `3`) | **Slower** than letting them take turns, often by half ([why](#several-agents-at-once)) |
 | More processor threads | No gain; all 16 threads halved the speed |
-| Newer engine version | No difference beyond 5% |
+| Newer engine version | 0.1.101 read long prompts over 50% faster than 0.1.85. Earlier updates made no difference beyond 5% |
 | `STRATA_SH_STREAM=1` | Up to 21% slower |
 | Bigger locked table in RAM (`--ram-reserve-mib 6144`) | Slower loads, no gain |
 
@@ -85,6 +87,50 @@ These are averages of two loads each on 1 January 2027, run in the order 0.1.85,
 
 With DFlash2, Qwen4 still read a picture, called tools and recalled two codes from a prompt of 79,931 tokens. I haven't repeated the long scored jobs with it. A drafter shouldn't lower quality, because the big model checks every guess.
 
+## Prompt chunk size
+
+Strata reads a long prompt in chunks. Bigger chunks mean fewer trips, a bit like carrying the shopping in with bigger bags. They also borrow more of the card while it reads. **I now use 8,192 instead of 4,096.**
+
+| `--prefill` | 4,096 | **8,192** | 16,384 |
+|---|---|---|---|
+| Reading about 20,700 tokens | 2,232 | 2,487 | 2,580 |
+| Reading about 59,500 tokens | 2,262 | 2,528 | 2,660 |
+| Time to read those 59,500 | 26.3 s | 23.5 s | 22.4 s |
+| Writing | 109 | 112 | 112 |
+
+These are averages of two loads each, with Qwen4 IQ3_S, DFlash2 and engine 0.1.101, on 2 January 2027. I ran them in the order 4,096, 8,192, 16,384, then back again. The figures are in [chunk-test.csv](data/chunk-test.csv).
+
+- **Where you'd notice it:** a long prompt the engine hasn't seen before. Short prompts and follow-up questions took about the same time.
+- **Why not 16,384:** each time, the engine warned that 130 MiB of graphics memory had [spilled into RAM](graphics-memory-spill.md). It didn't slow these tests, but it leaves no room for anything else on the card.
+- **Strata warns about 8,192 on AMD cards in Windows.** In October, chunks that big [crashed an old engine on an RX 7900 XTX](https://github.com/Niko1221/Strata/issues/1630), while 7,500 and below were stable. In December, someone with the same kind of card ran 16,384 for 8.5 hours on a newer engine without that crash. Mine hasn't crashed, and it read prompts of 116,000 and 122,000 tokens at 8,192 while Windows' memory use rose by about 2 GB, not the 70 GB in that report. That isn't long-term proof. If yours crashes on long prompts, go down to 6,144, where Strata's own automatic choice stops on AMD cards in Windows.
+
+To change it, open your [run configuration file](ram-decides-speed.md#what-to-do), find `"--prefill"` in the `"args"` list and change the number on the next line. Keep a copy of the file, and load the model again afterwards.
+
+## Several agents at once
+
+Strata normally serves one request at a time, and the rest wait their turn. With `"parallel": 2` or more it gives each agent its own slot and writes for all of them together. That sounds faster, because the parts of the model they share are only read once. **On my 16 GB card it was slower in every setup I tried, and usually much slower.**
+
+I ran one, two and three pretend agents. Each read about 11,000 tokens, then wrote three answers of up to 400 tokens with a two-second "tool call" between them.
+
+| Tokens per second, all agents together | 1 agent | 2 agents | 3 agents |
+|---|---|---|---|
+| **Taking turns, two loads** | 60 and 63 | **80 and 73** | **87 and 76** |
+| 2 slots | 26* | 33 | 34 |
+| 3 slots | 48 | 31 | 31 |
+| 2 slots, 64K context | 33* | 37 | 42 |
+| 2 slots, 64K context, no drafting in the slots | 59 | 50 | not run |
+| 2 slots, 32K context | 55 | 38 | not run |
+
+*These wrote less than half as much as the others, so most of their time went on reading and waiting. Don't compare them.
+
+**Drafting for several agents at once seems to be the main problem.** Turning it off in the slots gave the best two-slot result, though still a slower one than taking turns. My guess is that the extra drafted tokens need many more experts from RAM.
+
+Room on the card matters less than I expected. At 128K context each slot takes 1.5 GiB, and two slots cut the experts kept there from about 5,700 blocks to 3,100. But at 32K the card held about 5,700 again, and two agents were just as slow.
+
+**Taking turns already works well.** While one agent waits for a tool, another uses the model. Three agents finished in about 42 seconds, against 20 for one. Strata's [own guide](https://github.com/Niko1221/Strata/blob/main/docs/BATCHING.md) also advises one at a time on a single 16 GB card.
+
+These are one load each, apart from the first row, on 2 January 2027. The agents were scripts, not Codex or Claude Code, and all rows used 8,192-token chunks. The figures are in [parallel-agents-test.csv](data/parallel-agents-test.csv).
+
 ## Context size
 
 The context is how much text the model can hold at once. A bigger one uses graphics memory that could hold experts. Qwen4 IQ3_S, engine 0.1.79, 18 December, one load each:
@@ -103,7 +149,9 @@ Short answers came at 86 to 106 tokens/s at every size. Two other loads at 48K g
 - **`STRATA_SH_STREAM=1`:** writing fell from 50 to 39.5 on UD-IQ4_XS. No change on Compact (71.2 and 70.8).
 - **Engine 0.1.75.1, 0.1.76 and 0.1.79:** within 5% of each other. One check of 0.1.85 gave 89 tokens/s, against 93 on 0.1.79 two days earlier. The later [0.1.101 was faster](#dflash2-or-mtp-for-qwen4).
 - **`--ram-reserve-mib 6144` instead of 12288 (Compact engine):** locked a 20 GiB table in RAM and left almost none free. Loads took 53 to 62 seconds, against 23 to 29 in six of eight runs. Writing was no faster.
-- **A maths library tuning file for a similar AMD card:** the library ignored it.
+- **The RX 9070's tuning file:** Strata includes a file that helps AMD's maths library pick routines for that card. I made the engine load it on my 9060 XT, but none of its entries worked here. Two loads each way gave the same speeds.
+- **A larger staging buffer (256 slots):** no faster, or slightly slower, in one load with each chunk size.
+- **Keeping 1,536 MiB of the card free instead of 1,024 (`--vram-reserve-mib`):** about 7% slower at writing, in one load. Reading was no faster. This was on a quiet PC, where the card wasn't overfull.
 - **llama.cpp cache checkpoints:** no help for Gemma. They did help Inkling, where adding to an 11K chat fell from 28.0 to 6.3 seconds.
 
 ## Switches that helped

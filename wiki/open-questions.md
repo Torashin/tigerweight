@@ -11,6 +11,7 @@
 | How much does trimming RAM first help when real programs fill the PC? | It took Qwen4 from about 60 to about 90 tokens/s, but [that test](ram-decides-speed.md#does-the-script-help-on-a-full-pc) filled the RAM with an idle dummy program | Open your usual programs, then load with and without it |
 | How much does drafting help Qwen4 in Strata? | +55%, but on an overfull card | Repeat with free memory |
 | Is `STRATA_HIP_WMMA=1` still 23% faster at reading? | Same problem | Same |
+| Are [8,192-token chunks](settings-tried.md#prompt-chunk-size) safe on other AMD cards in Windows? | No crash on mine so far. An RX 7900 XTX crashed with an old engine | Read a few prompts of 30,000 tokens or more, and watch Windows' committed memory in Task Manager |
 | Does ROCm still misread free memory on Windows? | It did in LM Studio's runtime 2.86.1 | Run `llama-server --list-devices` while a model is loaded |
 
 ## Needs more time
@@ -20,7 +21,8 @@
 - **Do checking instructions still harm long coding jobs on the build I use now?** I tested them on an older one. See [Instructions and thinking](instructions-and-thinking.md).
 - **What made Qwen4 do better in the second [coding test](choosing-a-model.md#compared-with-a-small-cloud-model)?** The app, the rules and the skills all changed together. Qwen4 in Claude Code with none of the extras would help to separate them.
 - **Is Claude Code as good as Codex with a local model?** Long chats, desktop work and my scored tests are still to do.
-- **Is Brilliance worth switching to?** It [read twice as fast as Strata](engines-and-apps.md#brilliance-and-caldera) and scored the same in two agent tests. Searching for tools, browser and desktop work, and days of ordinary use are untested.
+- **Is Brilliance worth switching to?** It [read twice as fast as Strata](engines-and-apps.md#brilliance-and-caldera) and scored the same in two agent tests. Searching for tools, browser and desktop work, and days of ordinary use are untested. Strata has also become faster at reading since, with [bigger chunks](settings-tried.md#prompt-chunk-size).
+- **Would a bigger card make several agents at once worthwhile?** On my 16 GB card [it was slower](settings-tried.md#several-agents-at-once) in every setup I tried. 24 or 32 GB might change that.
 - **Does the guide work as well on NVIDIA?** I have no NVIDIA card. [This page](nvidia.md) is built from other people's results.
 - **What does a card with different memory need?** Every number here is from 16 GB of graphics memory and 32 GB of RAM.
 
@@ -39,6 +41,6 @@
 - **OpenCode sub-agents without tools.** I found the likely cause but didn't rerun the job that failed.
 - **Pictures shrunk twice.** The [fix](screenshot-coordinates.md) worked for one tool and one model. The same check should apply to others.
 
-## Not sent to the projects yet
+## Waiting for the Strata project
 
-Neither of the [two fixes in my fork](https://github.com/Torashin/Strata/tree/integrate/upstream-v0.2.49) has been submitted to Strata. They are based on version 0.2.49 and may go out of date.
+I sent both of the [fixes in my fork](https://github.com/Torashin/Strata/tree/integrate/upstream-v0.2.49) to Strata on 2 January 2027: [found tools](https://github.com/Niko1221/Strata/pull/13329) and [retry text](https://github.com/Niko1221/Strata/pull/13330). They are based on version 0.2.49 and hadn't been reviewed when I wrote this.

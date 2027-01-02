@@ -51,7 +51,7 @@ The two long-window runs were the fastest, and the average time fell from 33 min
 
 Could the model use all that text? I put ten facts in a prompt, eight at the start and two in the middle, with up to 121K tokens of real project text, then asked about them. It got 10 of 10 in all 15 trials. That is an easy kind of question, so it shows no limit rather than proving there isn't one.
 
-The cost was smaller than I expected: about 1 GiB of graphics memory. Short answers came at 86 to 106 tokens/s at every context size from 48K to 128K. Free RAM matters more; see [Settings I tried](settings-tried.md#context-size). Reading a full 128K prompt from nothing would take about 80 seconds, which I calculated from the reading speed.
+The cost was smaller than I expected: about 1 GiB of graphics memory. Short answers came at 86 to 106 tokens/s at every context size from 48K to 128K. Free RAM matters more; see [Settings I tried](settings-tried.md#context-size). Reading a prompt of 122,000 tokens from nothing took 56 seconds on 2 January 2027, with a newer engine and [bigger chunks](settings-tried.md#prompt-chunk-size).
 
 ## Keep the start of the chat the same
 

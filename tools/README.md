@@ -36,10 +36,10 @@ Both fixes are on [one branch](https://github.com/Torashin/Strata/tree/integrate
 
 | Fix | What it does | State |
 |---|---|---|
-| [Found tools](https://github.com/Torashin/Strata/commit/467a9d6a9d02f5ebb30a22d6f4d50965154a6056) | Lets Qwen4 [call tools it has just found](../wiki/tool-calling.md#found-tools-that-are-never-used) | Strata 0.2.49 still needs it. With both fixes, one browser job worked 4 times out of 4. Without them, it worked once in 4 |
-| [Retry text](https://github.com/Torashin/Strata/commit/ce66ac67c42c00e8f4eba2c093e96f557292dd75) | Corrects the opening text when Strata [retries a tool request that arrived as plain text](../wiki/tool-calling.md#tool-requests-that-arrive-as-plain-text) | Its tests pass, but I never saw it rescue a real one |
+| [Found tools](https://github.com/Torashin/Strata/commit/467a9d6a9d02f5ebb30a22d6f4d50965154a6056) | Lets Qwen4 [call tools it has just found](../wiki/tool-calling.md#found-tools-that-are-never-used) | Strata 0.2.49 still needs it. With it, one browser job worked 4 times out of 4. Without it, it worked once in 4. Sent to Strata as [pull request 13329](https://github.com/Niko1221/Strata/pull/13329) |
+| [Retry text](https://github.com/Torashin/Strata/commit/ce66ac67c42c00e8f4eba2c093e96f557292dd75) | Corrects the opening text when Strata [retries a tool request that arrived as plain text](../wiki/tool-calling.md#tool-requests-that-arrive-as-plain-text) | Its tests pass, but I never saw it rescue a real one. Sent as [pull request 13330](https://github.com/Niko1221/Strata/pull/13330) |
 
-There is no easy way to install them: they are source code, for people who already build or patch Strata. I haven't sent them to the Strata project.
+There is no easy way to install them: they are source code, for people who already build or patch Strata. I sent both to the Strata project on 2 January 2027. If they are accepted, a later version will include them.
 
 ## Used as they are
 

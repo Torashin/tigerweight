@@ -10,7 +10,7 @@ A tool is something the model can ask a program to do, such as open a web page o
 
 **Cause.** Strata wrote the found tools as text inside the search result. Qwen4 only calls tools that are in the formal list at the top of its prompt. Its reasoning said so: the function list "only includes the listed functions". Inkling read the same results without trouble.
 
-**Fix.** [A change in my fork](https://github.com/Torashin/Strata/commit/467a9d6a9d02f5ebb30a22d6f4d50965154a6056) adds found tools to the formal list for Qwen4.
+**Fix.** [A change in my fork](https://github.com/Torashin/Strata/commit/467a9d6a9d02f5ebb30a22d6f4d50965154a6056) adds found tools to the formal list for Qwen4. On 2 January 2027 I sent it to Strata as [pull request 13329](https://github.com/Niko1221/Strata/pull/13329). Until that is accepted, you need the fork or the way round it below.
 
 | Test | Without the fix | With it |
 |---|---|---|
@@ -18,11 +18,11 @@ A tool is something the model can ask a program to do, such as open a web page o
 | Five desktop jobs, 20 December | 3.5 of 8.5 | 8.5 of 8.5 |
 | One browser job, four times, 1 January, Strata 0.2.49 | 1 of 4 | 4 of 4 |
 
-The December rows are single runs. The January row also had the small retry fix from the next section. The fault isn't constant: sometimes the model got there by chance.
+The December rows are single runs. The January row had this fix only. I ran it earlier with the small retry fix from the next section as well, and got the same scores. The retry fix alone scored 0 of 2. The fault isn't constant: sometimes the model got there by chance.
 
 The cost is that the prompt cache restarts once after each new search, so that turn is slower.
 
-**Updates undo it.** On 20 December a Strata update replaced the patched files and the fault came back the same day. I haven't sent the fix to the project. Strata 0.2.49 still has the fault. After every update, ask the model to use a tool it has to search for.
+**Updates undo it.** On 20 December a Strata update replaced the patched files and the fault came back the same day. Strata 0.2.49 still has the fault. After every update, ask the model to use a tool it has to search for.
 
 **Without the fix,** the simplest way round it is to let Codex list the tools instead of searching. In my setup the switch was `supports_search_tool` in Codex's model catalogue file. Then add only the tools you need, because every one takes up context. The next section but one has the figures.
 
@@ -32,7 +32,7 @@ The cost is that the prompt cache restarts once after each new search, so that t
 
 **Cause.** The model made a small mistake in the format. Strata has a setting to retry, `tool_markup_retry`, but it did nothing for Qwen4 up to version 0.2.35. The code turned it on only when the model family was unknown. Strata 0.2.37 fixed that, using [pull request 9089](https://github.com/Niko1221/Strata/pull/9089) by another contributor.
 
-**Fix.** Use Strata 0.2.37 or newer. One small difference is left in 0.2.49: the retry opens with an empty thinking block that has extra blank lines, which isn't how Qwen4's own prompt format writes it. [A change in my fork](https://github.com/Torashin/Strata/commit/ce66ac67c42c00e8f4eba2c093e96f557292dd75) corrects that. Its own tests pass, and normal tool calls still work. I haven't yet seen a real mistake trigger the retry, so it isn't proven in use.
+**Fix.** Use Strata 0.2.37 or newer. One small difference is left in 0.2.49: the retry opens with an empty thinking block that has extra blank lines, which isn't how Qwen4's own prompt format writes it. [A change in my fork](https://github.com/Torashin/Strata/commit/ce66ac67c42c00e8f4eba2c093e96f557292dd75) corrects that, and I have sent it to Strata as [pull request 13330](https://github.com/Niko1221/Strata/pull/13330). Another contributor had suggested the same change before, in [9800](https://github.com/Niko1221/Strata/pull/9800). Its own tests pass, and normal tool calls still work. I haven't yet seen a real mistake trigger the retry, so it isn't proven in use.
 
 A related one with Inkling: calls to tools found by search came back as text. They worked after I changed three things together: `undeclared_tool_calls` set to `"call"`, `tool_markup_retry` turned on, and the tool added to the allowed list. I don't know which one mattered.
 
