@@ -2,6 +2,8 @@
 
 **Qwen4 35B was the clear choice on my 16 GB card.** I tried about ten models. Inkling, the closest rival, scored about the same on questions, but Qwen4 wrote about three times as fast. It also did better on the long research job, 25.5 points to 19. The version I use finished long coding in 41 and 32 minutes, against 84.
 
+*Tested with: Strata 0.2.31 to 0.2.35 and LM Studio 0.4.30, 10 to 26 December 2026. Newer versions may behave differently. [All versions](versions.md).*
+
 Which *version* of Qwen4 to use was a closer call. Their scores are near enough to be chance, so I chose IQ3_S for its speed and smaller size.
 
 A "build" is one compressed version of a model. Bits per weight says how hard it was squeezed: fewer bits make a smaller file and lose more detail.
@@ -50,7 +52,7 @@ The same 4-bit Gemma has 14 in the next table, because I marked it more strictly
 
 ## LM Studio and llama.cpp builds
 
-Twenty questions, one run each, 10 to 12 December. These aren't the same twenty as in the table above.
+Twenty questions, one run each, 10 to 12 December 2026, with LM Studio 0.4.30 and its ROCm runtime 2.86.1. These aren't the same twenty as in the table above.
 
 | Build | Full marks | Partial | Failed | Total time | Peak card memory (GiB) |
 |---|---|---|---|---|---|
@@ -70,10 +72,10 @@ Inkling scored 17 with a different random seed. Gemma 4 26B scored 14 when I mov
 
 **Qwen4's programs passed about as many hidden tests as Claude Haiku 5.5's. Its code was harder to maintain.**
 
-[SlopCodeBench](https://github.com/SprocketLab/slop-code-bench) gives a model a program to write, then changes the requirements stage by stage. Hidden tests check each stage. I used 5 of its problems, 26 stages in all, and ran each model twice on 26 December:
+[SlopCodeBench](https://github.com/SprocketLab/slop-code-bench) gives a model a program to write, then changes the requirements stage by stage. Hidden tests check each stage. I used 5 of its problems, 26 stages in all, and ran each model twice on 26 December 2026. Qwen4 was on Strata engine 0.1.85:
 
-- **Plain:** no extra rules or skills. Haiku ran in Claude Code and Qwen4 in Codex.
-- **With help:** both in Claude Code, with a short set of working rules, some automatic checks and [Matt Pocock's public coding skills](https://github.com/mattpocock/skills). Haiku could also change how long it thought. Qwen4 stayed on high.
+- **Plain:** no extra rules or skills. Haiku ran in Claude Code and Qwen4 in Codex. I didn't record the Codex version.
+- **With help:** both in Claude Code 2.1.356, with a short set of working rules, some automatic checks and [Matt Pocock's public coding skills](https://github.com/mattpocock/skills). Haiku could also change how long it thought. Qwen4 stayed on high.
 
 | | Haiku, plain | Haiku, with help | Qwen4, plain | Qwen4, with help |
 |---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 This field report covers Qwen4-35B-A3B with 131,072 tokens of context on a 16 GB RTX 5070 Ti. The [original measurements](https://github.com/Torashin/tigerweight/issues/1) cover three engine configurations and a long recall test. The steps below describe the later T3 setup.
 
-[jkind9](https://github.com/jkind9) ran these tests and wrote this page. I can't repeat them on my AMD card. Two things to know first:
+[jkind9](https://github.com/jkind9) ran these tests and wrote this page. I can't repeat them on my AMD card. They were published on 31 December 2026 and 1 January 2027, and newer versions may behave differently ([all versions](versions.md)). Two things to know first:
 
 - **[Basalt](https://github.com/jesdga95/basalt) is a different engine from Strata**, which [the guide](../guide.md) uses. It is built for newer NVIDIA cards. Its own page explains how to install it.
 - **[The router can now start Basalt](../tools/router/README.md#basalt-on-windows).** It serves one pack per router. Strata remains the default.

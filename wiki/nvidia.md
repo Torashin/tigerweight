@@ -80,4 +80,4 @@ The next message normally starts the engine again. Some people found that a long
 
 ## Tell me how it goes
 
-If you run the guide on an NVIDIA card, please [open an issue](https://github.com/Torashin/tigerweight/issues) with your card, RAM, driver, Strata version and speed. A result that proves this page wrong is just as useful.
+If you run the guide on an NVIDIA card, please [open an issue](https://github.com/Torashin/tigerweight/issues) with your card, RAM, driver, Strata version and speed. A result that proves this page wrong is just as useful, and newer versions may well have overtaken it.

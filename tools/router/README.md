@@ -54,7 +54,7 @@ The default is 7, and 4 is normal. Then restart the router. Ending the task may 
 
 ## Optional features
 
-Turn a feature on by setting its flag to `"1"` under `flags` in `settings.json`, then restart the router. The example file turns on the first two. "Tested" means tested on my PC (RX 9060 XT 16 GB, 32 GB RAM), in the private version this router was copied from.
+Turn a feature on by setting its flag to `"1"` under `flags` in `settings.json`, then restart the router. The example file turns on the first two. "Tested" means tested on my PC (RX 9060 XT 16 GB, 32 GB RAM), in the private version this router was copied from, with Strata 0.2.31 to 0.2.49 in December 2026 and January 2027. A later Strata may behave differently.
 
 | Flag | What it does | How far it was tested |
 |---|---|---|

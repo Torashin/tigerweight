@@ -2,6 +2,8 @@
 
 **If a model finds a tool and then doesn't use it, look at what the server puts in the prompt before you blame the model.** With Qwen4 in Strata, the found tools never reached the list it is allowed to call from.
 
+*Tested with: Strata 0.2.31 to 0.2.49 and Codex 0.177.3 to 0.177.4, 12 December 2026 to 1 January 2027. The newest Codex run has no version recorded. Newer versions may behave differently. [All versions](versions.md).*
+
 A tool is something the model can ask a program to do, such as open a web page or run a command. MCP is a common way to plug tools in. The agent, such as Codex, sends the model a list of tools, and the model writes a request to use one.
 
 ## Found tools that are never used
@@ -14,8 +16,8 @@ A tool is something the model can ask a program to do, such as open a web page o
 
 | Test | Without the fix | With it |
 |---|---|---|
-| Six browser jobs, 15 December | 10 of 12.5 in 13 min | 11.5 of 12.5 in about 2 min |
-| Five desktop jobs, 20 December | 3.5 of 8.5 | 8.5 of 8.5 |
+| Six browser jobs, 15 December, Strata 0.2.31 | 10 of 12.5 in 13 min | 11.5 of 12.5 in about 2 min |
+| Five desktop jobs, 20 December, Strata 0.2.34 and then 0.2.35 | 3.5 of 8.5 | 8.5 of 8.5 |
 | One browser job, four times, 1 January, Strata 0.2.49 | 1 of 4 | 4 of 4 |
 
 The December rows are single runs. The January row had this fix only. I ran it earlier with the small retry fix from the next section as well, and got the same scores. The retry fix alone scored 0 of 2. The fault isn't constant: sometimes the model got there by chance.

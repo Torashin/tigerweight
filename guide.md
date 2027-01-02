@@ -8,7 +8,7 @@ It is written for Windows 11, a 16 GB graphics card and 32 GB of RAM, because th
 
 You also need an SSD with about 60 GB free. The model takes about 40 GB, and setting it up needs more for a while.
 
-My results came from Strata 0.2.31 to 0.2.35, with the model set up by hand. I took the button names below from the code of version 0.2.44, and haven't tried that version. If something has moved, Strata's [install guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md) wins.
+**This guide was last updated on 2 January 2027, and this software changes every few days.** Most of my results came from Strata 0.2.31 to 0.2.35, and the newest from 0.2.49, with the model set up by hand. [This list](wiki/versions.md) gives the versions for each test. I took the button names below from the code of version 0.2.44, and haven't tried that version. If something has moved, Strata's [install guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md) wins.
 
 **Three words you'll need.** A *token* is about three-quarters of a word, and speed is measured in tokens per second. *Loading* a model puts it into memory, and *unloading* it gives the memory back. The *context* is how much text the model can hold at once.
 
@@ -66,7 +66,7 @@ Do this every time you load the model. My [router](tools/router/README.md) can r
 
 In Strata's chat, ask for about 400 words on anything, twice. Note the **tok/s** figure under the second reply, because the first one after loading is often slower.
 
-On my PC a healthy load wrote at 83 to 97. With DFlash2 and a newer engine it wrote prose at 96 to 108. I had lowered one of Strata's RAM reserves by hand, so yours may be slower with the app's own settings. On NVIDIA, [other people's results](wiki/nvidia.md#speeds-other-people-got) run from under 20 on an 8 GB card short of RAM to over 400 on an RTX 5090. What matters is knowing your own figure.
+On my PC a healthy load wrote at 83 to 97. That was engine 0.1.79 to 0.1.85. With DFlash2 and engine 0.1.101 it wrote prose at 96 to 108. I had lowered one of Strata's RAM reserves by hand, so yours may be slower with the app's own settings. On NVIDIA, [other people's results](wiki/nvidia.md#speeds-other-people-got) run from under 20 on an 8 GB card short of RAM to over 400 on an RTX 5090. What matters is knowing your own figure.
 
 | What you see | Likely cause | What to do |
 |---|---|---|

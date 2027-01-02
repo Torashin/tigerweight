@@ -2,6 +2,8 @@
 
 **The slow moments in a long chat were the summaries, not the length.** Letting the model hold more text before it summarises, and caching the summary request, helped. Clever tricks to make it think less did not.
 
+*Tested with: Strata 0.2.31 with engine 0.1.79, and Codex 0.177.4, 15 to 18 December 2026, unless a line says otherwise. Newer versions may behave differently. [All versions](versions.md).*
+
 ## Terms
 
 - **Token:** a piece of a word, about three-quarters of one on average.
@@ -39,6 +41,8 @@ Turning thinking off changes the start of the prompt, so the cache is lost. Leav
 
 The long coding test has 16 turns and 39 checks, and the requirements change as it goes. I ran it with Qwen4 IQ3_S on 18 December. The agent compacts at the point given.
 
+*Strata engine 0.1.79, Codex 0.177.4.*
+
 | Codex compacts at | Engine context | Minutes | Compactions | Score |
 |---|---|---|---|---|
 | 30K tokens | 48K | 40.5 and 32.1 | 11 and 8 | 38 and 38 |
@@ -51,7 +55,7 @@ The two long-window runs were the fastest, and the average time fell from 33 min
 
 Could the model use all that text? I put ten facts in a prompt, eight at the start and two in the middle, with up to 121K tokens of real project text, then asked about them. It got 10 of 10 in all 15 trials. That is an easy kind of question, so it shows no limit rather than proving there isn't one.
 
-The cost was smaller than I expected: about 1 GiB of graphics memory. Short answers came at 86 to 106 tokens/s at every context size from 48K to 128K. Free RAM matters more; see [Settings I tried](settings-tried.md#context-size). Reading a prompt of 122,000 tokens from nothing took 56 seconds on 2 January 2027, with a newer engine and [bigger chunks](settings-tried.md#prompt-chunk-size).
+The cost was smaller than I expected: about 1 GiB of graphics memory. Short answers came at 86 to 106 tokens/s at every context size from 48K to 128K. Free RAM matters more; see [Settings I tried](settings-tried.md#context-size). Reading a prompt of 122,000 tokens from nothing took 56 seconds on 2 January 2027, with engine 0.1.101 and [bigger chunks](settings-tried.md#prompt-chunk-size).
 
 ## Keep the start of the chat the same
 

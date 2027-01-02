@@ -2,6 +2,8 @@
 
 **For Qwen4 35B on a 16 GB card, Strata was the engine that worked best here. LM Studio was easier for smaller models.** For the app on top, Codex gave me the fewest problems. Claude Code now works too, with less testing.
 
+*Tested with: the versions given in each section, 9 December 2026 to 2 January 2027. Most of these projects release something new every week or so. Newer versions may behave differently. [All versions](versions.md).*
+
 An engine runs the model. An app or agent is what you type into; it sends your request to the engine and carries out tool calls. All of this was on Windows 11 with an RX 9060 XT 16 GB, 9 December 2026 to 2 January 2027.
 
 **What I use now:** Strata, Codex and [T3 Code](https://github.com/pingdotgg/t3code), which puts all my agents in one window on the PC and phone. I may switch from Codex to Claude Code.
@@ -10,9 +12,9 @@ An engine runs the model. An app or agent is what you type into; it sends your r
 
 ### Strata
 
-My tests used versions 0.2.31 to 0.2.35 of the app. [Project page](https://github.com/Niko1221/Strata).
+My December tests used versions 0.2.31 to 0.2.35 of the app, and the January ones 0.2.48 and 0.2.49. [Project page](https://github.com/Niko1221/Strata).
 
-- **Good:** it splits big models between the card, RAM and SSD by how often each part is used. It ran Qwen4 at about 90 tokens/s here.
+- **Good:** it splits big models between the card, RAM and SSD by how often each part is used. It ran Qwen4 at about 90 tokens/s here in December, and at about 100 with the January engine.
 - **Three engine programs.** Qwen4 Compact, Qwen4 GGUF files and Inkling each have their own, with different memory settings. `--vram-reserve` and `--vram-reserve-mib` aren't the same setting. See [Graphics memory spill](graphics-memory-spill.md).
 - **Speaks several formats.** Codex, Claude Code and ordinary chat apps can all connect directly.
 - **Fixes I needed:** two for [tool calling](tool-calling.md), both now [sent to the project](open-questions.md#waiting-for-the-strata-project), and one to [read pictures on the processor](desktop-and-browser.md#jobs-that-need-eyes). All are branches in my fork. An update overwrites them.
@@ -30,6 +32,8 @@ Version 0.4.30, with its ROCm runtime 2.86.1. ROCm is AMD's software for running
 
 ### llama.cpp
 
+My Vulkan build was b13171. The ROCm one was LM Studio's runtime 2.86.1. Both are from December 2026.
+
 - **ROCm on Windows misread free memory.** With 15,736 MiB of the card in use, the 2.86.1 runtime reported 16,158 of 16,304 MiB free. Automatic fitting then overfilled the card and ignored the margin I set. Choose the number of layers yourself, or add what other programs use to the margin. Vulkan reported 12,936 MiB free at the same moment, which is also wrong but closer. I haven't checked newer versions.
 - **Memory mapping filled my RAM.** By default, a Vulkan build kept the whole model file in RAM, even the parts already on the card. `--load-mode none` stopped that. It also put 4.4 GB in shared graphics memory.
 - **Vulkan or ROCm?** It depends on the model. Vulkan was half as fast with Qwen3.8 27B (about 12 against 23 tokens/s). It was slightly faster with Gemma 4 26B QAT (31 against 29, on 12 matching questions).
@@ -37,6 +41,8 @@ Version 0.4.30, with its ROCm runtime 2.86.1. ROCm is AMD's software for running
 ### Brilliance and Caldera
 
 Two newer engines with code written for AMD's RDNA 4 cards. I tested both against Strata overnight on 1 and 2 January 2027, on a quiet PC.
+
+**Versions:** Brilliance 2026.12.31, Caldera 0.7.3, and Strata 0.2.49 with engine 0.1.101. The agent tests ran in Codex 0.180.0. All three engines are moving fast, so check for newer results before you choose between them.
 
 **Brilliance reads new text about twice as fast as Strata, but finished the agent tests no sooner. Caldera was slower than both. Strata is still my default.**
 
@@ -76,7 +82,7 @@ Brilliance's lead doesn't seem to come from a setting I could copy. It reads onl
 
 ### Codex
 
-Version 0.177.4. Most of my results come from it.
+Versions 0.177.3 to 0.180.0. Most of my results come from 0.177.4. Only the January [engine comparison](#brilliance-and-caldera) is known to have used 0.180.0.
 
 - About 3,400 tokens of fixed prompt once cloud apps are off, the smallest I measured.
 - On Windows, set `windows.sandbox="unelevated"` if [every command is blocked](windows-troubleshooting.md).
@@ -115,7 +121,7 @@ Versions 2026.11 and 2026.12.
 
 ### The same model in three agents
 
-Inkling in LM Studio, 24K context, three small coding jobs, one run each, 12 December. Each job had two or three groups of hidden checks.
+Inkling in LM Studio 0.4.30, 24K context, three small coding jobs, one run each, 12 December 2026. Codex was 0.177.3 and OpenCode 1.19.6. I didn't record Claude Code's version. Each job had two or three groups of hidden checks.
 
 | Agent | Groups passed | Seconds |
 |---|---|---|

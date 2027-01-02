@@ -47,7 +47,7 @@ To run the same test on Claude Code with a cloud model, add `--driver claude --m
 - The long tests take from 6 minutes to over an hour each.
 - The browser tests expect a Playwright MCP server named `playwright-browser`. `long-research` also uses one named `web-fetch`. The desktop tests expect one named `windows-mcp`.
 - The desktop tests also need `--override 'mcp_servers.windows-mcp.default_tools_approval_mode="approve"'`, so that clicks don't wait for approval. That approves every tool you left enabled.
-- They were written for Codex 0.177.4. A newer version may need changes.
+- They were written for Codex 0.177.4. `long-project` and `long-assistant` also ran on 0.180.0 without changes. A newer version may need some.
 - Run your starting setup twice before you compare anything.
 
 `examples/state-file` holds an experiment that made the model keep notes for itself. [It didn't help.](../../wiki/long-chats.md#what-didnt-work)

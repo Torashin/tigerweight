@@ -19,4 +19,4 @@ To undo it, delete the file and put the original node back.
 
 ## How far it was tested
 
-I tested it on an RX 9060 XT 16 GB with ComfyUI 0.50.0 on Windows, and only a handful of edits. I ran the workflow through ComfyUI's API, so I haven't tried step 2 in its window. NVIDIA cards may not have the slow step at all. The add-on changes part of ComfyUI while it runs, so an update could break it. If edits fail after one, remove the add-on first.
+I tested it on an RX 9060 XT 16 GB with ComfyUI 0.50.0 on Windows on 1 January 2027, and only a handful of edits. I ran the workflow through ComfyUI's API, so I haven't tried step 2 in its window. NVIDIA cards may not have the slow step at all. The add-on changes part of ComfyUI while it runs, so an update could break it. If edits fail after one, remove the add-on first.

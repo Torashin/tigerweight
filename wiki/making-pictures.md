@@ -2,6 +2,8 @@
 
 **The same 16 GB card can also make and edit pictures, in about 20 to 45 seconds each.** I use two models in [ComfyUI](https://github.com/comfyanonymous/ComfyUI), a free program for running picture models. My own router loads them on request, so I can ask for a picture in the same window as everything else. The [router in this repo](../tools/router/README.md) doesn't have that part yet.
 
+*Tested with: ComfyUI 0.50.0 and AMD driver 32.0.32031.5009, 1 January 2027. Newer versions may behave differently. [All versions](versions.md).*
+
 ## The two models
 
 | | FLUX.3 Klein | Qwen-Image 2.1 Turbo |

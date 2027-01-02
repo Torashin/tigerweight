@@ -1,6 +1,8 @@
 # Open questions
 
-**Most of these results come from one PC and one or two runs, so there is plenty left to check.** If you test one of these, please open an issue with your card, RAM, versions and number of runs. A result that disagrees with mine is just as useful.
+**Most of these results come from one PC and one or two runs, so there is plenty left to check.** If you test one of these, please open an issue with the date, your card, RAM, driver, app and engine versions, and number of runs. A result that disagrees with mine is just as useful.
+
+Some of what follows came from older software, and may have changed already. [What was tested with what](versions.md) gives the versions.
 
 ## Quick to test
 

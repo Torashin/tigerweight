@@ -2,6 +2,8 @@
 
 **Memory settings mattered most. Several popular switches did nothing, and a few made things slower.** Test on your own PC before copying a number.
 
+*Tested with: Strata engines 0.1.73 to 0.1.101, and LM Studio's ROCm runtime 2.86.1 for the smaller models, 9 December 2026 to 2 January 2027. Most sections name their own. Newer versions may behave differently. [All versions](versions.md).*
+
 All results are from an RX 9060 XT 16 GB, Ryzen 7 5700X3D (8 cores) and 32 GB RAM on Windows 11, in December 2026 and January 2027. "Writing" is the speed of the answer and "reading" is the speed of taking in the prompt. Both are in tokens per second; a token is about three-quarters of a word.
 
 ## At a glance
@@ -40,7 +42,7 @@ I now use 1, with `STRATA_RAM_KEEP_GIB` at 3. I tested that pair only together. 
 
 ## Processor threads
 
-Same model, 18 December, one load each:
+Same model, engine 0.1.79, 18 December, one load each:
 
 | `--pool-workers` | Writing, mean of two |
 |---|---|
@@ -66,7 +68,7 @@ A small helper model guesses the next few tokens, and the big model checks them 
 
 These are medians of six 500-token replies, 9 to 10 December, with LM Studio's ROCm runtime 2.86.1. LM Studio itself couldn't use a drafter that comes as a separate file, so those rows ran in its `llama-server` directly.
 
-On Qwen4 in Strata, drafting raised writing from 9.8 to about 15.5. Those runs were on an overfull card, so **don't rely on that percentage**. It also takes about 0.4 GiB that could hold experts.
+On Qwen4 in Strata (engine 0.1.79, 15 December), drafting raised writing from 9.8 to about 15.5. Those runs were on an overfull card, so **don't rely on that percentage**. It also takes about 0.4 GiB that could hold experts.
 
 Longer drafts weren't always better. At 16K context Gemma 26B wrote 57 tokens/s with two draft tokens and 43 with five. I settled on three.
 
@@ -98,7 +100,7 @@ Strata reads a long prompt in chunks. Bigger chunks mean fewer trips, a bit like
 | Time to read those 59,500 | 26.3 s | 23.5 s | 22.4 s |
 | Writing | 109 | 112 | 112 |
 
-These are averages of two loads each, with Qwen4 IQ3_S, DFlash2 and engine 0.1.101, on 2 January 2027. I ran them in the order 4,096, 8,192, 16,384, then back again. The figures are in [chunk-test.csv](data/chunk-test.csv).
+These are averages of two loads each, with Qwen4 IQ3_S, DFlash2 and engine 0.1.101, on 2 January 2027 in Strata 0.2.49. I ran them in the order 4,096, 8,192, 16,384, then back again. The figures are in [chunk-test.csv](data/chunk-test.csv).
 
 - **Where you'd notice it:** a long prompt the engine hasn't seen before. Short prompts and follow-up questions took about the same time.
 - **Why not 16,384:** each time, the engine warned that 130 MiB of graphics memory had [spilled into RAM](graphics-memory-spill.md). It didn't slow these tests, but it leaves no room for anything else on the card.
@@ -129,7 +131,7 @@ Room on the card matters less than I expected. At 128K context each slot takes 1
 
 **Taking turns already works well.** While one agent waits for a tool, another uses the model. Three agents finished in about 42 seconds, against 20 for one. Strata's [own guide](https://github.com/Niko1221/Strata/blob/main/docs/BATCHING.md) also advises one at a time on a single 16 GB card.
 
-These are one load each, apart from the first row, on 2 January 2027. The agents were scripts, not Codex or Claude Code, and all rows used 8,192-token chunks. The figures are in [parallel-agents-test.csv](data/parallel-agents-test.csv).
+These are one load each, apart from the first row, on 2 January 2027, with Strata 0.2.49, engine 0.1.101 and DFlash2. The agents were scripts, not Codex or Claude Code, and all rows used 8,192-token chunks. The figures are in [parallel-agents-test.csv](data/parallel-agents-test.csv).
 
 ## Context size
 
@@ -155,6 +157,8 @@ Short answers came at 86 to 106 tokens/s at every size. Two other loads at 48K g
 - **llama.cpp cache checkpoints:** no help for Gemma. They did help Inkling, where adding to an 11K chat fell from 28.0 to 6.3 seconds.
 
 ## Switches that helped
+
+These are all from mid-December 2026. The Strata ones used engine 0.1.79, or 0.1.73 for Inkling, and I haven't repeated them on a newer one.
 
 - **`STRATA_HIP_WMMA=1`:** reading rose from 1,072 to 1,320, two runs each on an 8,118-token prompt. Writing didn't change. It is for this generation of AMD card. The log says it is off by default on Windows until it has been tested more. These runs were also on an overfull card.
 - **Reading the model file once before loading:** cut one Inkling load from 94 to 22 seconds. Windows then has the file in RAM. It only helps if RAM is free.

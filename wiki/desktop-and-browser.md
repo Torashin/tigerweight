@@ -2,6 +2,8 @@
 
 **Qwen4 can control a real Windows desktop and a browser, and it passed every check in five of seven desktop runs.** The big speed gain came from fixing memory, not from clever prompting. It controls your actual PC, so read the safety section first.
 
+*Tested with: Strata 0.2.31 to 0.2.35, Codex 0.177.4 and Windows-MCP 0.9.1, 18 to 21 December 2026. Newer versions may behave differently. [All versions](versions.md).*
+
 ## Safety first
 
 - **The model has your mouse and keyboard.** It can click anything you could click. Close anything private and stay near the PC.
@@ -66,7 +68,7 @@ By then the model was busy for only about 60 to 70% of the time. The rest was mo
 
 ## Browser
 
-I used the [Playwright MCP](https://github.com/microsoft/playwright-mcp) server with Microsoft Edge. Six jobs cover reading a table, filling in a form, logging in, clicking, running a line of JavaScript and following links. IQ3_S scored 12.5 of 12.5 in 2.4 minutes, in one run on 18 December.
+I used the [Playwright MCP](https://github.com/microsoft/playwright-mcp) server, set up as version 0.0.87, with Microsoft Edge. Six jobs cover reading a table, filling in a form, logging in, clicking, running a line of JavaScript and following links. IQ3_S scored 12.5 of 12.5 in 2.4 minutes, in one run on 18 December, with Strata engine 0.1.79.
 
 The browser tools give the model the page as text, so it doesn't need to see. This is much quicker than screenshots.
 

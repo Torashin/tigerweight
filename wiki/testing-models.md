@@ -2,6 +2,8 @@
 
 **The same model with the same settings finished the same job in 27 minutes once and 73 minutes another time.** Before you believe that a change helped, find out how much your results move when nothing changes.
 
+*Tested with: Strata 0.2.31 to 0.2.35 and Codex 0.177.4, 15 to 21 December 2026. Newer versions may behave differently. [All versions](versions.md).*
+
 ## How I tested
 
 The agent tests went through the coding agent I use every day, because agents and models fail in ways a plain chat doesn't show.

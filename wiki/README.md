@@ -47,10 +47,11 @@ Everything I learned while getting big AI models to run on a gaming PC, includin
 - [Making pictures](making-pictures.md): two picture models on the same card, and what made them faster
 
 **Checking and fixing**
+- [What was tested with what](versions.md): dates and software versions for every test, and which results are likely to go out of date
 - [Testing models](testing-models.md): how I tested, and how the tests misled me
 - [Windows troubleshooting](windows-troubleshooting.md): symptom, cause and fix
 - [Open questions](open-questions.md): what is still unproven
 
-## The test PC
+## The test PC and software
 
-Unless a page says otherwise: AMD Radeon RX 9060 XT 16 GB, Ryzen 7 5700X3D (8 cores), 32 GB RAM, NVMe SSD, Windows 11, December 2026.
+Unless a page says otherwise: AMD Radeon RX 9060 XT 16 GB, Ryzen 7 5700X3D (8 cores), 32 GB RAM, NVMe SSD, Windows 11, December 2026 and early January 2027. Software changed along the way, so each page gives its versions, and [one page](versions.md) lists them all.

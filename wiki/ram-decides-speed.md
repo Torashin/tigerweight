@@ -2,6 +2,8 @@
 
 **The same model with the same settings ran about twice as fast when more RAM was free at the moment it loaded.** It wrote 34 to 44 tokens/s with 7.4 GiB available, and 83 to 97 with 14.0 GiB. This was one load of each, on one PC.
 
+*Tested with: Strata engine 0.1.85, in app 0.2.35 on 20 December 2026 and 0.2.48 on 1 January 2027. Newer versions may behave differently. [All versions](versions.md).*
+
 **Those are the engine's own readings, taken while it loads.** Task Manager showed more just before loading: about 12 GiB for the slow load and 18 GiB for the fast one. Use those two if you are checking Task Manager.
 
 ## Why it happens
@@ -53,7 +55,7 @@ In daily use the script has freed 0.9 to 2.6 GiB at a time, starting from a PC w
 
 ## Does the script help on a full PC?
 
-**Yes. Qwen4 went from about 60 to about 90 tokens/s on average.** On 1 January 2027 I ran a dummy program that took RAM until about 7 GiB was available, then left it idle. I loaded the same model with and without the script, twice each way for each group of settings. Each load wrote three short answers.
+**Yes. Qwen4 went from about 60 to about 90 tokens/s on average.** On 1 January 2027, with Strata 0.2.48 and the same engine (0.1.85), I ran a dummy program that took RAM until about 7 GiB was available, then left it idle. I loaded the same model with and without the script, twice each way for each group of settings. Each load wrote three short answers.
 
 | Strata settings for RAM kept back | Script | RAM available, engine's reading (GiB) | Short answers (tokens/s) |
 |---|---|---|---|

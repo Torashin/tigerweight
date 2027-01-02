@@ -2,6 +2,8 @@
 
 **If a local model sees the screen correctly but clicks in the wrong place, check whether it sees the same size of picture that your desktop tool sent.** Here it didn't, and clicks landed at about a third of the right distance from the top-left corner.
 
+*Tested with: Strata 0.2.35 with engine 0.1.85, Codex 0.177.4 and Windows-MCP 0.9.1, 21 December 2026. Newer versions may behave differently. [All versions](versions.md).*
+
 ## Why it happens
 
 A desktop tool usually shrinks a screenshot before sending it, then tells the model how to convert a position in the picture to a position on the screen.

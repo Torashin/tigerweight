@@ -2,6 +2,8 @@
 
 **Telling the model to check its work raised its scores on short questions, and wrecked some long coding jobs.** A fixed limit on thinking was useful with Gemma, but only one of several similar-looking settings was obeyed.
 
+*Tested with: Strata 0.2.31 with engine 0.1.79 and Codex 0.177.4 for the instructions, LM Studio 0.4.30 for the thinking limits, 10 to 17 December 2026. Newer versions may behave differently. [All versions](versions.md).*
+
 ## Custom instructions
 
 I tried short, general instructions with Qwen4 Compact in Codex 0.177.4 on 16 and 17 December 2026. One version included two lines asking the model to check: "prefer checking over guessing" and "check your answer against each part".

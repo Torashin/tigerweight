@@ -8,7 +8,7 @@ How good can a local AI model get on an ordinary gaming PC? This project set out
 
 This repo shares what I learnt along the way, and gives you an [easy-to-follow guide](guide.md) to building the same setup on your own PC. My card is AMD, and the guide covers [NVIDIA cards](wiki/nvidia.md) too.
 
-The best so far is Qwen4 35B running in Strata. It writes prose at about 100 tokens per second and code at about 160, even though the whole model doesn't fit on the graphics card. (A token is about three-quarters of a word.) Much of that speed came from settings, and an AI did most of the work of finding them.
+The best so far (January 2027) is Qwen4 35B running in Strata. It writes prose at about 100 tokens per second and code at about 160, even though the whole model doesn't fit on the graphics card. (A token is about three-quarters of a word.) Much of that speed came from settings, and an AI did most of the work of finding them.
 
 ## What I found
 
@@ -48,7 +48,7 @@ The answer wasn't always the obvious one. The last step put *less* of the model 
 
 **Strata** runs the model, **Codex** does the work, and **[T3 Code](https://github.com/pingdotgg/t3code)** is the window I use it through. I may switch from Codex to Claude Code, which now works with the same model.
 
-Before that I tried LM Studio, llama.cpp, OpenClaw and OpenCode. LM Studio is still the easiest place to start. I have since tested two newer engines, Brilliance and Caldera. Brilliance read new text twice as fast, but finished my agent tests no sooner. [What I made of each](wiki/engines-and-apps.md).
+Before that I tried LM Studio, llama.cpp, OpenClaw and OpenCode. LM Studio is still the easiest place to start. On 1 and 2 January 2027 I also tested two newer engines, Brilliance 2026.12.31 and Caldera 0.7.3. Brilliance read new text twice as fast, but finished my agent tests no sooner. [What I made of each](wiki/engines-and-apps.md).
 
 ## Where to go
 
@@ -60,7 +60,11 @@ Before that I tried LM Studio, llama.cpp, OpenClaw and OpenCode. LM Studio is st
 
 ## How far to trust this
 
-Everything was measured on one Windows 11 PC: an AMD Radeon RX 9060 XT (16 GB), a Ryzen 7 5700X3D and 32 GB of RAM. Many results come from one or two runs, and each page says how many. Treat the numbers as what happened here, not as a promise for your PC.
+Everything was measured on one Windows 11 PC: an AMD Radeon RX 9060 XT (16 GB), a Ryzen 7 5700X3D and 32 GB of RAM. Many results come from one or two runs, and each page says how many.
+
+**Results go out of date quickly.** These are from 9 December 2026 to 2 January 2027, and the software changes every few days. In a month or two, some speeds, faults and even the best choice of engine may be different. Each page says which versions it used, and [this list](wiki/versions.md) puts them in one place.
+
+Treat the numbers as what happened here, not as a promise for your PC.
 
 **I have no NVIDIA card.** The [NVIDIA advice](wiki/nvidia.md) comes from Strata's documentation and other people's published results.
 

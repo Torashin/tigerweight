@@ -2,6 +2,8 @@
 
 **If the model is slow, check free RAM and graphics memory before anything else.** The rest of this page lists faults I met on Windows 11, with the cause and the fix.
 
+*Tested with: Windows 11, Strata 0.2.31 to 0.2.49 and Codex 0.177.4, December 2026 and 1 January 2027. Faults like these are often fixed by updates, so check for a newer version first. Newer versions may behave differently. [All versions](versions.md).*
+
 ## Slow or stuck
 
 | Symptom | Cause | Fix |

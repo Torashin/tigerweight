@@ -2,6 +2,8 @@
 
 **If a model suddenly writes several times slower than it should, check whether the graphics card is overfull.** Leaving more graphics memory free made Qwen4 4.6 times faster here, even though less of the model then fitted on the card.
 
+*Tested with: Strata 0.2.31, with engine 0.1.79 for Qwen4 and 0.1.73 for Inkling, 14 to 17 December 2026. Newer versions may behave differently. [All versions](versions.md).*
+
 ## What happens
 
 Windows doesn't always refuse when programs ask for more graphics memory than the card has. It can move some of it into ordinary RAM and call it "shared GPU memory". The card then has to fetch that data across the motherboard each time it needs it. I call this a spill.
@@ -46,7 +48,7 @@ So the right number moves with your other programs. The 4608 setting spilled aga
 
 ## When it comes back
 
-On 17 December I opened windows on purpose to fill the card.
+On 17 December, with the same engine, I opened windows on purpose to fill the card.
 
 | Situation | Writing speed (tokens/s) |
 |---|---|
