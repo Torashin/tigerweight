@@ -28,7 +28,8 @@ Newest first. All were on Windows 11 with an RX 9060 XT 16 GB, except the last r
 
 | Date | Test | Software |
 |---|---|---|
-| 2 January 2027 | [Prompt chunks](settings-tried.md#prompt-chunk-size) and [several agents at once](settings-tried.md#several-agents-at-once) | Strata 0.2.49, engine 0.1.101, DFlash2 |
+| 2 January 2027 | [Desktop runs 8 and 9](desktop-and-browser.md#desktop), [browser jobs](desktop-and-browser.md#browser) and [jobs that need eyes](desktop-and-browser.md#jobs-that-need-eyes), and [long research](settings-tried.md#dflash2-or-mtp-for-qwen4), all repeated | Strata 0.2.49, engine 0.1.101, DFlash2, 8,192 chunks; Codex 0.180.0; Windows-MCP 0.9.1 with two later fixes; Playwright MCP 0.0.87 |
+| 2 January | [Prompt chunks](settings-tried.md#prompt-chunk-size) and [several agents at once](settings-tried.md#several-agents-at-once) | Strata 0.2.49, engine 0.1.101, DFlash2 |
 | 2 January | [Several agents at once in Brilliance](settings-tried.md#the-same-test-in-brilliance) | Brilliance 2026.12.31, DFlash2 |
 | 1 to 2 January | [Brilliance and Caldera against Strata](engines-and-apps.md#brilliance-and-caldera) | Brilliance 2026.12.31; Caldera 0.7.3; Strata 0.2.49, engine 0.1.101, DFlash2; agent tests in Codex 0.180.0 |
 | 1 January | [DFlash2 against MTP](settings-tried.md#dflash2-or-mtp-for-qwen4) | Strata 0.2.49, engines 0.1.85 and 0.1.101 |

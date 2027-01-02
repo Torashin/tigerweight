@@ -87,7 +87,18 @@ Code probably gains most because it is easier to guess. The newer engine helped 
 
 These are averages of two loads each on 1 January 2027, run in the order 0.1.85, 0.1.101, DFlash2, DFlash2, 0.1.101, 0.1.85. Each load wrote two pieces of prose, one of code and one summary. A download ran throughout, and other tests overlapped some loads. The gap on code is clear in every load. The gap on prose is small enough to be chance. The figures are in [drafter-test.csv](data/drafter-test.csv).
 
-With DFlash2, Qwen4 still read a picture, called tools and recalled two codes from a prompt of 79,931 tokens. I haven't repeated the long scored jobs with it. A drafter shouldn't lower quality, because the big model checks every guess.
+With DFlash2, Qwen4 still read a picture, called tools and recalled two codes from a prompt of 79,931 tokens. A drafter shouldn't lower quality, because the big model checks every guess.
+
+The long scored jobs agree. All of these used DFlash2 and engine 0.1.101, on 2 January 2027. Coding was run twice and the rest once:
+
+| Job | Now | December, older engine |
+|---|---|---|
+| Long coding, of 39 | 38, 38 | 38, 38 |
+| Long office task, of 33 | 32 | 33 |
+| Long research, of 25.5 | 25.5 in 2.2 minutes | 25.5 in 10 minutes |
+| Browser, of 12.5 | 12 in 2.1 minutes | 12.5 in 2.4 minutes |
+
+Don't credit DFlash2 with the faster research run. December's run summarised the chat three times because its limit was 24,000 tokens. This one never needed to, and the engine and Codex were newer too. Research and browser also used 8,192-token prompt chunks. The coding and office jobs used 4,096.
 
 ## Prompt chunk size
 

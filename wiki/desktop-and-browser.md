@@ -1,8 +1,8 @@
 # Desktop and browser control
 
-**Qwen4 can control a real Windows desktop and a browser, and it passed every check in five of seven desktop runs.** The big speed gain came from fixing memory, not from clever prompting. It controls your actual PC, so read the safety section first.
+**Qwen4 can control a real Windows desktop and a browser, and it passed every check in six of nine desktop runs.** In one of the other three, a person probably touched the mouse or keyboard. The big speed gain came from fixing memory, not from clever prompting. It controls your actual PC, so read the safety section first.
 
-*Tested with: Strata 0.2.31 to 0.2.35, Codex 0.177.4 and Windows-MCP 0.9.1, 18 to 21 December 2026. Newer versions may behave differently. [All versions](versions.md).*
+*Tested with: Strata 0.2.31 to 0.2.35 and Codex 0.177.4, 18 to 21 December 2026, then Strata 0.2.49 and Codex 0.180.0 on 2 January 2027. Windows-MCP was 0.9.1 throughout, with two later fixes added for January. Newer versions may behave differently. [All versions](versions.md).*
 
 ## Safety first
 
@@ -25,7 +25,7 @@ default_tools_approval_mode = "prompt"
 
 It is still not a full barrier. A model that can click and type can open a terminal like you can.
 
-I used Windows-MCP 0.9.1 with Codex 0.177.4 and Qwen4 IQ3_S. The test has five jobs worth 8.5 points: save a file in Notepad, do a sum in Calculator, rename a file, copy text between two documents, and read a value from Settings. The shell couldn't write to the test folder, so the file jobs needed the desktop tools.
+I used Windows-MCP with Codex and Qwen4 IQ3_S. The test has five jobs worth 8.5 points: save a file in Notepad, do a sum in Calculator, rename a file, copy text between two documents, and read a value from Settings. The shell couldn't write to the test folder, so the file jobs needed the desktop tools.
 
 | Run | Score | Minutes | What changed |
 |---|---|---|---|
@@ -36,8 +36,14 @@ I used Windows-MCP 0.9.1 with Codex 0.177.4 and Qwen4 IQ3_S. The test has five j
 | 5 | 8.5 | 31.9 | Shorter screen text, and advice to do several actions in a row |
 | 6 | 8.5 | **8.4** | More free RAM and graphics memory |
 | 7 | 8.5 | 8.0 | Limit on thinking after each desktop action |
+| 8 | 7.5 | 8.3 | Newer versions, DFlash2, and the two mouse fixes below. I was probably still using the PC during one job |
+| 9 | 8.5 | **7.2** | Same as run 8, with nobody at the PC |
 
-Runs 1 to 5 were on 20 December 2026, and runs 6 and 7 the day after.
+Runs 1 to 5 were on 20 December 2026, runs 6 and 7 the day after, and runs 8 and 9 on 2 January 2027.
+
+**Run 8 shows the takeover protection working.** Windows-MCP reported that a person had taken control while File Explorer was opening. Qwen4 stopped and asked before going on, so that job scored nothing. It also opened the wrong program from the taskbar once, and closed it again. Partway through, other programs took another 0.9 GB of the card and writing fell from about 105 to 37 tokens/s. My own model switcher noticed and reloaded the model, which took just over a minute, and the job still passed.
+
+In run 9, Settings was already open on the right page, left over from run 8. That made the last job about a minute quicker, so don't read run 9 as a real speed gain over run 7.
 
 ### What helped
 
@@ -55,7 +61,7 @@ RAM was not measured alongside these three, so don't read them as a rule. Run 6 
 
 Windows-MCP 0.9.1 has a fault. If you move the mouse just after clicking Allow, every later mouse or keyboard call can fail with `CONTROL_PREEMPTED` and `state: ai`. I reproduced it in a small test of its control code.
 
-Windows-MCP has since [fixed it](https://github.com/CursorTouch/Windows-MCP/pull/753), but on 1 January 2027 no release contained the fix yet. Use a release newer than 0.9.1 once there is one. I applied that fix and [a related one](https://github.com/CursorTouch/Windows-MCP/pull/770) to my copy of 0.9.1. The small test then passed, and so did Windows-MCP's own 534 control tests. I haven't yet repeated a full desktop job with it.
+Windows-MCP has since [fixed it](https://github.com/CursorTouch/Windows-MCP/pull/753), but on 1 January 2027 no release contained the fix yet. Use a release newer than 0.9.1 once there is one. I applied that fix and [a related one](https://github.com/CursorTouch/Windows-MCP/pull/770) to my copy of 0.9.1. The small test then passed, and so did Windows-MCP's own 534 control tests. Runs 8 and 9 above used the patched copy, and the mouse and keyboard worked throughout. Those runs approve every action automatically, so they didn't repeat the exact fault, which needs a click on Allow.
 
 jkind9 first reported this to me. [Their workaround on the NVIDIA PC](t3-qwen4.md#test-mouse-control-separately) waited a second after approval and released a stuck control session. PR 753 honours the grace period after Allow and retries the visual acknowledgement when it failed. PR 770 fixes a separate race when a hook sees control end. jkind9 compared these fixes with the workaround, but hasn't run them. Use the upstream fixes and keep takeover protection on.
 
@@ -68,13 +74,13 @@ By then the model was busy for only about 60 to 70% of the time. The rest was mo
 
 ## Browser
 
-I used the [Playwright MCP](https://github.com/microsoft/playwright-mcp) server, set up as version 0.0.87, with Microsoft Edge. Six jobs cover reading a table, filling in a form, logging in, clicking, running a line of JavaScript and following links. IQ3_S scored 12.5 of 12.5 in 2.4 minutes, in one run on 18 December, with Strata engine 0.1.79.
+I used the [Playwright MCP](https://github.com/microsoft/playwright-mcp) server, set up as version 0.0.87, with Microsoft Edge. Six jobs cover reading a table, filling in a form, logging in, clicking, running a line of JavaScript and following links. IQ3_S scored 12.5 of 12.5 in 2.4 minutes, in one run on 18 December, with Strata engine 0.1.79. On 2 January, with engine 0.1.101, it got every answer right again in 2.1 minutes. It scored 12 of 12.5, because it never used the page snapshot tool, which the test gives half a point for.
 
 The browser tools give the model the page as text, so it doesn't need to see. This is much quicker than screenshots.
 
 ## Jobs that need eyes
 
-Some things can't be read as text, such as a chart drawn as a picture. I made three: click the green triangle among six shapes, read an unlabelled bar chart, and read a clock face. Qwen4 passed all of them in both runs, in 199 and 318 seconds. It missed some clicks at first. [Clicks that miss](screenshot-coordinates.md) explains why and how to fix it.
+Some things can't be read as text, such as a chart drawn as a picture. I made three: click the green triangle among six shapes, read an unlabelled bar chart, and read a clock face. Qwen4 passed all of them in both December runs, in 199 and 318 seconds, and again on 2 January in 137 seconds. It missed some clicks at first in December. [Clicks that miss](screenshot-coordinates.md) explains why and how to fix it.
 
 The picture reader can run on the processor, which frees graphics memory. The Strata version I had didn't offer that for Qwen4, so I patched mine, and one picture took 5.5 seconds to read. Newer versions offer it.
 
@@ -82,7 +88,7 @@ The picture reader can run on the processor, which frees graphics memory. The St
 
 | What you see | Likely cause |
 |---|---|
-| Black screenshots | The monitor is off, or a full-screen overlay is covering the screen |
+| Black screenshots | The monitor is off, or a full-screen overlay is covering the screen. An overlay program can [leave itself out of screenshots](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity), but it may still take the first click |
 | Clicks do nothing | An overlay is taking them, or a window running as administrator is in front, such as Task Manager |
 | A job hangs in Notepad | A "path not found" message is open behind the window |
 | Clicks land in the wrong place | The picture is [shrunk twice](screenshot-coordinates.md) |
@@ -97,5 +103,5 @@ The picture reader can run on the processor, which frees graphics memory. The St
 ## What this doesn't show
 
 - The desktop test has five simple jobs on one PC. It doesn't cover long or risky work.
-- Runs 2 to 7 each changed something, so no setup was repeated exactly.
+- Runs 2 to 8 each changed something. Only run 9 repeated the one before.
 - I haven't tested desktop clicking through Claude Code.
